@@ -1,4 +1,4 @@
-import React, {createContext, useContext, useRef, useState} from "react";
+import React, {createContext, useContext, useEffect, useRef, useState} from "react";
 import {Alert, FlatList, Keyboard, Pressable, ScrollView, StyleSheet, TextInput as NativeTextInput, TouchableOpacity, View} from "react-native";
 import {Text, TextInput, useTheme} from "react-native-paper";
 import Animated, {
@@ -33,6 +33,11 @@ const DRAWER_OPEN_HEIGHT = 560
 //a tile only starts dragging after being held this long — an instant pan took every touch
 //away from the list, so a full routine was barely scrollable without grabbing a tile
 const TILE_DRAG_DELAY_MS = 350
+//how far the finger has to move after the hold before it counts as a drag; letting go
+//before that selects the tile instead (same hold-then-move split as the homescreen items)
+const HOLD_MOVE_SLOP = 8
+//after the hold, a finger that stays this long without moving marks the tile instead
+const SELECT_STILL_MS = 150
 //same as the cancel bar that takes its place while dragging a tile out
 const DRAWER_CLOSED_HEIGHT = DRAWER_CANCEL_ZONE_HEIGHT
 //a fling faster than this (px/s) decides open/close on its own, regardless of how far it got
@@ -63,26 +68,55 @@ export function AppDrawer() {
     const [tileSize, setTileSize] = useState(FALLBACK_TILE_SIZE)
     const [isDeleteMode, setDeleteMode] = useState(false)
 
-    //the real delete: the tile leaves the library, and every placement of it on the
-    //homescreen goes with it — an item pointing at a tile that no longer exists is useless.
-    const deleteTile = (tile: Tile) => {
-        const placements = folders.value.flatMap(f => f.items).filter(i => i.tileId === tile.id).length
+    //select mode: tapping a tile marks it (the "Auswählen" button turns it on, and so does
+    //holding a tile still). The marked tiles are kept across routine changes and searches —
+    //that is what makes "collect, then move" possible — and cleared when the drawer closes.
+    const [isSelectMode, setSelectMode] = useState(false)
+    const [selectedIds, setSelectedIds] = useState<ReadonlySet<number>>(new Set())
+    const toggleSelected = (tileId: number) => {
+        setSelectMode(true)
+        setSelectedIds(prev => {
+            const next = new Set(prev)
+            if (!next.delete(tileId)) next.add(tileId)
+            return next
+        })
+    }
+    //always a fresh Set, also when empty: the tile grid only re-renders its tiles when this
+    //reference changes, and that is how they learn that select mode was turned on or off
+    const clearSelection = () => setSelectedIds(new Set())
+    const enterSelectMode = () => {
+        setDeleteMode(false)
+        clearSelection()
+        setSelectMode(true)
+    }
+    const exitSelectMode = () => {
+        clearSelection()
+        setSelectMode(false)
+    }
+
+    //the real delete: the tiles leave the library, and every placement of them on the
+    //homescreen goes with them — an item pointing at a tile that no longer exists is useless.
+    const deleteTiles = (toDelete: Tile[]) => {
+        const ids = new Set(toDelete.map(t => t.id))
+        const placements = folders.value.flatMap(f => f.items).filter(i => ids.has(i.tileId)).length
         Alert.alert(
-            `Delete "${tile.name}"?`,
+            toDelete.length === 1 ? `Delete "${toDelete[0].name}"?` : `Delete ${toDelete.length} tiles?`,
             placements > 0
-                ? `It's also removed from the homescreen (${placements} placement(s)). This can't be undone.`
+                ? `They're also removed from the homescreen (${placements} placement(s)). This can't be undone.`
                 : "This can't be undone.",
             [
                 {text: "Cancel", style: "cancel"},
                 {
                     text: "Delete", style: "destructive", onPress: () => {
-                        folders.value = folders.value.map(f => ({...f, items: f.items.filter(i => i.tileId !== tile.id)}))
-                        tiles.value = tiles.value.filter(t => t.id !== tile.id)
+                        folders.value = folders.value.map(f => ({...f, items: f.items.filter(i => !ids.has(i.tileId))}))
+                        tiles.value = tiles.value.filter(t => !ids.has(t.id))
+                        setSelectedIds(prev => new Set([...prev].filter(id => !ids.has(id))))
                     }
                 },
             ]
         )
     }
+    const deleteTile = (tile: Tile) => deleteTiles([tile])
 
     //a tile dragged out of the drawer is resolved by the root Homescreen, which runs it
     //through its normal drag (preview, pushing neighbours away, folder create/move-into).
@@ -112,6 +146,7 @@ export function AppDrawer() {
     const finishClose = () => {
         setIsOpen(false)
         setDeleteMode(false)
+        exitSelectMode()
     }
     const animateTo = (open: boolean) => {
         if (open) setIsOpen(true)
@@ -281,7 +316,7 @@ export function AppDrawer() {
                             mode="outlined"
                             dense
                             outlineStyle={{borderRadius: 24}}
-                            placeholder="Apps suchen..."
+                            placeholder="Tiles suchen..."
                             value={query}
                             onChangeText={text => {
                                 setQuery(text)
@@ -291,16 +326,35 @@ export function AppDrawer() {
                         />
                         </View>
                         </GestureDetector>
-                        {isOpen && !isDeleteMode && (
-                            <IconButton iconName={"add"} type={"transparent"}
-                                        onPress={() => createTilePopup.setVisible(true)}/>
-                        )}
-                        {isOpen && (
-                            <IconButton iconName={isDeleteMode ? "close" : "edit"}
-                                        type={isDeleteMode ? "error" : "transparent"}
-                                        onPress={() => setDeleteMode(v => !v)}/>
-                        )}
                     </View>
+                    {/*action row under the search: the drawer's modes. In select mode the same
+                        row turns into the bulk actions ("Verschieben nach…" joins here), so
+                        nothing shifts when marking starts.*/}
+                    {isOpen && (
+                        <View style={{flexDirection: "row", alignItems: "center", gap: 8, marginTop: 8}}>
+                            {isSelectMode ? <>
+                                <IconButton iconName={"close"} type={"transparent"} onPress={exitSelectMode}/>
+                                <Text variant="titleMedium" style={{flex: 1}}>
+                                    {selectedIds.size > 0 ? `${selectedIds.size} ausgewählt` : "Tiles antippen"}
+                                </Text>
+                                <IconButton iconName={"delete"} type={"error"} disabled={selectedIds.size === 0}
+                                            onPress={() => deleteTiles(allTiles.filter(t => selectedIds.has(t.id)))}/>
+                            </> : isDeleteMode ? (
+                                <IconButton iconName={"close"} text={"Fertig"} type={"error"}
+                                            onPress={() => setDeleteMode(false)}/>
+                            ) : <>
+                                <IconButton iconName={"add"} text={"Neu"} type={"transparent"}
+                                            onPress={() => createTilePopup.setVisible(true)}/>
+                                <IconButton iconName={"select"} text={"Auswählen"} type={"transparent"}
+                                            onPress={enterSelectMode}/>
+                                <IconButton iconName={"delete"} text={"Löschen"} type={"transparent"}
+                                            onPress={() => {
+                                                exitSelectMode()
+                                                setDeleteMode(true)
+                                            }}/>
+                            </>}
+                        </View>
+                    )}
                 </View>
             </GestureDetector>
 
@@ -319,6 +373,7 @@ export function AppDrawer() {
                         if (isSearching) {
                             return <TileGrid tiles={searchResults} emptyLabel="Keine Tiles gefunden."
                                               dragPreview={dragPreview} onDrop={handleDrop}
+                                              selectMode={isSelectMode} selectedIds={selectedIds} onToggleSelect={toggleSelected}
                                               onDelete={isDeleteMode ? deleteTile : undefined} onLayout={onLayout}/>
                         }
                         if (activeGroup) {
@@ -331,6 +386,7 @@ export function AppDrawer() {
                                 </TouchableOpacity>
                             )
                             return <TileGrid tiles={activeGroup.tiles} dragPreview={dragPreview} onDrop={handleDrop}
+                                              selectMode={isSelectMode} selectedIds={selectedIds} onToggleSelect={toggleSelected}
                                               onDelete={isDeleteMode ? deleteTile : undefined} header={header} onLayout={onLayout}/>
                         }
                         //~20 routines max, cheap TouchableOpacity items — a plain ScrollView
@@ -404,43 +460,95 @@ type DeleteProps = {
     onDelete?: (tile: Tile) => void
 }
 
+type SelectProps = {
+    //holding a tile still marks it; in select mode a plain tap toggles tiles too
+    selectMode?: boolean
+    selectedIds?: ReadonlySet<number>
+    onToggleSelect?: (tileId: number) => void
+}
+
 //a routine can hold 50+ tiles, and a broad search can match all of them at once — each
 //AppDrawerTile carries its own GestureDetector/Pan recognizer, and mounting hundreds of
 //those simultaneously (as the previous plain View+map inside a ScrollView did) overwhelms
 //react-native-gesture-handler. FlatList only ever mounts what's near the viewport.
-const TileGrid = ({tiles, emptyLabel, dragPreview, onDrop, onDelete, header, onLayout}: {
+const TileGrid = ({tiles, emptyLabel, dragPreview, onDrop, onDelete, selectMode, selectedIds, onToggleSelect, header, onLayout}: {
     tiles: Tile[], emptyLabel?: string, header?: React.ReactNode, onLayout?: (e: any) => void
-} & Partial<DragProps> & DeleteProps) => (
+} & Partial<DragProps> & DeleteProps & SelectProps) => (
     <FlatList
         style={{flex: 1}}
         onLayout={onLayout}
         data={tiles}
+        //renderItem closes over the selection, which FlatList doesn't see as a data change
+        extraData={selectedIds}
         keyExtractor={tile => String(tile.id)}
         numColumns={COLUMNS}
         columnWrapperStyle={{gap: GAP}}
         contentContainerStyle={{gap: GAP, paddingBottom: 12}}
         ListHeaderComponent={header as any}
-        renderItem={({item}) => <AppDrawerTile tile={item} dragPreview={dragPreview} onDrop={onDrop} onDelete={onDelete}/>}
+        renderItem={({item}) => <AppDrawerTile tile={item} dragPreview={dragPreview} onDrop={onDrop} onDelete={onDelete}
+                                               selected={!!selectedIds?.has(item.id)} selectionActive={!!selectMode}
+                                               onToggleSelect={onToggleSelect}/>}
         ListEmptyComponent={!!emptyLabel ? <Text style={{opacity: 0.6}}>{emptyLabel}</Text> : null}
     />
 )
 
-const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete}: { tile: Tile } & Partial<DragProps> & DeleteProps) => {
+const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete, selected, selectionActive, onToggleSelect}: {
+    tile: Tile, selected?: boolean, selectionActive?: boolean
+} & Partial<DragProps> & DeleteProps & SelectProps) => {
     const contrastColor = getContrastColor(tile.color)
     const tileSize = useContext(TileSizeContext)
 
+    //After the hold the finger either moves (drag) or stays put (marks the tile, no need to
+    //let go). The drag preview only shows once it moves; a mark that was already made is
+    //final for this touch — moving afterwards doesn't start a drag.
+    const isHolding = useSharedValue(false)
+    const isDragActive = useSharedValue(false)
+    const hasSelected = useSharedValue(false)
+    const selectTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+    const disarmSelect = () => clearTimeout(selectTimer.current)
+    const armSelect = () => {
+        disarmSelect()
+        selectTimer.current = setTimeout(() => {
+            hasSelected.value = true
+            Haptics.selectionAsync()
+            onToggleSelect?.(tile.id)
+        }, SELECT_STILL_MS)
+    }
+    useEffect(() => disarmSelect, [])
+
     const dragGesture = Gesture.Pan()
         .activateAfterLongPress(TILE_DRAG_DELAY_MS)
-        .onStart((e) => {
-            if (dragPreview) dragPreview.value = {tile, x: e.absoluteX, y: e.absoluteY}
+        .onStart(() => {
+            isHolding.value = true
             runOnJS(Haptics.impactAsync)(Haptics.ImpactFeedbackStyle.Medium)
+            if (onToggleSelect) runOnJS(armSelect)()
         })
         .onUpdate((e) => {
+            if (hasSelected.value) return
+            if (!isDragActive.value) {
+                if (!isHolding.value || Math.hypot(e.translationX, e.translationY) < HOLD_MOVE_SLOP) return
+                isHolding.value = false
+                isDragActive.value = true
+                runOnJS(disarmSelect)()
+            }
             if (dragPreview) dragPreview.value = {tile, x: e.absoluteX, y: e.absoluteY}
         })
         .onEnd((e) => {
+            if (!isDragActive.value) return
             if (dragPreview) dragPreview.value = undefined
             if (onDrop) runOnJS(onDrop)(tile, e.absoluteX, e.absoluteY)
+        })
+        .onFinalize(() => {
+            isHolding.value = false
+            isDragActive.value = false
+            hasSelected.value = false
+            runOnJS(disarmSelect)()
+        })
+    //in select mode a plain tap marks/unmarks — fires only if the pan above let go before
+    //its hold (the Exclusive below)
+    const tapGesture = Gesture.Tap()
+        .onEnd((_e, success) => {
+            if (success && selectionActive && onToggleSelect) runOnJS(onToggleSelect)(tile.id)
         })
 
     const content = (
@@ -448,18 +556,30 @@ const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete}: { tile: Tile } & P
             width: tileSize, height: tileSize,
             backgroundColor: tile.color,
             borderRadius: 12,
+            borderWidth: 3,
+            borderColor: selected ? contrastColor : "transparent",
             alignItems: 'center', justifyContent: 'center',
             padding: 6,
         }}>
             <Text style={{color: contrastColor, fontSize: 13, fontWeight: "600", textAlign: 'center'}} numberOfLines={2}>
                 {tile.name}
             </Text>
+            {selected && (
+                <View style={{
+                    position: "absolute", top: 4, right: 4,
+                    width: 20, height: 20, borderRadius: 10,
+                    backgroundColor: contrastColor,
+                    alignItems: "center", justifyContent: "center",
+                }}>
+                    <Text style={{color: tile.color, fontSize: 13, fontWeight: "800", lineHeight: 16}}>✓</Text>
+                </View>
+            )}
             {onDelete && <RemoveBadge inset onPress={() => onDelete(tile)}/>}
         </View>
     )
 
     if (onDelete) return content
     return (dragPreview && onDrop)
-        ? <GestureDetector gesture={dragGesture}>{content}</GestureDetector>
+        ? <GestureDetector gesture={Gesture.Exclusive(dragGesture, tapGesture)}>{content}</GestureDetector>
         : content
 }

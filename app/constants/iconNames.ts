@@ -4,6 +4,7 @@ export const iconNames = {
     edit: "file-edit-outline",
     delete: "delete",
     add: "plus",
+    select: "checkbox-multiple-marked-outline",
     db: "database",
     starCheck: 'star-check',
     // starRemoved: 'star-remove-outline',
