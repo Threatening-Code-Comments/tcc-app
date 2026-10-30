@@ -1,5 +1,5 @@
 import React, {createContext, useContext, useEffect, useRef, useState} from "react";
-import {Alert, FlatList, Keyboard, Pressable, ScrollView, StyleSheet, TextInput as NativeTextInput, TouchableOpacity, View} from "react-native";
+import {Alert, FlatList, Keyboard, Pressable, ScrollView, StyleSheet, TextInput as NativeTextInput, ToastAndroid, TouchableOpacity, View} from "react-native";
 import {Text, TextInput, useTheme} from "react-native-paper";
 import Animated, {
     Extrapolation,
@@ -20,6 +20,8 @@ import {getAppDrawerDragPoint} from "@homescreen/util";
 import {DRAWER_CANCEL_ZONE_HEIGHT} from "@homescreen/constants";
 import {RemoveBadge} from "@homescreen/ui/components/remove-badge";
 import {useCreateLibraryTilePopup} from "@homescreen/hooks/useCreateTileOrFolderPopup";
+import {useMoveTilesPopup} from "@homescreen/hooks/useMoveTilesPopup";
+import {Icon} from "@components/Icon";
 
 //fixed column count rather than a fixed tile size — a fixed 88px tile plus gaps came out
 //at 3 columns on narrower phones and 4 on wider ones. Tile size is derived from the
@@ -117,6 +119,17 @@ export function AppDrawer() {
         )
     }
     const deleteTile = (tile: Tile) => deleteTiles([tile])
+
+    //moves the marked tiles into another routine. Only rootRoutineId changes, which the
+    //persistence already writes; routine-linked folders on the homescreen follow by themselves
+    //(see syncLinkedFolders), so a moved tile leaves the folder of its old routine.
+    const moveSelectedTiles = (routineId: number, routineName: string) => {
+        const ids = selectedIds
+        tiles.value = tiles.value.map(t => ids.has(t.id) ? {...t, rootRoutineId: routineId} : t)
+        ToastAndroid.show(
+            `${ids.size} ${ids.size === 1 ? "tile" : "tiles"} → ${routineName}`, ToastAndroid.SHORT)
+        exitSelectMode()
+    }
 
     //a tile dragged out of the drawer is resolved by the root Homescreen, which runs it
     //through its normal drag (preview, pushing neighbours away, folder create/move-into).
@@ -222,6 +235,7 @@ export function AppDrawer() {
         rootRoutineId: activeGroup?.routine?.id ?? UNCATEGORIZED,
         routineName: activeGroup?.routine?.name,
     })
+    const moveTilesPopup = useMoveTilesPopup({count: selectedIds.size, onPick: moveSelectedTiles})
 
     //hidden (not unmounted, so isOpen/activeRoutine/query all survive) while one of its own
     //tiles is being dragged — it's just in the way of seeing the homescreen underneath.
@@ -252,6 +266,7 @@ export function AppDrawer() {
     return (
         <>
         {createTilePopup.component}
+        {moveTilesPopup.component}
         {/*clickaway: while open, a tap anywhere above the drawer closes it instead of
             reaching the homescreen underneath. Faded out along with the drawer while one of
             its tiles is dragged (the drag's own gesture keeps the touch either way).*/}
@@ -337,6 +352,9 @@ export function AppDrawer() {
                                 <Text variant="titleMedium" style={{flex: 1}}>
                                     {selectedIds.size > 0 ? `${selectedIds.size} ausgewählt` : "Tiles antippen"}
                                 </Text>
+                                <IconButton iconName={"moveToFolder"} text={"Verschieben"} type={"transparent"}
+                                            disabled={selectedIds.size === 0}
+                                            onPress={() => moveTilesPopup.setVisible(true)}/>
                                 <IconButton iconName={"delete"} type={"error"} disabled={selectedIds.size === 0}
                                             onPress={() => deleteTiles(allTiles.filter(t => selectedIds.has(t.id)))}/>
                             </> : isDeleteMode ? (
@@ -378,9 +396,11 @@ export function AppDrawer() {
                         }
                         if (activeGroup) {
                             const header = (
+                                //a full-width, 52 px high target: this is how you leave the routine
                                 <TouchableOpacity onPress={() => setActiveRoutine(undefined)}
-                                                   style={{flexDirection: "row", alignItems: "center", marginBottom: 14}}>
-                                    <Text variant="titleMedium" style={{opacity: 0.8}}>{"< "}
+                                                   style={{flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, marginBottom: 8}}>
+                                    <Icon iconName={"back"} iconSize={30}/>
+                                    <Text variant="titleLarge" numberOfLines={1} style={{flex: 1}}>
                                         {activeGroup.routine?.name ?? "Ohne Routine"}
                                     </Text>
                                 </TouchableOpacity>
