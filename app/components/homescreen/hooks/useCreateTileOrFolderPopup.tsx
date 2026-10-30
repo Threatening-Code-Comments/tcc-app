@@ -3,9 +3,10 @@ import {usePopup} from "@components/hooks/usePopup";
 import {Text, TextInput} from "react-native-paper";
 import {HS3Element, HS3Folder, HS3Item, HS3LayoutParams, PixelPoint, Routine, Tile} from "@homescreen/types";
 import {TextField} from "rn-material-ui-textfield";
-import {clamp, getElementPath, getNextId, getNextTileId, getRandomColor} from "@homescreen/util";
+import {clamp, getElementPath, getNextId, getRandomColor} from "@homescreen/util";
 import {getContrastColor} from "@components/Colors";
 import {syncRoutineFolder} from "@homescreen/crud/routine_folders";
+import {createLibraryTile} from "@homescreen/crud/createTileOrFolder";
 import {IconButton} from "@components/IconButton";
 import {ScrollView, TouchableOpacity, View} from "react-native";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
@@ -31,14 +32,8 @@ export const useCreateTilePopup = (props: Props) => {
         popup.setVisible(false)
         setName("")
 
-        const newTile: Tile = {
-            id: getNextTileId(tiles.value),
-            name,
-            color: getRandomColor(),
-            mode: 0,
-            rootRoutineId: 0, //uncategorized in the App Drawer for now
-            events: [],
-        }
+        //uncategorized in the App Drawer for now
+        const newTile = createLibraryTile(name, tiles.value)
         tiles.value = [...tiles.value, newTile]
 
         onSubmitP({
@@ -224,6 +219,43 @@ export const useCreateFolderPopup = (props: CreateFolderProps) => {
                    onChangeText={text => setName(text)}/>
 
         <IconButton iconName={"add"} text={"Add"} disabled={name === ""} onPress={onSubmit}/>
+    </View>)
+    const popup = usePopup({children: popupContent})
+
+    return {
+        visible: popup.visible,
+        setVisible: popup.setVisible,
+        component: popup.component,
+    }
+}
+
+type CreateLibraryTileProps = {
+    //where the tile lands in the App Drawer: a routine id, or 0 for "Ohne Routine"
+    rootRoutineId: number
+    routineName: string | undefined
+}
+
+//the App Drawer's "+": a new tile in the library only. Unlike the FAB's "Tile" it isn't
+//placed on the homescreen — it just shows up in the drawer, to be dragged out from there.
+export const useCreateLibraryTilePopup = ({rootRoutineId, routineName}: CreateLibraryTileProps) => {
+    const {tiles} = useHomescreenData()
+    const [name, setName] = React.useState<string>("")
+
+    const onSubmit = () => {
+        popup.setVisible(false)
+        tiles.value = [...tiles.value, createLibraryTile(name.trim(), tiles.value, rootRoutineId)]
+        setName("")
+    }
+
+    const popupContent = (<View style={{display: 'flex', flexDirection: 'column', gap: 20}}>
+        <Text variant={"headlineSmall"}>Create Tile</Text>
+        <Text>Routine: {routineName ?? "Ohne Routine"}</Text>
+
+        <TextInput label={"Name"}
+                   value={name}
+                   onChangeText={text => setName(text)}/>
+
+        <IconButton iconName={"add"} text={"Add"} disabled={name.trim() === ""} onPress={onSubmit}/>
     </View>)
     const popup = usePopup({children: popupContent})
 

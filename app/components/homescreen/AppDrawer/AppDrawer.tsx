@@ -19,6 +19,7 @@ import {useHomescreenData} from "@components/homescreen/homescreen-data-context"
 import {getAppDrawerDragPoint} from "@homescreen/util";
 import {DRAWER_CANCEL_ZONE_HEIGHT} from "@homescreen/constants";
 import {RemoveBadge} from "@homescreen/ui/components/remove-badge";
+import {useCreateLibraryTilePopup} from "@homescreen/hooks/useCreateTileOrFolderPopup";
 
 //fixed column count rather than a fixed tile size — a fixed 88px tile plus gaps came out
 //at 3 columns on narrower phones and 4 on wider ones. Tile size is derived from the
@@ -180,6 +181,13 @@ export function AppDrawer() {
 
     const activeGroup = groups.find(g => g.key === activeRoutine)
 
+    //a new tile goes into the routine that's open right now; from the routine overview or a
+    //search there is none, so it lands in "Ohne Routine"
+    const createTilePopup = useCreateLibraryTilePopup({
+        rootRoutineId: activeGroup?.routine?.id ?? UNCATEGORIZED,
+        routineName: activeGroup?.routine?.name,
+    })
+
     //hidden (not unmounted, so isOpen/activeRoutine/query all survive) while one of its own
     //tiles is being dragged — it's just in the way of seeing the homescreen underneath.
     //Dropping back into this same area (still there, just invisible) still cancels the drag.
@@ -208,6 +216,7 @@ export function AppDrawer() {
 
     return (
         <>
+        {createTilePopup.component}
         {/*clickaway: while open, a tap anywhere above the drawer closes it instead of
             reaching the homescreen underneath. Faded out along with the drawer while one of
             its tiles is dragged (the drag's own gesture keeps the touch either way).*/}
@@ -282,6 +291,10 @@ export function AppDrawer() {
                         />
                         </View>
                         </GestureDetector>
+                        {isOpen && !isDeleteMode && (
+                            <IconButton iconName={"add"} type={"transparent"}
+                                        onPress={() => createTilePopup.setVisible(true)}/>
+                        )}
                         {isOpen && (
                             <IconButton iconName={isDeleteMode ? "close" : "edit"}
                                         type={isDeleteMode ? "error" : "transparent"}
