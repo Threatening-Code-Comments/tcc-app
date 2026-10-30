@@ -1,7 +1,7 @@
 import {sql} from "drizzle-orm";
-import {HS3Folder, Routine, Tile, TileEventStats} from "@components/homescreen/types";
+import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@components/homescreen/types";
 import {db} from "@db/database";
-import {hsFolders, hsItems, routines, tileEvents, tiles} from "@db/schema";
+import {hsFolders, hsItems, pages, routines, tileEvents, tiles} from "@db/schema";
 import {rowsToFolders} from "@homescreen/persistence/rows";
 
 //the real homescreen repository — same signatures as db-mock, so data-source.ts can swap
@@ -42,5 +42,9 @@ export async function getTileEventStatsFromDb(): Promise<TileEventStats> {
 }
 
 export async function getRoutinesFromDb(): Promise<Routine[]> {
-    return db().select({id: routines.id, name: routines.name, color: routines.color}).from(routines)
+    return db().select({id: routines.id, name: routines.name, color: routines.color, rootPageId: routines.rootPageId}).from(routines)
+}
+
+export async function getPagesFromDb(): Promise<Page[]> {
+    return db().select({id: pages.id, name: pages.name, color: pages.color}).from(pages)
 }

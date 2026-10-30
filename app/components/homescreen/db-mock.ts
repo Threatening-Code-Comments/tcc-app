@@ -1,7 +1,8 @@
-import {HS3Folder, Routine, Tile, TileEventStats} from "@components/homescreen/types";
+import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@components/homescreen/types";
 
 type MockData = {
-    routines: Routine[]
+    //the exported mock file predates pages: its routines have no rootPageId
+    routines: Omit<Routine, "rootPageId">[]
     tiles: (Omit<Tile, "events"> & { events: { timestamp: string }[] })[]
 }
 
@@ -31,6 +32,11 @@ export async function getRoutinesFromDb() {
     return routinesFromDb
 }
 
+export async function getPagesFromDb(): Promise<Page[]> {
+    await wait(200)
+    return pagesFromDb
+}
+
 export async function getTileEventStatsFromDb(): Promise<TileEventStats> {
     await wait(200)
     const stats: TileEventStats = new Map()
@@ -48,7 +54,10 @@ export async function getTileEventStatsFromDb(): Promise<TileEventStats> {
 //under local-data/ (gitignored) precisely because it's real personal data; nothing here
 //gets committed. If that file is ever missing, regenerate it from a fresh .db export
 //(see the extraction one-liner in this file's git history) before running the app.
-const routinesFromDb: Routine[] = realData.routines
+//one catch-all page: the mock data has none, and every routine needs one
+const MOCK_PAGE_ID = 1
+const pagesFromDb: Page[] = [{id: MOCK_PAGE_ID, name: "Alle", color: "#888888"}]
+const routinesFromDb: Routine[] = realData.routines.map(r => ({...r, rootPageId: MOCK_PAGE_ID}))
 
 const tilesFromDb: Tile[] = realData.tiles.map(t => ({
     id: t.id,

@@ -1,6 +1,6 @@
 import React, {createContext, MutableRefObject, useContext} from "react";
 import {SharedValue} from "react-native-reanimated";
-import {HS3Folder, Routine, Tile, TileEventStats} from "@components/homescreen/types";
+import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@components/homescreen/types";
 
 /**
  * The central, relatively-stable data both the navigator and every homescreen level
@@ -29,6 +29,7 @@ export type HomescreenDataValue = {
     //(tiles.value during render is a sync copy from the UI runtime, see useHomescreenLibraryData)
     tileById: Map<number, Tile>,
     routines: SharedValue<Routine[]>,
+    pages: SharedValue<Page[]>,
     //tap count + last tap per tile — plain JS, not a SharedValue (see TileEventStats)
     tileEventStats: TileEventStats,
     //the App-Drawer-drag-onto-homescreen bridge: AppDrawer and the Homescreen area are

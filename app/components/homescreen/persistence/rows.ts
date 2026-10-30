@@ -1,4 +1,4 @@
-import {HS3Folder, HS3Item, Tile} from "@homescreen/types";
+import {HS3Folder, HS3Item, Page, Routine, Tile} from "@homescreen/types";
 
 //row shapes of hs_folders / hs_items (see app/db/schema.ts) — kept here as plain types so
 //the mapping stays a pure function that tests can feed without a database.
@@ -27,11 +27,27 @@ export type HsTileRow = {
     rootRoutineId: number,
 }
 
+//the App Drawer's grouping (routines/pages tables). Their rows already have exactly the
+//in-memory shape, so there's no separate mapping function for them, only these row types
+export type HsRoutineRow = {
+    id: number,
+    name: string,
+    color: string,
+    rootPageId: number,
+}
+export type HsPageRow = {
+    id: number,
+    name: string,
+    color: string,
+}
+
 //everything the homescreen persists, as rows — what gets diffed between two saves
 export type HomescreenSnapshot = {
     folders: HsFolderRow[],
     items: HsItemRow[],
     tiles: HsTileRow[],
+    routines: HsRoutineRow[],
+    pages: HsPageRow[],
 }
 
 //the root level has no row of its own — it's the folder with folderId undefined that the
@@ -85,7 +101,7 @@ export function rowsToFolders(folderRows: HsFolderRow[], itemRows: HsItemRow[]):
  * parentId, which isn't guaranteed to be kept in step everywhere). Key order is fixed, so
  * two rows describing the same thing compare equal as JSON.
  */
-export function toSnapshot(folders: HS3Folder[], tiles: Tile[]): HomescreenSnapshot {
+export function toSnapshot(folders: HS3Folder[], tiles: Tile[], routines: Routine[] = [], pages: Page[] = []): HomescreenSnapshot {
     const folderRows: HsFolderRow[] = []
     const itemRows: HsItemRow[] = []
     for (const folder of folders) {
@@ -112,5 +128,10 @@ export function toSnapshot(folders: HS3Folder[], tiles: Tile[]): HomescreenSnaps
     const tileRows: HsTileRow[] = tiles.map(t => ({
         id: t.id, name: t.name, mode: t.mode, color: t.color, rootRoutineId: t.rootRoutineId,
     }))
-    return {folders: folderRows, items: itemRows, tiles: tileRows}
+    //key order fixed here too, so a routine row compares equal to its stored twin as JSON
+    const routineRows: HsRoutineRow[] = routines.map(r => ({
+        id: r.id, name: r.name, color: r.color, rootPageId: r.rootPageId,
+    }))
+    const pageRows: HsPageRow[] = pages.map(p => ({id: p.id, name: p.name, color: p.color}))
+    return {folders: folderRows, items: itemRows, tiles: tileRows, routines: routineRows, pages: pageRows}
 }

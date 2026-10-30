@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from "react";
 import {runOnJS, useAnimatedReaction, useSharedValue} from "react-native-reanimated";
-import {HS3Folder, Routine, Tile, TileEventStats} from "@homescreen/types";
-import {getFoldersFromDb, getRoutinesFromDb, getTileEventStatsFromDb, getTilesFromDb, HOMESCREEN_DATA_SOURCE} from "@components/homescreen/data-source";
+import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@homescreen/types";
+import {getFoldersFromDb, getPagesFromDb, getRoutinesFromDb, getTileEventStatsFromDb, getTilesFromDb, HOMESCREEN_DATA_SOURCE} from "@components/homescreen/data-source";
 import {AppDrawerDropHandler, DragPreview} from "@components/homescreen/homescreen-data-context";
 import {syncRoutineFolders} from "@homescreen/crud/routine_folders";
 import {HomescreenSnapshot, toSnapshot} from "@homescreen/persistence/rows";
@@ -16,6 +16,7 @@ export function useHomescreenLibraryData() {
     const folders = useSharedValue<HS3Folder[]>([]);
     const tiles = useSharedValue<Tile[]>([]);
     const routines = useSharedValue<Routine[]>([]);
+    const pages = useSharedValue<Page[]>([]);
     const dragPreview = useSharedValue<DragPreview | undefined>(undefined);
     const homescreenAreaBounds = useSharedValue<{ x: number, y: number, width: number, height: number } | undefined>(undefined);
     const appDrawerDrop = useRef<AppDrawerDropHandler | undefined>(undefined);
@@ -38,20 +39,23 @@ export function useHomescreenLibraryData() {
     )
 
     useEffect(() => {
-        Promise.all([getFoldersFromDb(), getTilesFromDb(), getRoutinesFromDb(), getTileEventStatsFromDb()])
+        Promise.all([getFoldersFromDb(), getTilesFromDb(), getRoutinesFromDb(), getTileEventStatsFromDb(), getPagesFromDb()])
             .catch(err => {
                 console.log(err)
                 return undefined
             })
             .then(res => {
                 if (!!res) {
-                    const [loadedFolders, loadedTiles, loadedRoutines, loadedStats] = res
+                    const [loadedFolders, loadedTiles, loadedRoutines, loadedStats, loadedPages] = res
                     folders.value = loadedFolders
                     tiles.value = loadedTiles
                     routines.value = loadedRoutines
+                    pages.value = loadedPages
                     mirrorTiles(loadedTiles)
                     setTileEventStats(loadedStats)
-                    if (HOMESCREEN_DATA_SOURCE === "db") setLoadedSnapshot(toSnapshot(loadedFolders, loadedTiles))
+                    if (HOMESCREEN_DATA_SOURCE === "db") {
+                        setLoadedSnapshot(toSnapshot(loadedFolders, loadedTiles, loadedRoutines, loadedPages))
+                    }
                     setDataLoaded(true)
                 }
             })
@@ -72,7 +76,7 @@ export function useHomescreenLibraryData() {
         }, [folders, tiles, routines]
     )
 
-    usePersistHomescreen(folders, tiles, loadedSnapshot)
+    usePersistHomescreen(folders, tiles, routines, pages, loadedSnapshot)
 
-    return {folders, tiles, tileById, routines, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, dataLoaded}
+    return {folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, dataLoaded}
 }

@@ -1,5 +1,9 @@
 import {PlacementGrid} from "./placementGrid";
-export type {Tile, TileEvent, Routine} from "@app/constants/DbTypes";
+import type {Routine as DbRoutine} from "@app/constants/DbTypes";
+
+export type {Tile, TileEvent, Page} from "@app/constants/DbTypes";
+//the homescreen needs to know which page a routine sits on (the rest of the app doesn't)
+export type Routine = DbRoutine & { rootPageId: number }
 
 export type PixelValue = number;
 export type GridValue = number
