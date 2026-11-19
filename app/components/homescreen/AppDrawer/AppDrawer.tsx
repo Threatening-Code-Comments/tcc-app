@@ -14,7 +14,7 @@ import {Gesture, GestureDetector} from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
 import {IconButton} from "@components/IconButton";
 import {getContrastColor} from "@components/Colors";
-import {Routine, Tile} from "@components/homescreen/types";
+import {Page, Routine, Tile} from "@components/homescreen/types";
 import {useHomescreenData} from "@components/homescreen/homescreen-data-context";
 import {getAppDrawerDragPoint} from "@homescreen/util";
 import {DRAWER_CANCEL_ZONE_HEIGHT} from "@homescreen/constants";
@@ -62,11 +62,13 @@ type RoutineGroup = { key: number | typeof UNCATEGORIZED_KEY, routine?: Routine,
  * tiles from the library instead (the homescreen's own "×" only removes placements).
  */
 export function AppDrawer() {
-    const {tiles, routines, folders, dragPreview, homescreenAreaBounds, appDrawerDrop} = useHomescreenData()
+    const {tiles, routines, pages, folders, dragPreview, homescreenAreaBounds, appDrawerDrop} = useHomescreenData()
     const {colors} = useTheme()
     const [isOpen, setIsOpen] = useState(false)
     const [query, setQuery] = useState("")
     const [activeRoutine, setActiveRoutine] = useState<number | typeof UNCATEGORIZED_KEY | undefined>(undefined)
+    //the page chip that narrows the routine overview; undefined = "Alle"
+    const [activePage, setActivePage] = useState<number | undefined>(undefined)
     const [tileSize, setTileSize] = useState(FALLBACK_TILE_SIZE)
     const [isDeleteMode, setDeleteMode] = useState(false)
 
@@ -140,14 +142,14 @@ export function AppDrawer() {
         if (placed) close() //placed it — get out of the way and show the result
     }
 
-    //bridges tiles.value/routines.value changes (e.g. a new tile created elsewhere) into
+    //bridges tiles/routines/pages changes (e.g. a new tile created elsewhere) into
     //a re-render, same pattern used throughout the homescreen for SharedValue-backed reads.
     const [, setRefreshTick] = useState(false)
     useAnimatedReaction(
-        () => tiles.value.length + routines.value.length,
+        () => tiles.value.length + routines.value.length + pages.value.length,
         (current, previous) => {
             if (current !== previous) runOnJS(setRefreshTick)(t => !t)
-        }, [tiles, routines]
+        }, [tiles, routines, pages]
     )
 
     //the drawer's height is driven directly (drag, then spring to open/closed), isOpen only
@@ -228,6 +230,17 @@ export function AppDrawer() {
     ].filter(g => g.tiles.length > 0)
 
     const activeGroup = groups.find(g => g.key === activeRoutine)
+
+    //Pages are only a filter on the routine overview, never a level of their own, and the
+    //chips appear only once there is more than one page — a fresh install stays flat. A page
+    //that has gone away falls back to "Alle". "Ohne Routine" belongs to no page, so it only
+    //shows under "Alle". Search and an opened routine ignore the filter on purpose.
+    const allPages = pages.value
+    const showPageChips = allPages.length > 1
+    const pageFilter = showPageChips && allPages.some(p => p.id === activePage) ? activePage : undefined
+    const overviewGroups = pageFilter === undefined
+        ? groups
+        : groups.filter(g => g.routine?.rootPageId === pageFilter)
 
     //a new tile goes into the routine that's open right now; from the routine overview or a
     //search there is none, so it lands in "Ohne Routine"
@@ -415,7 +428,8 @@ export function AppDrawer() {
                         //gesture handler with hundreds of simultaneously mounted recognizers.
                         return (
                             <ScrollView style={{flex: 1}} onLayout={onLayout}>
-                                <RoutineGrid groups={groups} onSelect={setActiveRoutine}/>
+                                {showPageChips && <PageChips pages={allPages} active={pageFilter} onSelect={setActivePage}/>}
+                                <RoutineGrid groups={overviewGroups} onSelect={setActiveRoutine}/>
                             </ScrollView>
                         )
                     })()}
@@ -424,6 +438,34 @@ export function AppDrawer() {
             )}
         </Animated.View>
         </>
+    )
+}
+
+//"Alle | <page> | <page> …" above the routine overview. The selected chip is filled with its
+//page's colour (the same colour language as the routines below), the others are outlined.
+const PageChips = ({pages, active, onSelect}: {
+    pages: Page[]
+    active: number | undefined
+    onSelect: (pageId: number | undefined) => void
+}) => {
+    const {colors} = useTheme()
+    const chip = (key: string, label: string, color: string, selected: boolean, onPress: () => void) => (
+        <TouchableOpacity key={key} onPress={onPress}>
+            <View style={{
+                paddingHorizontal: 16, minHeight: 40, justifyContent: "center",
+                borderRadius: 20, borderWidth: 2, borderColor: color,
+                backgroundColor: selected ? color : "transparent",
+            }}>
+                <Text style={{color: selected ? getContrastColor(color) : color, fontWeight: "600"}}>{label}</Text>
+            </View>
+        </TouchableOpacity>
+    )
+    return (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}
+                    style={{flexGrow: 0, marginBottom: 12}} contentContainerStyle={{gap: 8}}>
+            {chip("all", "Alle", colors.onSurfaceVariant, active === undefined, () => onSelect(undefined))}
+            {pages.map(p => chip(String(p.id), p.name, p.color, active === p.id, () => onSelect(p.id)))}
+        </ScrollView>
     )
 }
 
