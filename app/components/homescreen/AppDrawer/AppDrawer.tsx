@@ -13,6 +13,7 @@ import Animated, {
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
 import {IconButton} from "@components/IconButton";
+import {hideTooltip} from "@components/Tooltip";
 import {getContrastColor} from "@components/Colors";
 import {Page, Routine, Tile} from "@components/homescreen/types";
 import {useHomescreenData} from "@components/homescreen/homescreen-data-context";
@@ -214,6 +215,13 @@ export function AppDrawer() {
         const placed = appDrawerDrop.current?.(cancelled) ?? false
         if (placed) close() //placed it — get out of the way and show the result
     }
+
+    //a tooltip goes away with any interaction. Touches on buttons dismiss it by themselves
+    //(see tooltipDismissTouchProps); gestures don't go through that, so everything the drawer
+    //does is covered here: it opening/closing, a mode or selection change, navigating, searching
+    useEffect(() => {
+        hideTooltip()
+    }, [isOpen, isSelectMode, isDeleteMode, selectedIds, selectedRoutineIds, activeRoutine, activePage, query])
 
     //bridges tiles/routines/pages changes (e.g. a new tile created elsewhere) into
     //a re-render, same pattern used throughout the homescreen for SharedValue-backed reads.
@@ -421,6 +429,7 @@ export function AppDrawer() {
                     </View>
                     <View style={{flexDirection: "row", alignItems: "center", gap: 8}}>
                         <IconButton iconName={isOpen ? "arrowDown" : "arrowUp"} type={"transparent"}
+                                    tooltip={isOpen ? "Drawer schließen" : "Drawer öffnen"}
                                     onPress={toggleModal}/>
                         <GestureDetector gesture={searchTapGesture}>
                         <View style={{flex: 1}} pointerEvents={isOpen ? "auto" : "box-only"}>
@@ -452,17 +461,19 @@ export function AppDrawer() {
                                         : selectionCount > 0 ? `${selectionCount} gewählt`
                                             : "Antippen"}
                                 </Text>
-                                <IconButton iconName={"place"} type={"transparent"}
+                                <IconButton iconName={"place"} type={"transparent"} tooltip={"Auf Homescreen platzieren"}
                                             disabled={selectionCount === 0} onPress={placeSelected}/>
-                                <IconButton iconName={"moveToFolder"} type={"transparent"}
+                                <IconButton iconName={"moveToFolder"} type={"transparent"} tooltip={"Verschieben nach…"}
                                             disabled={selectionCount === 0}
                                             onPress={() => (hasRoutineSelection ? moveRoutinesPopup : moveTilesPopup).setVisible(true)}/>
                                 {/*deleting routines (with their tiles) is left out for now*/}
                                 {!hasRoutineSelection && (
-                                    <IconButton iconName={"delete"} type={"error"} disabled={selectionCount === 0}
+                                    <IconButton iconName={"delete"} type={"error"} tooltip={"Löschen"}
+                                                disabled={selectionCount === 0}
                                                 onPress={() => deleteTiles(allTiles.filter(t => selectedIds.has(t.id)))}/>
                                 )}
-                                <IconButton iconName={"close"} type={"transparent"} onPress={exitSelectMode}/>
+                                <IconButton iconName={"close"} type={"transparent"} tooltip={"Auswahl beenden"}
+                                            onPress={exitSelectMode}/>
                             </> : isDeleteMode ? (
                                 <IconButton iconName={"close"} text={"Fertig"} type={"error"}
                                             onPress={() => setDeleteMode(false)}/>

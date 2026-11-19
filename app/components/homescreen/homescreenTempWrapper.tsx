@@ -6,6 +6,7 @@ import {HomescreenNavigator} from "@components/homescreen/navigator";
 import {useHomescreenLibraryData} from "@components/homescreen/hooks/useHomescreenLibraryData";
 import {HomescreenDataProvider} from "@components/homescreen/homescreen-data-context";
 import {DragPreviewOverlay} from "@components/homescreen/ui/components/drag-preview-overlay";
+import {TooltipHost, tooltipDismissTouchProps} from "@components/Tooltip";
 
 export const HomescreenTempWrapper = () => {
     const {colors} = useTheme();
@@ -22,7 +23,8 @@ export const HomescreenTempWrapper = () => {
     }
 
     return (
-        <View ref={gridRef} onLayout={measureBounds} style={[styles.grid, {backgroundColor: colors.background}]}>
+        <View ref={gridRef} onLayout={measureBounds} style={[styles.grid, {backgroundColor: colors.background}]}
+              {...tooltipDismissTouchProps}>
             {dataLoaded
                 ? <HomescreenDataProvider value={{folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, placeRequest}}>
                     <HomescreenNavigator/>
@@ -30,6 +32,7 @@ export const HomescreenTempWrapper = () => {
                     <DragPreviewOverlay/>
                 </HomescreenDataProvider>
                 : <Text variant={"headlineMedium"}>Loading...</Text>}
+            <TooltipHost/>
         </View>
     )
 }
