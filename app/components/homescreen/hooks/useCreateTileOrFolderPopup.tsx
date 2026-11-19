@@ -271,9 +271,15 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
 
     const elementBuffer = useSharedValue(null)
     const startCoordinates = useSharedValue(null)
+    //whether a rectangle has been dragged out yet (what enables Save). Plain React state: the
+    //buffer above only changes on the UI thread, and reading it while rendering only shows the
+    //latest value if something else happens to re-render — which the "+" flow does by itself
+    //(its popups), but the drawer's "Platzieren" doesn't, so Save used to stay disabled there.
+    const [hasLayout, setHasLayout] = useState(false)
 
     const dismiss = () => {
         setElement(undefined)
+        setHasLayout(false)
         elementBuffer.value = undefined
         startCoordinates.value = undefined
     }
@@ -283,6 +289,7 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
     }
     //after a confirm: on to the next queued element, or close if there is none
     const advance = () => {
+        setHasLayout(false)
         elementBuffer.value = undefined
         startCoordinates.value = undefined
         setElement(props.takeNext?.())
@@ -306,6 +313,7 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
 
             elementBuffer.value = newElement
 
+            runOnJS(setHasLayout)(true)
             runOnJS(props.onStart)(newElement, coordinates);
         })
         .onUpdate((e) => {
@@ -340,7 +348,7 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
                             marginTop: -20
                         }}>
                         <IconButton iconName={"save"} text={"Save"}
-                                    disabled={!elementBuffer.value || !props.canConfirm}
+                                    disabled={!hasLayout || !props.canConfirm}
                                     onPress={() => {
                                         props.onConfirm(elementBuffer.value)
                                         advance()
@@ -358,7 +366,7 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
         } else {
             setComponent(null)
         }
-    }, [elementToCreate, !!elementBuffer.value, props.canConfirm, props.caption])
+    }, [elementToCreate, hasLayout, props.canConfirm, props.caption])
 
 
     return {

@@ -233,6 +233,18 @@ export function AppDrawer() {
         if (placed) close() //placed it — get out of the way and show the result
     }
 
+    //select mode ends by itself once the last marked element is unmarked (or deleted). Entering
+    //it with the button starts empty on purpose, so it only counts after something was marked.
+    const hadSelection = useRef(false)
+    useEffect(() => {
+        if (selectedIds.size > 0 || selectedRoutineIds.size > 0) {
+            hadSelection.current = true
+        } else if (hadSelection.current) {
+            hadSelection.current = false
+            setSelectMode(false)
+        }
+    }, [selectedIds, selectedRoutineIds])
+
     //a tooltip goes away with any interaction. Touches on buttons dismiss it by themselves
     //(see tooltipDismissTouchProps); gestures don't go through that, so everything the drawer
     //does is covered here: it opening/closing, a mode or selection change, navigating, searching

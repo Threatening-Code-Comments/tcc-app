@@ -8,7 +8,7 @@ import {hideTooltipAfter, showTooltip} from './Tooltip'
 //how long a button is held before its tooltip appears (Android's long-press time, which is
 //what its own tooltips wait for) and how long it lingers once the finger is lifted
 const TOOLTIP_HOLD_MS = 500
-const TOOLTIP_LINGER_MS = 200
+const TOOLTIP_LINGER_MS = 750
 
 type IconButtonProps = {
     iconName: IconName,
