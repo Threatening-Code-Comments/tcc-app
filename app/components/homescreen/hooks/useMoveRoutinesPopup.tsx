@@ -1,9 +1,10 @@
 import React from "react";
-import {ScrollView, TouchableOpacity, View} from "react-native";
+import {ScrollView, View} from "react-native";
 import {Text} from "react-native-paper";
 import {usePopup} from "@components/hooks/usePopup";
 import {useHomescreenData} from "@components/homescreen/homescreen-data-context";
 import {NewTargetForm} from "@homescreen/ui/components/new-target-form";
+import {TargetCard} from "@homescreen/ui/components/target-card";
 
 type Props = {
     //how many routines are being moved (only for the title)
@@ -47,28 +48,15 @@ export const useMoveRoutinesPopup = ({count, onPick, onCreate}: Props) => {
             <ScrollView style={{maxHeight: 360}}>
                 <View style={{flexDirection: "row", flexWrap: "wrap", gap: 8}}>
                     {/*dashed: not a target yet, makes one and moves the routines onto it*/}
-                    <TouchableOpacity onPress={() => setCreating(true)}>
-                        <View style={{
-                            paddingHorizontal: 12, paddingVertical: 8,
-                            borderRadius: 10, borderWidth: 2, borderStyle: "dashed", borderColor: "gray",
-                        }}>
-                            <Text style={{opacity: 0.8, fontWeight: "600"}}>+ New page…</Text>
-                        </View>
-                    </TouchableOpacity>
+                    <TargetCard label={"+ New page…"} color={"gray"} variant={"dashed"}
+                                onPress={() => setCreating(true)}/>
                     {allPages.map(page => (
-                        <TouchableOpacity key={page.id} onPress={() => {
-                            close()
-                            onPick(page.id, page.name)
-                        }}>
-                            <View style={{
-                                paddingHorizontal: 12, paddingVertical: 8,
-                                borderRadius: 10, borderWidth: 2, borderColor: page.color,
-                            }}>
-                                <Text style={{color: page.color, fontWeight: "600"}}>
-                                    {page.name} ({routineCountByPage.get(page.id) ?? 0})
-                                </Text>
-                            </View>
-                        </TouchableOpacity>
+                        <TargetCard key={page.id} label={page.name} color={page.color}
+                                    count={routineCountByPage.get(page.id) ?? 0}
+                                    onPress={() => {
+                                        close()
+                                        onPick(page.id, page.name)
+                                    }}/>
                     ))}
                 </View>
             </ScrollView>

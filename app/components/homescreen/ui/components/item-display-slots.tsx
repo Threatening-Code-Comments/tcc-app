@@ -34,20 +34,20 @@ function ItemDisplaySlotName({value, orientation, contrastColor}: {
     </View>);
 }
 
-//the slot's label with its icon above it (not beside it — beside takes the width the label needs)
-function IconWithText({iconName, text, orientation, contrastColor}: {
+//the slot's label with its icon above it (not beside it — beside takes the width the label needs).
+//Centered, so it sits on the same axis as the value underneath it.
+function IconWithText({iconName, text, contrastColor}: {
     iconName: IconName,
-    orientation: SlotOrientation,
     text: string,
     contrastColor: string,
 }) {
-    return (<View style={{alignItems: getFlexAlignForSlotAlignment(orientation)}}>
+    return (<View style={{alignItems: 'center'}}>
         <Icon iconName={iconName} color={contrastColor} iconSize={15}/>
         <Text variant={"bodySmall"} style={{color: contrastColor}}>{text}</Text>
     </View>)
 }
 
-function ItemDisplaySlotTotalTaps({value, orientation, contrastColor}: {
+function ItemDisplaySlotTotalTaps({value, contrastColor}: {
     value: number | string,
     orientation: SlotOrientation,
     contrastColor: string
@@ -55,15 +55,10 @@ function ItemDisplaySlotTotalTaps({value, orientation, contrastColor}: {
 
     return (<View style={{
         ...utilStyles.full, ...utilStyles.column,
-        justifyContent: 'flex-start', alignItems: getFlexAlignForSlotAlignment(orientation)
+        justifyContent: 'flex-start', alignItems: 'center'
     }}>
 
-        <View style={{...utilStyles.centerRow}}>
-            <IconWithText contrastColor={contrastColor}
-                          iconName={"tap"} orientation={orientation}
-                          text={"Total"}
-            />
-        </View>
+        <IconWithText contrastColor={contrastColor} iconName={"tap"} text={"Total"}/>
 
         <View style={{width: '100%', alignItems: 'center'}}>
             <Text style={{color: contrastColor}} variant={"bodyMedium"}>
@@ -71,17 +66,6 @@ function ItemDisplaySlotTotalTaps({value, orientation, contrastColor}: {
             </Text>
         </View>
     </View>);
-}
-
-const getFlexAlignForSlotAlignment = (alignment: SlotOrientation) => {
-    switch (alignment) {
-        case "center":
-            return "center";
-        case "right":
-            return "flex-end";
-        case "left":
-            return "flex-start";
-    }
 }
 
 const ItemDisplaySlotTimeSinceLast: React.FC<{ value: Date, orientation: SlotOrientation, contrastColor: string }> =
@@ -103,16 +87,9 @@ const ItemDisplaySlotTimeSinceLast: React.FC<{ value: Date, orientation: SlotOri
         return (
             <View style={{
                 ...utilStyles.full, ...utilStyles.column,
-                alignContent: 'flex-start',
+                alignItems: 'center',
             }}>
-                <View style={{
-                    width: '100%', ...utilStyles.row,
-                    justifyContent: getFlexAlignForSlotAlignment(orientation)
-                }}>
-                    <IconWithText iconName={"clockOutline"}
-                                  contrastColor={contrastColor}
-                                  orientation={orientation} text={"Last"}/>
-                </View>
+                <IconWithText iconName={"clockOutline"} contrastColor={contrastColor} text={"Last"}/>
 
                 <View style={{width: '100%', alignItems: 'center'}}>
                     <Text style={{

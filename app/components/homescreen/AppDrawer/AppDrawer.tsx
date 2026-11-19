@@ -325,6 +325,7 @@ export function AppDrawer() {
 
     const isSearching = query.trim().length > 0
     const searchResults = isSearching ? allTiles.filter(matchesQuery) : []
+    const nameMatches = (name: string) => name.toLowerCase().includes(query.trim().toLowerCase())
 
     const groups: RoutineGroup[] = [
         ...allRoutines.map((routine): RoutineGroup => ({
@@ -347,6 +348,17 @@ export function AppDrawer() {
     const overviewGroups = pageFilter === undefined
         ? groups
         : groups.filter(g => g.routine?.rootPageId === pageFilter)
+
+    //The search finds pages and routines as well as tiles: they show above the tiles, and
+    //opening one ends the search. Pages only count when chips exist (one page isn't shown),
+    //and a routine without tiles is as hidden here as in the overview.
+    const matchedPages = isSearching && showPageChips ? allPages.filter(p => nameMatches(p.name)) : []
+    const matchedGroups = isSearching ? groups.filter(g => g.routine && nameMatches(g.routine.name)) : []
+    const openFromSearch = (open: () => void) => {
+        setQuery("")
+        Keyboard.dismiss()
+        open()
+    }
 
     //a new tile goes into the routine that's open right now; from the routine overview or a
     //search there is none, so it lands in "Ohne Routine"
@@ -539,7 +551,26 @@ export function AppDrawer() {
                         const onLayout = e => measureTileSize(e.nativeEvent.layout.width)
 
                         if (isSearching) {
-                            return <TileGrid tiles={searchResults} emptyLabel="Keine Tiles gefunden."
+                            const found = matchedPages.length + matchedGroups.length
+                            const header = found > 0 ? (
+                                <View>
+                                    {matchedPages.length > 0 && (
+                                        <PageChips pages={matchedPages} active={pageFilter} withAll={false}
+                                                   onSelect={pageId => openFromSearch(() => {
+                                                       setActiveRoutine(undefined)
+                                                       setActivePage(pageId)
+                                                   })}/>
+                                    )}
+                                    {matchedGroups.length > 0 && (
+                                        <RoutineGrid groups={matchedGroups}
+                                                     onSelect={key => openFromSearch(() => setActiveRoutine(key))}
+                                                     selectMode={isSelectMode} selectedIds={selectedRoutineIds}
+                                                     onToggleSelect={toggleSelectedRoutine}/>
+                                    )}
+                                </View>
+                            ) : undefined
+                            return <TileGrid tiles={searchResults} header={header}
+                                              emptyLabel={found > 0 ? undefined : "Nichts gefunden."}
                                               dragPreview={dragPreview} onDrop={handleDrop}
                                               selectMode={isSelectMode} selectedIds={selectedIds} onToggleSelect={toggleSelected}
                                               onDelete={isDeleteMode ? deleteTile : undefined} onLayout={onLayout}/>
@@ -594,10 +625,12 @@ const CheckBadge = ({color, checkColor}: { color: string, checkColor: string }) 
 
 //"Alle | <page> | <page> …" above the routine overview. The selected chip is filled with its
 //page's colour (the same colour language as the routines below), the others are outlined.
-const PageChips = ({pages, active, onSelect}: {
+const PageChips = ({pages, active, onSelect, withAll = true}: {
     pages: Page[]
     active: number | undefined
     onSelect: (pageId: number | undefined) => void
+    //the "Alle" chip (not among search results, where it would match nothing)
+    withAll?: boolean
 }) => {
     const {colors} = useTheme()
     const chip = (key: string, label: string, color: string, selected: boolean, onPress: () => void) => (
@@ -614,7 +647,7 @@ const PageChips = ({pages, active, onSelect}: {
     return (
         <ScrollView horizontal showsHorizontalScrollIndicator={false}
                     style={{flexGrow: 0, marginBottom: 12}} contentContainerStyle={{gap: 8}}>
-            {chip("all", "Alle", colors.onSurfaceVariant, active === undefined, () => onSelect(undefined))}
+            {withAll && chip("all", "Alle", colors.onSurfaceVariant, active === undefined, () => onSelect(undefined))}
             {pages.map(p => chip(String(p.id), p.name, p.color, active === p.id, () => onSelect(p.id)))}
         </ScrollView>
     )

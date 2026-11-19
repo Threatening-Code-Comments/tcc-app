@@ -4,6 +4,7 @@ import {Text, TextInput} from "react-native-paper";
 import {usePopup} from "@components/hooks/usePopup";
 import {useHomescreenData} from "@components/homescreen/homescreen-data-context";
 import {NewTargetForm} from "@homescreen/ui/components/new-target-form";
+import {TargetCard} from "@homescreen/ui/components/target-card";
 import {Page} from "@homescreen/types";
 
 //"Ohne Routine": the App Drawer's catch-all for tiles with rootRoutineId 0
@@ -76,18 +77,11 @@ export const useMoveTilesPopup = ({count, onPick, onCreateRoutine, onCreatePage,
     const routineResults = allRoutines.filter(r =>
         searching ? matches(r.name) : r.rootPageId === currentPage?.id)
 
-    const chip = (key: string | number, label: string, color: string, onPress: () => void, dashed = false) => (
-        <TouchableOpacity key={key} onPress={onPress}>
-            <View style={{
-                paddingHorizontal: 12, paddingVertical: 8,
-                borderRadius: 10, borderWidth: 2, borderColor: color, borderStyle: dashed ? "dashed" : "solid",
-            }}>
-                <Text style={{color: dashed ? undefined : color, opacity: dashed ? 0.8 : 1, fontWeight: "600"}}>{label}</Text>
-            </View>
-        </TouchableOpacity>
+    const uncategorizedCard = (
+        <TargetCard key="none" label={UNCATEGORIZED_NAME} color={"gray"}
+                    count={tileCountByRoutine.get(UNCATEGORIZED_ROUTINE_ID) ?? 0}
+                    onPress={() => pick(UNCATEGORIZED_ROUTINE_ID, UNCATEGORIZED_NAME)}/>
     )
-    const uncategorizedChip = chip("none", `${UNCATEGORIZED_NAME} (${tileCountByRoutine.get(UNCATEGORIZED_ROUTINE_ID) ?? 0})`,
-        "gray", () => pick(UNCATEGORIZED_ROUTINE_ID, UNCATEGORIZED_NAME))
 
     //"Pages › Lifestyle": tapping "Pages" goes back up
     const breadcrumb = (
@@ -136,17 +130,23 @@ export const useMoveTilesPopup = ({count, onPick, onCreateRoutine, onCreatePage,
                 <View style={{flexDirection: "row", flexWrap: "wrap", gap: 8}}>
                     {/*dashed: not a target yet, makes one (inside the current page, or a page)*/}
                     {!searching && (currentPage
-                        ? chip("new-routine", "+ New routine…", "gray", () => setCreating("routine"), true)
-                        : chip("new-page", "+ New page…", "gray", () => setCreating("page"), true))}
+                        ? <TargetCard key="new-routine" label={"+ New routine…"} color={"gray"} variant={"dashed"}
+                                      onPress={() => setCreating("routine")}/>
+                        : <TargetCard key="new-page" label={"+ New page…"} color={"gray"} variant={"dashed"}
+                                      onPress={() => setCreating("page")}/>)}
                     {/*at the top: the pages, to step into one*/}
-                    {!searching && !currentPage && allPages.map(page =>
-                        chip(`page-${page.id}`, `${page.name} (${routineCountByPage.get(page.id) ?? 0})`,
-                            page.color, () => setLevel(page.id)))}
+                    {!searching && !currentPage && allPages.map(page => (
+                        <TargetCard key={`page-${page.id}`} label={page.name} color={page.color}
+                                    count={routineCountByPage.get(page.id) ?? 0}
+                                    onPress={() => setLevel(page.id)}/>
+                    ))}
                     {/*in a page (or when searching): its routines, the targets*/}
-                    {(searching || currentPage) && routineResults.map(routine =>
-                        chip(`routine-${routine.id}`, `${routine.name} (${tileCountByRoutine.get(routine.id) ?? 0})`,
-                            routine.color, () => pick(routine.id, routine.name)))}
-                    {(!searching || matches(UNCATEGORIZED_NAME)) && uncategorizedChip}
+                    {(searching || currentPage) && routineResults.map(routine => (
+                        <TargetCard key={`routine-${routine.id}`} label={routine.name} color={routine.color}
+                                    count={tileCountByRoutine.get(routine.id) ?? 0}
+                                    onPress={() => pick(routine.id, routine.name)}/>
+                    ))}
+                    {(!searching || matches(UNCATEGORIZED_NAME)) && uncategorizedCard}
                     {searching && routineResults.length === 0 && !matches(UNCATEGORIZED_NAME) && (
                         <Text style={{opacity: 0.6}}>No routines found.</Text>
                     )}
