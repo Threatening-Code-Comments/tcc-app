@@ -7,9 +7,6 @@ import {syncRoutineFolder} from "@homescreen/crud/routine_folders";
  * functions over the lists, so crud/ stays free of the database (see usePersistHomescreen).
  */
 
-//name of the page that gets created when a routine is made while there is no page at all
-export const DEFAULT_PAGE_NAME = "Standard"
-
 //ids start at 1: Tile.rootRoutineId 0 means "Ohne Routine" and must never be a real routine
 const nextId = (list: { id: number }[]) => list.reduce((max, x) => Math.max(max, x.id), 0) + 1
 

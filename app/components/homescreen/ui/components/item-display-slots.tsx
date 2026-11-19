@@ -34,24 +34,17 @@ function ItemDisplaySlotName({value, orientation, contrastColor}: {
     </View>);
 }
 
-function IconWithText({iconName, text, orientation, textOffset = 0, contrastColor}: {
+//the slot's label with its icon above it (not beside it — beside takes the width the label needs)
+function IconWithText({iconName, text, orientation, contrastColor}: {
     iconName: IconName,
     orientation: SlotOrientation,
     text: string,
     contrastColor: string,
-    textOffset?: number,
 }) {
-    if (orientation !== "right") {
-        return (<>
-            <Icon iconName={iconName} color={contrastColor} iconSize={15}/>
-            <Text style={{marginLeft: textOffset, color: contrastColor}} variant={"bodySmall"}>{text}</Text>
-        </>)
-    } else {
-        return (<>
-            <Text variant={"bodySmall"} style={{color: contrastColor,}}>{text}</Text>
-            <Icon iconName={iconName} color={contrastColor} iconSize={15}/>
-        </>)
-    }
+    return (<View style={{alignItems: getFlexAlignForSlotAlignment(orientation)}}>
+        <Icon iconName={iconName} color={contrastColor} iconSize={15}/>
+        <Text variant={"bodySmall"} style={{color: contrastColor}}>{text}</Text>
+    </View>)
 }
 
 function ItemDisplaySlotTotalTaps({value, orientation, contrastColor}: {
@@ -68,7 +61,7 @@ function ItemDisplaySlotTotalTaps({value, orientation, contrastColor}: {
         <View style={{...utilStyles.centerRow}}>
             <IconWithText contrastColor={contrastColor}
                           iconName={"tap"} orientation={orientation}
-                          text={"Total"} textOffset={-4}
+                          text={"Total"}
             />
         </View>
 

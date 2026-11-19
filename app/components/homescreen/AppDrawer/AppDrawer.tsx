@@ -28,7 +28,6 @@ import {PlaceTarget} from "@components/homescreen/homescreen-data-context";
 import {
     createPage,
     createRoutine,
-    DEFAULT_PAGE_NAME,
     moveRoutinesToPage,
     moveTilesToRoutine
 } from "@homescreen/crud/library";
@@ -191,20 +190,17 @@ export function AppDrawer() {
         else placeIn(undefined)
     }
 
-    //the page a new routine goes on: the chosen one, else the first; with no page at all (a
-    //fresh install) a default one is made — a routine can't exist without a page, and with a
-    //single page the drawer doesn't show pages anyway
-    const resolvePageForNewRoutine = (chosen: number | undefined): number => {
-        const existing = pages.value
-        if (chosen !== undefined && existing.some(p => p.id === chosen)) return chosen
-        if (existing.length > 0) return existing[0].id
-        const page = createPage(DEFAULT_PAGE_NAME, existing)
-        pages.value = [page]
-        return page.id
+    //"+ New page…" in the tile picker: just the page — the picker steps into it, so a routine
+    //can be made there and the tiles moved into that
+    const createPageForPicker = (name: string): Page => {
+        const page = createPage(name, pages.value)
+        pages.value = [...pages.value, page]
+        return page
     }
-    //"+ New routine…" in the move picker: make it, and the marked tiles go straight into it
-    const createRoutineAndMoveTiles = (name: string, chosenPage: number | undefined) => {
-        const routine = createRoutine(name, resolvePageForNewRoutine(chosenPage), routines.value)
+    //"+ New routine…" inside a page of the tile picker: make it, and the marked tiles go
+    //straight into it
+    const createRoutineAndMoveTiles = (name: string, pageId: number) => {
+        const routine = createRoutine(name, pageId, routines.value)
         routines.value = [...routines.value, routine]
         moveSelectedTiles(routine.id, routine.name)
     }
@@ -359,7 +355,8 @@ export function AppDrawer() {
         routineName: activeGroup?.routine?.name,
     })
     const moveTilesPopup = useMoveTilesPopup({
-        count: selectedIds.size, onPick: moveSelectedTiles, onCreate: createRoutineAndMoveTiles,
+        count: selectedIds.size, onPick: moveSelectedTiles,
+        onCreateRoutine: createRoutineAndMoveTiles, onCreatePage: createPageForPicker,
         defaultPageId: pageFilter,
     })
     const moveRoutinesPopup = useMoveRoutinesPopup({
@@ -473,6 +470,8 @@ export function AppDrawer() {
                             dense
                             outlineStyle={{borderRadius: 24}}
                             placeholder="Tiles suchen..."
+                            //a way to empty the search without selecting its text first
+                            right={query.length > 0 ? <TextInput.Icon icon="close" onPress={() => setQuery("")}/> : undefined}
                             value={query}
                             onChangeText={text => {
                                 setQuery(text)
