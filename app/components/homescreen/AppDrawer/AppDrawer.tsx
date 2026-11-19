@@ -23,6 +23,8 @@ import {RemoveBadge} from "@homescreen/ui/components/remove-badge";
 import {useCreateLibraryTilePopup} from "@homescreen/hooks/useCreateTileOrFolderPopup";
 import {useMoveTilesPopup} from "@homescreen/hooks/useMoveTilesPopup";
 import {useMoveRoutinesPopup} from "@homescreen/hooks/useMoveRoutinesPopup";
+import {usePlaceTargetPopup} from "@homescreen/hooks/usePlaceTargetPopup";
+import {PlaceTarget} from "@components/homescreen/homescreen-data-context";
 import {
     createPage,
     createRoutine,
@@ -71,7 +73,10 @@ type RoutineGroup = { key: number | typeof UNCATEGORIZED_KEY, routine?: Routine,
  * tiles from the library instead (the homescreen's own "×" only removes placements).
  */
 export function AppDrawer() {
-    const {tiles, routines, pages, folders, dragPreview, homescreenAreaBounds, appDrawerDrop, placeRequest} = useHomescreenData()
+    const {
+        tiles, routines, pages, folders, dragPreview, homescreenAreaBounds, appDrawerDrop,
+        placeHandlers, pendingPlace, navigateToFolder
+    } = useHomescreenData()
     const {colors} = useTheme()
     const [isOpen, setIsOpen] = useState(false)
     const [query, setQuery] = useState("")
@@ -158,20 +163,32 @@ export function AppDrawer() {
         exitSelectMode()
     }
 
-    //"Platzieren": hands the marked tiles (or routines, as linked folders) to the homescreen's
-    //creation flow, which positions them one after the other, in the order they were marked.
-    //The drawer gets out of the way, and the selection is spent.
-    const placeSelected = () => {
-        const targets = hasRoutineSelection
+    //"Platzieren": hands the marked tiles (or routines, as linked folders) to the creation flow
+    //of the chosen level, which positions them one after the other, in the order they were
+    //marked. The root takes them right away; a folder is opened first, and its level starts
+    //on the request left in pendingPlace once it has mounted. The drawer gets out of the
+    //way, and the selection is spent.
+    const placeIn = (folderId: number | undefined) => {
+        const targets: PlaceTarget[] = hasRoutineSelection
             ? [...selectedRoutineIds].map(routineId => ({routineId}))
             : [...selectedIds].map(tileId => ({tileId}))
-        if (!placeRequest.current) {
+        const handler = placeHandlers.current.get(folderId)
+        if (handler) {
+            handler(targets)
+        } else if (folderId !== undefined && navigateToFolder.current) {
+            pendingPlace.current = {folderId, targets}
+            navigateToFolder.current(folderId)
+        } else {
             ToastAndroid.show("Can't place right now", ToastAndroid.SHORT)
             return
         }
-        placeRequest.current(targets)
         exitSelectMode()
         close()
+    }
+    //with no folders there's nothing to choose, it goes onto the homescreen
+    const placeSelected = () => {
+        if (folders.value.some(f => f.folderId !== undefined)) placeTargetPopup.setVisible(true)
+        else placeIn(undefined)
     }
 
     //the page a new routine goes on: the chosen one, else the first; with no page at all (a
@@ -337,6 +354,10 @@ export function AppDrawer() {
         count: selectedRoutineIds.size, onPick: moveSelectedRoutines, onCreate: createPageAndMoveRoutines,
     })
 
+    const placeTargetPopup = usePlaceTargetPopup({
+        count: selectedRoutineIds.size > 0 ? selectedRoutineIds.size : selectedIds.size, onPick: placeIn,
+    })
+
     //what the select mode is about right now: routines in the overview, tiles everywhere else
     const isRoutineOverview = !isSearching && !activeGroup
     const hasRoutineSelection = selectedRoutineIds.size > 0
@@ -373,6 +394,7 @@ export function AppDrawer() {
         {createTilePopup.component}
         {moveTilesPopup.component}
         {moveRoutinesPopup.component}
+        {placeTargetPopup.component}
         {/*clickaway: while open, a tap anywhere above the drawer closes it instead of
             reaching the homescreen underneath. Faded out along with the drawer while one of
             its tiles is dragged (the drag's own gesture keeps the touch either way).*/}

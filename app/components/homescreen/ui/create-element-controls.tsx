@@ -35,7 +35,7 @@ export const CreateElementControls = React.memo((props: Props) => <CreateElement
 const CreateElementControlsView = ({
     folderId, dragState, tempElements, tempElementsImpossible, onMutated,
 }: Props) => {
-    const {folders, tiles, routines, placeRequest} = useHomescreenData()
+    const {folders, tiles, routines, placeHandlers, pendingPlace} = useHomescreenData()
     const [showCreateFABs, setShowCreateFABs] = useState(false)
 
     //The App Drawer's "Platzieren" hands over several library tiles/routines to place one
@@ -137,20 +137,27 @@ const CreateElementControlsView = ({
             onMutated()
         }
     })
-    //only the root level takes requests (like the drawer's drop): folders open as popups of
-    //their own and the drawer is out of reach there. Re-registered every render so the
-    //handler never holds an old folderId.
+    //Every open level takes "Platzieren" requests for its own folder. A folder that isn't open
+    //yet is opened by the drawer first and leaves its request in pendingPlace, which the
+    //level picks up when its controls mount. Re-registered every render so the handler
+    //never holds an old closure.
     useEffect(() => {
-        if (folderId !== undefined) return
-        placeRequest.current = (targets) => {
+        const start = (targets: PlaceTarget[]) => {
             placeQueue.current = [...targets]
             placeTotal.current = targets.length
             confirmedFolders.current = undefined
             const first = takeNextToPlace()
             if (first) createPositionOverlay.setElement(first)
         }
+        placeHandlers.current.set(folderId, start)
+
+        const pending = pendingPlace.current
+        if (pending && pending.folderId === folderId) {
+            pendingPlace.current = undefined
+            start(pending.targets)
+        }
         return () => {
-            placeRequest.current = undefined
+            if (placeHandlers.current.get(folderId) === start) placeHandlers.current.delete(folderId)
         }
     })
     const tileCreatePopup = useCreateTilePopup({

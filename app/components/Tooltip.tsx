@@ -12,8 +12,12 @@ import {Text, useTheme} from "react-native-paper";
 export type TooltipAnchor = { text: string, x: number, y: number, width: number, height: number }
 
 let current: TooltipAnchor | undefined
+let hideTimer: ReturnType<typeof setTimeout> | undefined
 const listeners = new Set<(anchor: TooltipAnchor | undefined) => void>()
 const publish = (anchor: TooltipAnchor | undefined) => {
+    //whatever is shown or hidden next overrides a pending "hide soon"
+    if (hideTimer !== undefined) clearTimeout(hideTimer)
+    hideTimer = undefined
     current = anchor
     listeners.forEach(l => l(anchor))
 }
@@ -22,6 +26,15 @@ const publish = (anchor: TooltipAnchor | undefined) => {
 export const showTooltip = (anchor: TooltipAnchor) => publish(anchor)
 export const hideTooltip = () => {
     if (current) publish(undefined)
+}
+//lets the tooltip linger for `ms` (after the finger lifts), unless something else happens first
+export const hideTooltipAfter = (ms: number) => {
+    if (!current) return
+    if (hideTimer !== undefined) clearTimeout(hideTimer)
+    hideTimer = setTimeout(() => {
+        hideTimer = undefined
+        hideTooltip()
+    }, ms)
 }
 
 /**

@@ -3,10 +3,12 @@ import {Animated, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle} from 
 import {ButtonType, colors, globalStyles} from '../constants/global'
 import {Icon} from './Icon'
 import {IconName} from '@app/constants/iconNames'
-import {showTooltip} from './Tooltip'
+import {hideTooltipAfter, showTooltip} from './Tooltip'
 
-//how long a button is held before its tooltip appears
-const TOOLTIP_HOLD_MS = 200
+//how long a button is held before its tooltip appears (Android's long-press time, which is
+//what its own tooltips wait for) and how long it lingers once the finger is lifted
+const TOOLTIP_HOLD_MS = 500
+const TOOLTIP_LINGER_MS = 200
 
 type IconButtonProps = {
     iconName: IconName,
@@ -31,11 +33,21 @@ export const IconButton = ({
                            }: IconButtonProps) => {
     const buttonType = (type) ? type : "primary"
     const buttonRef = useRef<View>(null)
+    const showedTooltip = useRef(false)
     //a long press shows the tooltip and, as with any Pressable, then doesn't count as a press
     const onLongPress = tooltip
-        ? () => buttonRef.current?.measureInWindow((x, y, width, height) =>
-            showTooltip({text: tooltip, x, y, width, height}))
+        ? () => {
+            showedTooltip.current = true
+            buttonRef.current?.measureInWindow((x, y, width, height) =>
+                showTooltip({text: tooltip, x, y, width, height}))
+        }
         : undefined
+    //letting go starts the countdown for the tooltip this very press showed
+    const onPressOut = () => {
+        if (!showedTooltip.current) return
+        showedTooltip.current = false
+        hideTooltipAfter(TOOLTIP_LINGER_MS)
+    }
     const color = disabled ? "gray" : colors[buttonType]
     const iconColor = (!!iconColorP) ? {color: iconColorP} : {}
 
@@ -50,7 +62,8 @@ export const IconButton = ({
     return (
         <Animated.View style={{...styles.buttonContainer,}}>
             <Pressable ref={buttonRef} style={[style, styles.button, {backgroundColor: color,}]} disabled={disabled}
-                       onPress={onPress} onLongPress={onLongPress} delayLongPress={TOOLTIP_HOLD_MS}
+                       onPress={onPress} onLongPress={onLongPress} onPressOut={onPressOut}
+                       delayLongPress={TOOLTIP_HOLD_MS}
                        android_ripple={{color: 'black', foreground: true}}>
                 <View style={{display: 'flex', flexDirection: 'row', alignContent: 'center', justifyContent: 'center'}}>
                     <Icon iconName={iconName} iconSize={32} {...iconColor} />

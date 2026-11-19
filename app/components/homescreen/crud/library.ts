@@ -1,5 +1,5 @@
 import {HS3Folder, HS3Item, Page, Routine, Tile} from "@homescreen/types";
-import {getNextId, getRandomColor} from "@homescreen/util";
+import {getFolderPath, getNextId, getRandomColor} from "@homescreen/util";
 import {syncRoutineFolder} from "@homescreen/crud/routine_folders";
 
 /**
@@ -40,6 +40,10 @@ export const newFolderForRoutine = (
     parentId,
     layout: {...UNPLACED_LAYOUT},
 }, folders, tiles, routines)
+
+//a folder's place on the homescreen by name, "Konsum / Getränke" — what the place picker shows
+export const folderPathLabel = (folder: HS3Folder, folders: HS3Folder[]): string =>
+    getFolderPath(folders, folder.folderId).map(f => f.name || "(unnamed)").join(" / ")
 
 //the marked tiles into another routine (0 = "Ohne Routine"); everything else stays the same object
 export const moveTilesToRoutine = (tiles: Tile[], tileIds: ReadonlySet<number>, routineId: number): Tile[] =>

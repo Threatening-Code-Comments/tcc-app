@@ -26,6 +26,9 @@ export type AppDrawerDropHandler = (cancelled: boolean) => boolean
 //and routines (placed as linked folders), positioned one after the other
 export type PlaceTarget = { tileId: number } | { routineId: number }
 export type PlaceRequestHandler = (targets: PlaceTarget[]) => void
+//asked for a folder that isn't open yet: the folder is opened, and its creation controls
+//pick this up as soon as they mount
+export type PendingPlace = { folderId: number | undefined, targets: PlaceTarget[] }
 
 export type HomescreenDataValue = {
     folders: SharedValue<HS3Folder[]>,
@@ -46,8 +49,12 @@ export type HomescreenDataValue = {
     homescreenAreaBounds: SharedValue<{ x: number, y: number, width: number, height: number } | undefined>,
     //registered by the root Homescreen, called by the App Drawer when its drag ends
     appDrawerDrop: MutableRefObject<AppDrawerDropHandler | undefined>,
-    //registered by the root level's creation controls, called by the App Drawer's "Platzieren"
-    placeRequest: MutableRefObject<PlaceRequestHandler | undefined>,
+    //the App Drawer's "Platzieren": every level that is open has registered its creation
+    //controls here, keyed by its folderId (undefined = the root)
+    placeHandlers: MutableRefObject<Map<number | undefined, PlaceRequestHandler>>,
+    pendingPlace: MutableRefObject<PendingPlace | undefined>,
+    //registered by the navigator: opens a folder (undefined = back to the root)
+    navigateToFolder: MutableRefObject<((folderId: number | undefined) => void) | undefined>,
 }
 
 const HomescreenDataContext = createContext<HomescreenDataValue | undefined>(undefined)

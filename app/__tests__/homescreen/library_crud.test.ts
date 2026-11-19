@@ -3,6 +3,7 @@ import {
     createRoutine,
     moveRoutinesToPage,
     moveTilesToRoutine,
+    folderPathLabel,
     newFolderForRoutine,
     newItemForTile
 } from '@homescreen/crud/library';
@@ -52,6 +53,22 @@ describe('elements to place on the homescreen', () => {
         expect(folder).toMatchObject({routineId: 3, name: 'r3', color: '#111111', parentId: undefined})
         expect(folder.items.map(i => i.tileId)).toEqual([10, 11])
         expect(folder.layout).toEqual({x: 0, y: 0, width: 0, height: 0})
+    })
+})
+
+describe('folderPathLabel', () => {
+    const folder = (folderId: number, name: string, parentId?: number): HS3Folder =>
+        ({folderId, name, color: '#123456', parentId, layout: {x: 0, y: 0, width: 1, height: 1}, items: []})
+
+    it('names a folder by its way down from the homescreen', () => {
+        const folders = [folder(1, 'Konsum'), folder(2, 'Getränke', 1), folder(3, 'Kaffee', 2)]
+        expect(folderPathLabel(folders[0], folders)).toBe('Konsum')
+        expect(folderPathLabel(folders[2], folders)).toBe('Konsum / Getränke / Kaffee')
+    })
+
+    it('does not leave a nameless folder as an empty gap', () => {
+        const folders = [folder(1, '')]
+        expect(folderPathLabel(folders[0], folders)).toBe('(unnamed)')
     })
 })
 
