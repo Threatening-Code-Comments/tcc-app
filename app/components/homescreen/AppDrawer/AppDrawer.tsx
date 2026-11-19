@@ -21,6 +21,14 @@ import {DRAWER_CANCEL_ZONE_HEIGHT} from "@homescreen/constants";
 import {RemoveBadge} from "@homescreen/ui/components/remove-badge";
 import {useCreateLibraryTilePopup} from "@homescreen/hooks/useCreateTileOrFolderPopup";
 import {useMoveTilesPopup} from "@homescreen/hooks/useMoveTilesPopup";
+import {useMoveRoutinesPopup} from "@homescreen/hooks/useMoveRoutinesPopup";
+import {
+    createPage,
+    createRoutine,
+    DEFAULT_PAGE_NAME,
+    moveRoutinesToPage,
+    moveTilesToRoutine
+} from "@homescreen/crud/library";
 import {Icon} from "@components/Icon";
 
 //fixed column count rather than a fixed tile size — a fixed 88px tile plus gaps came out
@@ -72,22 +80,38 @@ export function AppDrawer() {
     const [tileSize, setTileSize] = useState(FALLBACK_TILE_SIZE)
     const [isDeleteMode, setDeleteMode] = useState(false)
 
-    //select mode: tapping a tile marks it (the "Auswählen" button turns it on, and so does
-    //holding a tile still). The marked tiles are kept across routine changes and searches —
-    //that is what makes "collect, then move" possible — and cleared when the drawer closes.
+    //select mode: tapping a tile (or, in the routine overview, a routine) marks it — the
+    //"Auswählen" button turns it on, and so does holding one still. The marked ones are kept
+    //across routine changes and searches — that is what makes "collect, then move" possible —
+    //and cleared when the drawer closes. Tiles and routines go to different places (a
+    //routine, a page), so only one of the two kinds is marked at a time: marking the other
+    //kind starts over.
     const [isSelectMode, setSelectMode] = useState(false)
     const [selectedIds, setSelectedIds] = useState<ReadonlySet<number>>(new Set())
+    const [selectedRoutineIds, setSelectedRoutineIds] = useState<ReadonlySet<number>>(new Set())
+    const toggleIn = (prev: ReadonlySet<number>, id: number) => {
+        const next = new Set(prev)
+        if (!next.delete(id)) next.add(id)
+        return next
+    }
+    //a set that's already empty stays the same object, so that doesn't re-render for nothing
+    const emptied = (prev: ReadonlySet<number>) => prev.size > 0 ? new Set<number>() : prev
     const toggleSelected = (tileId: number) => {
         setSelectMode(true)
-        setSelectedIds(prev => {
-            const next = new Set(prev)
-            if (!next.delete(tileId)) next.add(tileId)
-            return next
-        })
+        setSelectedRoutineIds(emptied)
+        setSelectedIds(prev => toggleIn(prev, tileId))
     }
-    //always a fresh Set, also when empty: the tile grid only re-renders its tiles when this
+    const toggleSelectedRoutine = (routineId: number) => {
+        setSelectMode(true)
+        setSelectedIds(emptied)
+        setSelectedRoutineIds(prev => toggleIn(prev, routineId))
+    }
+    //always a fresh Set, also when empty: the grids only re-render their tiles/cards when this
     //reference changes, and that is how they learn that select mode was turned on or off
-    const clearSelection = () => setSelectedIds(new Set())
+    const clearSelection = () => {
+        setSelectedIds(new Set())
+        setSelectedRoutineIds(new Set())
+    }
     const enterSelectMode = () => {
         setDeleteMode(false)
         clearSelection()
@@ -127,10 +151,43 @@ export function AppDrawer() {
     //(see syncLinkedFolders), so a moved tile leaves the folder of its old routine.
     const moveSelectedTiles = (routineId: number, routineName: string) => {
         const ids = selectedIds
-        tiles.value = tiles.value.map(t => ids.has(t.id) ? {...t, rootRoutineId: routineId} : t)
+        tiles.value = moveTilesToRoutine(tiles.value, ids, routineId)
         ToastAndroid.show(
             `${ids.size} ${ids.size === 1 ? "tile" : "tiles"} → ${routineName}`, ToastAndroid.SHORT)
         exitSelectMode()
+    }
+
+    //the page a new routine goes on: the chosen one, else the first; with no page at all (a
+    //fresh install) a default one is made — a routine can't exist without a page, and with a
+    //single page the drawer doesn't show pages anyway
+    const resolvePageForNewRoutine = (chosen: number | undefined): number => {
+        const existing = pages.value
+        if (chosen !== undefined && existing.some(p => p.id === chosen)) return chosen
+        if (existing.length > 0) return existing[0].id
+        const page = createPage(DEFAULT_PAGE_NAME, existing)
+        pages.value = [page]
+        return page.id
+    }
+    //"+ New routine…" in the move picker: make it, and the marked tiles go straight into it
+    const createRoutineAndMoveTiles = (name: string, chosenPage: number | undefined) => {
+        const routine = createRoutine(name, resolvePageForNewRoutine(chosenPage), routines.value)
+        routines.value = [...routines.value, routine]
+        moveSelectedTiles(routine.id, routine.name)
+    }
+
+    //moves the marked routines onto another page, their tiles come along. Linked folders on
+    //the homescreen don't care which page a routine is on (the sync doesn't know pages).
+    const moveSelectedRoutines = (pageId: number, pageName: string) => {
+        const ids = selectedRoutineIds
+        routines.value = moveRoutinesToPage(routines.value, ids, pageId)
+        ToastAndroid.show(
+            `${ids.size} ${ids.size === 1 ? "routine" : "routines"} → ${pageName}`, ToastAndroid.SHORT)
+        exitSelectMode()
+    }
+    const createPageAndMoveRoutines = (name: string) => {
+        const page = createPage(name, pages.value)
+        pages.value = [...pages.value, page]
+        moveSelectedRoutines(page.id, page.name)
     }
 
     //a tile dragged out of the drawer is resolved by the root Homescreen, which runs it
@@ -248,7 +305,18 @@ export function AppDrawer() {
         rootRoutineId: activeGroup?.routine?.id ?? UNCATEGORIZED,
         routineName: activeGroup?.routine?.name,
     })
-    const moveTilesPopup = useMoveTilesPopup({count: selectedIds.size, onPick: moveSelectedTiles})
+    const moveTilesPopup = useMoveTilesPopup({
+        count: selectedIds.size, onPick: moveSelectedTiles, onCreate: createRoutineAndMoveTiles,
+        defaultPageId: pageFilter,
+    })
+    const moveRoutinesPopup = useMoveRoutinesPopup({
+        count: selectedRoutineIds.size, onPick: moveSelectedRoutines, onCreate: createPageAndMoveRoutines,
+    })
+
+    //what the select mode is about right now: routines in the overview, tiles everywhere else
+    const isRoutineOverview = !isSearching && !activeGroup
+    const hasRoutineSelection = selectedRoutineIds.size > 0
+    const selectionCount = hasRoutineSelection ? selectedRoutineIds.size : selectedIds.size
 
     //hidden (not unmounted, so isOpen/activeRoutine/query all survive) while one of its own
     //tiles is being dragged — it's just in the way of seeing the homescreen underneath.
@@ -280,6 +348,7 @@ export function AppDrawer() {
         <>
         {createTilePopup.component}
         {moveTilesPopup.component}
+        {moveRoutinesPopup.component}
         {/*clickaway: while open, a tap anywhere above the drawer closes it instead of
             reaching the homescreen underneath. Faded out along with the drawer while one of
             its tiles is dragged (the drag's own gesture keeps the touch either way).*/}
@@ -363,13 +432,18 @@ export function AppDrawer() {
                             {isSelectMode ? <>
                                 <IconButton iconName={"close"} type={"transparent"} onPress={exitSelectMode}/>
                                 <Text variant="titleMedium" style={{flex: 1}}>
-                                    {selectedIds.size > 0 ? `${selectedIds.size} ausgewählt` : "Tiles antippen"}
+                                    {hasRoutineSelection ? `${selectionCount} Routinen ausgewählt`
+                                        : selectionCount > 0 ? `${selectionCount} ausgewählt`
+                                            : isRoutineOverview ? "Routinen antippen" : "Tiles antippen"}
                                 </Text>
                                 <IconButton iconName={"moveToFolder"} text={"Verschieben"} type={"transparent"}
-                                            disabled={selectedIds.size === 0}
-                                            onPress={() => moveTilesPopup.setVisible(true)}/>
-                                <IconButton iconName={"delete"} type={"error"} disabled={selectedIds.size === 0}
-                                            onPress={() => deleteTiles(allTiles.filter(t => selectedIds.has(t.id)))}/>
+                                            disabled={selectionCount === 0}
+                                            onPress={() => (hasRoutineSelection ? moveRoutinesPopup : moveTilesPopup).setVisible(true)}/>
+                                {/*deleting routines (with their tiles) is left out for now*/}
+                                {!hasRoutineSelection && (
+                                    <IconButton iconName={"delete"} type={"error"} disabled={selectionCount === 0}
+                                                onPress={() => deleteTiles(allTiles.filter(t => selectedIds.has(t.id)))}/>
+                                )}
                             </> : isDeleteMode ? (
                                 <IconButton iconName={"close"} text={"Fertig"} type={"error"}
                                             onPress={() => setDeleteMode(false)}/>
@@ -429,7 +503,9 @@ export function AppDrawer() {
                         return (
                             <ScrollView style={{flex: 1}} onLayout={onLayout}>
                                 {showPageChips && <PageChips pages={allPages} active={pageFilter} onSelect={setActivePage}/>}
-                                <RoutineGrid groups={overviewGroups} onSelect={setActiveRoutine}/>
+                                <RoutineGrid groups={overviewGroups} onSelect={setActiveRoutine}
+                                             selectMode={isSelectMode} selectedIds={selectedRoutineIds}
+                                             onToggleSelect={toggleSelectedRoutine}/>
                             </ScrollView>
                         )
                     })()}
@@ -440,6 +516,18 @@ export function AppDrawer() {
         </>
     )
 }
+
+//the "marked" tick in a card's top-right corner: a disc in `color` with the tick in `checkColor`
+const CheckBadge = ({color, checkColor}: { color: string, checkColor: string }) => (
+    <View style={{
+        position: "absolute", top: 4, right: 4,
+        width: 20, height: 20, borderRadius: 10,
+        backgroundColor: color,
+        alignItems: "center", justifyContent: "center",
+    }}>
+        <Text style={{color: checkColor, fontSize: 13, fontWeight: "800", lineHeight: 16}}>✓</Text>
+    </View>
+)
 
 //"Alle | <page> | <page> …" above the routine overview. The selected chip is filled with its
 //page's colour (the same colour language as the routines below), the others are outlined.
@@ -472,10 +560,10 @@ const PageChips = ({pages, active, onSelect}: {
 //Routines are organizational "folders", not content — shown as an outline (base surface
 //fill, colored stroke + text) so they read as distinct from the filled, color-coded tiles
 //they contain.
-const RoutineGrid = ({groups, onSelect}: {
+const RoutineGrid = ({groups, onSelect, selectMode, selectedIds, onToggleSelect}: {
     groups: RoutineGroup[]
     onSelect: (key: number | typeof UNCATEGORIZED_KEY) => void
-}) => {
+} & SelectProps) => {
     const {colors} = useTheme()
     const tileSize = useContext(TileSizeContext)
 
@@ -483,24 +571,44 @@ const RoutineGrid = ({groups, onSelect}: {
         <View style={{flexDirection: "row", flexWrap: "wrap", gap: GAP, paddingBottom: 12}}>
             {groups.map(group => {
                 const color = group.routine?.color ?? colors.onSurfaceVariant
+                const routineId = group.routine?.id
+                //"Ohne Routine" isn't a routine: it can be opened but never marked or moved
+                const markable = routineId !== undefined
+                const selected = markable && !!selectedIds?.has(routineId)
                 return (
-                    <TouchableOpacity key={group.key} onPress={() => onSelect(group.key)}>
+                    <TouchableOpacity key={group.key}
+                                      //in select mode a tap marks instead of opening; holding a routine
+                                      //marks it too (and turns select mode on), like holding a tile still
+                                      onPress={() => {
+                                          if (!selectMode) onSelect(group.key)
+                                          else if (markable) onToggleSelect?.(routineId)
+                                      }}
+                                      onLongPress={() => {
+                                          if (!markable || !onToggleSelect) return
+                                          Haptics.selectionAsync()
+                                          onToggleSelect(routineId)
+                                      }}
+                                      delayLongPress={TILE_DRAG_DELAY_MS}>
                         <View style={{
                             width: tileSize, height: tileSize,
-                            backgroundColor: colors.elevation.level3,
+                            backgroundColor: selected ? color : colors.elevation.level3,
                             borderRadius: 12,
                             borderWidth: 2,
                             borderColor: color,
                             alignItems: 'center', justifyContent: 'center',
                             padding: 6,
+                            opacity: selectMode && !markable ? 0.4 : 1,
                         }}>
-                            <Text style={{color, fontSize: 13, fontWeight: "600", textAlign: 'center'}}
-                                  numberOfLines={2}>
+                            <Text style={{
+                                color: selected ? getContrastColor(color) : color,
+                                fontSize: 13, fontWeight: "600", textAlign: 'center'
+                            }} numberOfLines={2}>
                                 {group.routine?.name ?? "Ohne Routine"}
                             </Text>
-                            <Text style={{color, fontSize: 11, opacity: 0.8}}>
+                            <Text style={{color: selected ? getContrastColor(color) : color, fontSize: 11, opacity: 0.8}}>
                                 {group.tiles.length}
                             </Text>
+                            {selected && <CheckBadge color={getContrastColor(color)} checkColor={color}/>}
                         </View>
                     </TouchableOpacity>
                 )
@@ -626,16 +734,7 @@ const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete, selected, selection
             <Text style={{color: contrastColor, fontSize: 13, fontWeight: "600", textAlign: 'center'}} numberOfLines={2}>
                 {tile.name}
             </Text>
-            {selected && (
-                <View style={{
-                    position: "absolute", top: 4, right: 4,
-                    width: 20, height: 20, borderRadius: 10,
-                    backgroundColor: contrastColor,
-                    alignItems: "center", justifyContent: "center",
-                }}>
-                    <Text style={{color: tile.color, fontSize: 13, fontWeight: "800", lineHeight: 16}}>✓</Text>
-                </View>
-            )}
+            {selected && <CheckBadge color={contrastColor} checkColor={tile.color}/>}
             {onDelete && <RemoveBadge inset onPress={() => onDelete(tile)}/>}
         </View>
     )
