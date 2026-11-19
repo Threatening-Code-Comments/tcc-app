@@ -3,9 +3,13 @@ import {
     createRoutine,
     moveRoutinesToPage,
     moveTilesToRoutine,
+    canDeletePage,
+    deletePage,
     folderPathLabel,
     newFolderForRoutine,
-    newItemForTile
+    newItemForTile,
+    updatePage,
+    updateRoutine
 } from '@homescreen/crud/library';
 import {HS3Folder, Page, Routine, Tile} from '@components/homescreen/types';
 
@@ -53,6 +57,31 @@ describe('elements to place on the homescreen', () => {
         expect(folder).toMatchObject({routineId: 3, name: 'r3', color: '#111111', parentId: undefined})
         expect(folder.items.map(i => i.tileId)).toEqual([10, 11])
         expect(folder.layout).toEqual({x: 0, y: 0, width: 0, height: 0})
+    })
+})
+
+describe('editing routines and pages', () => {
+    it('renames and recolours only the routine asked for', () => {
+        const routines = [routine(1, 1), routine(2, 1)]
+        const updated = updateRoutine(routines, 2, {name: 'Neu', color: '#ff0000'})
+        expect(updated[1]).toMatchObject({id: 2, name: 'Neu', color: '#ff0000', rootPageId: 1})
+        expect(updated[0]).toBe(routines[0])
+    })
+
+    it('renames and recolours only the page asked for', () => {
+        const pages = [page(1), page(2)]
+        const updated = updatePage(pages, 1, {name: 'Work'})
+        expect(updated[0]).toMatchObject({id: 1, name: 'Work', color: '#222222'})
+        expect(updated[1]).toBe(pages[1])
+    })
+
+    it('deletes a page only when no routine is left on it', () => {
+        const pages = [page(1), page(2)]
+        const routines = [routine(7, 1)]
+        expect(canDeletePage(1, routines)).toBe(false)
+        expect(deletePage(pages, 1, routines)).toBe(pages)
+        expect(canDeletePage(2, routines)).toBe(true)
+        expect(deletePage(pages, 2, routines).map(p => p.id)).toEqual([1])
     })
 })
 

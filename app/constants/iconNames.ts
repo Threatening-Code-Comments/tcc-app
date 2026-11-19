@@ -6,6 +6,7 @@ export const iconNames = {
     add: "plus",
     select: "checkbox-multiple-marked-outline",
     place: "view-grid-plus",
+    info: "information-outline",
     db: "database",
     starCheck: 'star-check',
     // starRemoved: 'star-remove-outline',

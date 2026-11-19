@@ -42,6 +42,21 @@ export const newFolderForRoutine = (
 export const folderPathLabel = (folder: HS3Folder, folders: HS3Folder[]): string =>
     getFolderPath(folders, folder.folderId).map(f => f.name || "(unnamed)").join(" / ")
 
+//name/colour of one routine or page changed; the rest of the list stays the same objects. A
+//routine-linked folder on the homescreen follows by itself (syncLinkedFolders).
+export const updateRoutine = (routines: Routine[], id: number, patch: Partial<Pick<Routine, "name" | "color">>): Routine[] =>
+    routines.map(r => r.id === id ? {...r, ...patch} : r)
+
+export const updatePage = (pages: Page[], id: number, patch: Partial<Pick<Page, "name" | "color">>): Page[] =>
+    pages.map(p => p.id === id ? {...p, ...patch} : p)
+
+//a page can only go when nothing hangs off it: its routines would have no page left
+export const canDeletePage = (pageId: number, routines: Routine[]): boolean =>
+    !routines.some(r => r.rootPageId === pageId)
+
+export const deletePage = (pages: Page[], pageId: number, routines: Routine[]): Page[] =>
+    canDeletePage(pageId, routines) ? pages.filter(p => p.id !== pageId) : pages
+
 //the marked tiles into another routine (0 = "Ohne Routine"); everything else stays the same object
 export const moveTilesToRoutine = (tiles: Tile[], tileIds: ReadonlySet<number>, routineId: number): Tile[] =>
     tiles.map(t => tileIds.has(t.id) ? {...t, rootRoutineId: routineId} : t)

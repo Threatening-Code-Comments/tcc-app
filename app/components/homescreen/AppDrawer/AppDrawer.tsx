@@ -24,6 +24,7 @@ import {useCreateLibraryTilePopup} from "@homescreen/hooks/useCreateTileOrFolder
 import {useMoveTilesPopup} from "@homescreen/hooks/useMoveTilesPopup";
 import {useMoveRoutinesPopup} from "@homescreen/hooks/useMoveRoutinesPopup";
 import {usePlaceTargetPopup} from "@homescreen/hooks/usePlaceTargetPopup";
+import {useLibraryInfoPopup} from "@homescreen/hooks/useLibraryInfoPopup";
 import {PlaceTarget} from "@components/homescreen/homescreen-data-context";
 import {
     createPage,
@@ -375,6 +376,7 @@ export function AppDrawer() {
         count: selectedRoutineIds.size, onPick: moveSelectedRoutines, onCreate: createPageAndMoveRoutines,
     })
 
+    const libraryInfoPopup = useLibraryInfoPopup()
     const placeTargetPopup = usePlaceTargetPopup({
         count: selectedRoutineIds.size > 0 ? selectedRoutineIds.size : selectedIds.size, onPick: placeIn,
     })
@@ -416,6 +418,7 @@ export function AppDrawer() {
         {moveTilesPopup.component}
         {moveRoutinesPopup.component}
         {placeTargetPopup.component}
+        {libraryInfoPopup.component}
         {/*clickaway: while open, a tap anywhere above the drawer closes it instead of
             reaching the homescreen underneath. Faded out along with the drawer while one of
             its tiles is dragged (the drag's own gesture keeps the touch either way).*/}
@@ -576,15 +579,23 @@ export function AppDrawer() {
                                               onDelete={isDeleteMode ? deleteTile : undefined} onLayout={onLayout}/>
                         }
                         if (activeGroup) {
+                            const routineId = activeGroup.routine?.id
                             const header = (
-                                //a full-width, 52 px high target: this is how you leave the routine
-                                <TouchableOpacity onPress={() => setActiveRoutine(undefined)}
-                                                   style={{flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, marginBottom: 8}}>
-                                    <Icon iconName={"back"} iconSize={30}/>
-                                    <Text variant="titleLarge" numberOfLines={1} style={{flex: 1}}>
-                                        {activeGroup.routine?.name ?? "Ohne Routine"}
-                                    </Text>
-                                </TouchableOpacity>
+                                <View style={{flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 8}}>
+                                    {/*a full-width, 52 px high target: this is how you leave the routine*/}
+                                    <TouchableOpacity onPress={() => setActiveRoutine(undefined)}
+                                                      style={{flexDirection: "row", alignItems: "center", gap: 10, minHeight: 52, flex: 1}}>
+                                        <Icon iconName={"back"} iconSize={30}/>
+                                        <Text variant="titleLarge" numberOfLines={1} style={{flex: 1}}>
+                                            {activeGroup.routine?.name ?? "Ohne Routine"}
+                                        </Text>
+                                    </TouchableOpacity>
+                                    {/*"Ohne Routine" isn't a routine, there's nothing to show or edit*/}
+                                    {routineId !== undefined && (
+                                        <IconButton iconName={"info"} type={"transparent"} tooltip={"Routinen-Info"}
+                                                    onPress={() => libraryInfoPopup.open({kind: "routine", id: routineId})}/>
+                                    )}
+                                </View>
                             )
                             return <TileGrid tiles={activeGroup.tiles} dragPreview={dragPreview} onDrop={handleDrop}
                                               selectMode={isSelectMode} selectedIds={selectedIds} onToggleSelect={toggleSelected}
@@ -596,7 +607,10 @@ export function AppDrawer() {
                         //gesture handler with hundreds of simultaneously mounted recognizers.
                         return (
                             <ScrollView style={{flex: 1}} onLayout={onLayout}>
-                                {showPageChips && <PageChips pages={allPages} active={pageFilter} onSelect={setActivePage}/>}
+                                {showPageChips && (
+                                    <PageChips pages={allPages} active={pageFilter} onSelect={setActivePage}
+                                               onInfo={pageId => libraryInfoPopup.open({kind: "page", id: pageId})}/>
+                                )}
                                 <RoutineGrid groups={overviewGroups} onSelect={setActiveRoutine}
                                              selectMode={isSelectMode} selectedIds={selectedRoutineIds}
                                              onToggleSelect={toggleSelectedRoutine}/>
@@ -625,10 +639,12 @@ const CheckBadge = ({color, checkColor}: { color: string, checkColor: string }) 
 
 //"Alle | <page> | <page> …" above the routine overview. The selected chip is filled with its
 //page's colour (the same colour language as the routines below), the others are outlined.
-const PageChips = ({pages, active, onSelect, withAll = true}: {
+const PageChips = ({pages, active, onSelect, onInfo, withAll = true}: {
     pages: Page[]
     active: number | undefined
     onSelect: (pageId: number | undefined) => void
+    //an ⓘ after the chips that opens the selected page (nothing selected, no ⓘ)
+    onInfo?: (pageId: number) => void
     //the "Alle" chip (not among search results, where it would match nothing)
     withAll?: boolean
 }) => {
@@ -646,9 +662,12 @@ const PageChips = ({pages, active, onSelect, withAll = true}: {
     )
     return (
         <ScrollView horizontal showsHorizontalScrollIndicator={false}
-                    style={{flexGrow: 0, marginBottom: 12}} contentContainerStyle={{gap: 8}}>
+                    style={{flexGrow: 0, marginBottom: 12}} contentContainerStyle={{gap: 8, alignItems: "center"}}>
             {withAll && chip("all", "Alle", colors.onSurfaceVariant, active === undefined, () => onSelect(undefined))}
             {pages.map(p => chip(String(p.id), p.name, p.color, active === p.id, () => onSelect(p.id)))}
+            {onInfo && active !== undefined && (
+                <IconButton iconName={"info"} type={"transparent"} tooltip={"Page-Info"} onPress={() => onInfo(active)}/>
+            )}
         </ScrollView>
     )
 }
