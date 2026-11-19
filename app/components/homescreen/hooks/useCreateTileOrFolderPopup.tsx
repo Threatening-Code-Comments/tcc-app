@@ -5,8 +5,8 @@ import {HS3Element, HS3Folder, HS3Item, HS3LayoutParams, PixelPoint, Routine, Ti
 import {TextField} from "rn-material-ui-textfield";
 import {clamp, getElementPath, getNextId, getRandomColor} from "@homescreen/util";
 import {getContrastColor} from "@components/Colors";
-import {syncRoutineFolder} from "@homescreen/crud/routine_folders";
 import {createLibraryTile} from "@homescreen/crud/createTileOrFolder";
+import {newFolderForRoutine, newItemForTile} from "@homescreen/crud/library";
 import {IconButton} from "@components/IconButton";
 import {ScrollView, TouchableOpacity, View} from "react-native";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
@@ -86,28 +86,14 @@ export const usePlaceExistingTilePopup = (props: PlaceExistingProps) => {
         popup.setVisible(false)
         setQuery("")
 
-        onSubmitP({
-            itemId: getNextId("item", folders.value),
-            tileId: tile.id,
-            parentId: currentLevel,
-            layout: {x: 0, y: 0, width: 0, height: 0}
-        })
+        onSubmitP(newItemForTile(tile.id, folders.value, currentLevel))
     }
 
     const onPickRoutine = (routine: Routine) => {
         popup.setVisible(false)
         setQuery("")
 
-        const linkedFolder: HS3Folder = {
-            folderId: getNextId("folder", folders.value),
-            name: routine.name,
-            color: routine.color,
-            items: [],
-            routineId: routine.id,
-            parentId: currentLevel,
-            layout: {x: 0, y: 0, width: 0, height: 0}
-        }
-        onSubmitP(syncRoutineFolder(linkedFolder, folders.value, tiles.value, routines.value))
+        onSubmitP(newFolderForRoutine(routine, folders.value, tiles.value, routines.value, currentLevel))
     }
 
     //each shared value read once per render — a .value read is a synchronous copy from the UI
@@ -273,6 +259,11 @@ type CreateLayoutProps = {
     onUpdate: (layout: HS3Element, coordinate: PixelPoint) => void
     onConfirm: (layout: HS3Element) => void
     onCancel: () => void
+    //several elements placed one after the other (the App Drawer's "Platzieren"): after a
+    //confirm the overlay carries on with whatever this returns, and closes on undefined
+    takeNext?: () => HS3Element | undefined
+    //progress line shown under the buttons ("Placing 2 of 5")
+    caption?: string
 }
 export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
     const [elementToCreate, setElement] = useState<HS3Element | undefined>(undefined)
@@ -289,6 +280,12 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
     const cancel = () => {
         runOnJS(props.onCancel)()
         dismiss()
+    }
+    //after a confirm: on to the next queued element, or close if there is none
+    const advance = () => {
+        elementBuffer.value = undefined
+        startCoordinates.value = undefined
+        setElement(props.takeNext?.())
     }
 
     const dragGesture = Gesture.Pan()
@@ -346,19 +343,22 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
                                     disabled={!elementBuffer.value || !props.canConfirm}
                                     onPress={() => {
                                         props.onConfirm(elementBuffer.value)
-                                        dismiss()
+                                        advance()
                                     }}/>
 
                         <IconButton iconName={"close"} text={"Cancel"}
                                     type={"error"}
                                     onPress={() => cancel()}/>
                     </View>
+                    {props.caption && (
+                        <Text style={{textAlign: "center", marginTop: 12, fontWeight: "700"}}>{props.caption}</Text>
+                    )}
                 </View>
             </GestureDetector>)
         } else {
             setComponent(null)
         }
-    }, [elementToCreate, !!elementBuffer.value, props.canConfirm])
+    }, [elementToCreate, !!elementBuffer.value, props.canConfirm, props.caption])
 
 
     return {

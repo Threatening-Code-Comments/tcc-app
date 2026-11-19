@@ -70,7 +70,7 @@ type RoutineGroup = { key: number | typeof UNCATEGORIZED_KEY, routine?: Routine,
  * tiles from the library instead (the homescreen's own "×" only removes placements).
  */
 export function AppDrawer() {
-    const {tiles, routines, pages, folders, dragPreview, homescreenAreaBounds, appDrawerDrop} = useHomescreenData()
+    const {tiles, routines, pages, folders, dragPreview, homescreenAreaBounds, appDrawerDrop, placeRequest} = useHomescreenData()
     const {colors} = useTheme()
     const [isOpen, setIsOpen] = useState(false)
     const [query, setQuery] = useState("")
@@ -155,6 +155,22 @@ export function AppDrawer() {
         ToastAndroid.show(
             `${ids.size} ${ids.size === 1 ? "tile" : "tiles"} → ${routineName}`, ToastAndroid.SHORT)
         exitSelectMode()
+    }
+
+    //"Platzieren": hands the marked tiles (or routines, as linked folders) to the homescreen's
+    //creation flow, which positions them one after the other, in the order they were marked.
+    //The drawer gets out of the way, and the selection is spent.
+    const placeSelected = () => {
+        const targets = hasRoutineSelection
+            ? [...selectedRoutineIds].map(routineId => ({routineId}))
+            : [...selectedIds].map(tileId => ({tileId}))
+        if (!placeRequest.current) {
+            ToastAndroid.show("Can't place right now", ToastAndroid.SHORT)
+            return
+        }
+        placeRequest.current(targets)
+        exitSelectMode()
+        close()
     }
 
     //the page a new routine goes on: the chosen one, else the first; with no page at all (a
@@ -430,13 +446,15 @@ export function AppDrawer() {
                     {isOpen && (
                         <View style={{flexDirection: "row", alignItems: "center", gap: 8, marginTop: 8}}>
                             {isSelectMode ? <>
-                                <IconButton iconName={"close"} type={"transparent"} onPress={exitSelectMode}/>
-                                <Text variant="titleMedium" style={{flex: 1}}>
-                                    {hasRoutineSelection ? `${selectionCount} Routinen ausgewählt`
-                                        : selectionCount > 0 ? `${selectionCount} ausgewählt`
-                                            : isRoutineOverview ? "Routinen antippen" : "Tiles antippen"}
+                                {/*short on purpose: count + three actions + ✕ have to fit one row*/}
+                                <Text variant="titleMedium" numberOfLines={1} style={{flex: 1}}>
+                                    {hasRoutineSelection ? `${selectionCount} Routinen`
+                                        : selectionCount > 0 ? `${selectionCount} gewählt`
+                                            : "Antippen"}
                                 </Text>
-                                <IconButton iconName={"moveToFolder"} text={"Verschieben"} type={"transparent"}
+                                <IconButton iconName={"place"} type={"transparent"}
+                                            disabled={selectionCount === 0} onPress={placeSelected}/>
+                                <IconButton iconName={"moveToFolder"} type={"transparent"}
                                             disabled={selectionCount === 0}
                                             onPress={() => (hasRoutineSelection ? moveRoutinesPopup : moveTilesPopup).setVisible(true)}/>
                                 {/*deleting routines (with their tiles) is left out for now*/}
@@ -444,6 +462,7 @@ export function AppDrawer() {
                                     <IconButton iconName={"delete"} type={"error"} disabled={selectionCount === 0}
                                                 onPress={() => deleteTiles(allTiles.filter(t => selectedIds.has(t.id)))}/>
                                 )}
+                                <IconButton iconName={"close"} type={"transparent"} onPress={exitSelectMode}/>
                             </> : isDeleteMode ? (
                                 <IconButton iconName={"close"} text={"Fertig"} type={"error"}
                                             onPress={() => setDeleteMode(false)}/>

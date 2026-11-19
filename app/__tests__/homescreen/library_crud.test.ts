@@ -1,5 +1,12 @@
-import {createPage, createRoutine, moveRoutinesToPage, moveTilesToRoutine} from '@homescreen/crud/library';
-import {Page, Routine, Tile} from '@components/homescreen/types';
+import {
+    createPage,
+    createRoutine,
+    moveRoutinesToPage,
+    moveTilesToRoutine,
+    newFolderForRoutine,
+    newItemForTile
+} from '@homescreen/crud/library';
+import {HS3Folder, Page, Routine, Tile} from '@components/homescreen/types';
 
 const tile = (id: number, rootRoutineId: number): Tile =>
     ({id, name: `t${id}`, mode: 0, color: '#000000', rootRoutineId, events: []})
@@ -19,6 +26,32 @@ describe('createRoutine / createPage', () => {
     it('numbers pages after the highest existing one', () => {
         expect(createPage('Neu', [])).toMatchObject({id: 1, name: 'Neu'})
         expect(createPage('Neu', [page(1), page(4)]).id).toBe(5)
+    })
+})
+
+describe('elements to place on the homescreen', () => {
+    const root = (items: HS3Folder['items'] = [], folderId: number | undefined = undefined): HS3Folder =>
+        ({folderId, name: '', color: '#888888', parentId: undefined, layout: undefined, items})
+
+    it('builds an unplaced item of a library tile with the next free item id', () => {
+        const folders = [root([{itemId: 4, tileId: 1, parentId: undefined, layout: {x: 0, y: 0, width: 1, height: 1}}])]
+        expect(newItemForTile(9, folders, undefined)).toEqual(
+            {itemId: 5, tileId: 9, parentId: undefined, layout: {x: 0, y: 0, width: 0, height: 0}})
+    })
+
+    it('hands out different ids once the previous element is part of the list', () => {
+        const first = newItemForTile(1, [root()], undefined)
+        const second = newItemForTile(2, [root([first])], undefined)
+        expect(second.itemId).toBe(first.itemId + 1)
+    })
+
+    it('builds a folder linked to the routine, filled with the routine tiles', () => {
+        const routines = [routine(3, 1)]
+        const tiles = [tile(10, 3), tile(11, 3), tile(12, 9)]
+        const folder = newFolderForRoutine(routines[0], [root()], tiles, routines, undefined)
+        expect(folder).toMatchObject({routineId: 3, name: 'r3', color: '#111111', parentId: undefined})
+        expect(folder.items.map(i => i.tileId)).toEqual([10, 11])
+        expect(folder.layout).toEqual({x: 0, y: 0, width: 0, height: 0})
     })
 })
 

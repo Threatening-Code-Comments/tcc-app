@@ -22,6 +22,11 @@ export type DragPreview = {
 //actually got placed.
 export type AppDrawerDropHandler = (cancelled: boolean) => boolean
 
+//what the App Drawer's "Platzieren" hands to the homescreen's creation flow: library tiles
+//and routines (placed as linked folders), positioned one after the other
+export type PlaceTarget = { tileId: number } | { routineId: number }
+export type PlaceRequestHandler = (targets: PlaceTarget[]) => void
+
 export type HomescreenDataValue = {
     folders: SharedValue<HS3Folder[]>,
     tiles: SharedValue<Tile[]>,
@@ -41,6 +46,8 @@ export type HomescreenDataValue = {
     homescreenAreaBounds: SharedValue<{ x: number, y: number, width: number, height: number } | undefined>,
     //registered by the root Homescreen, called by the App Drawer when its drag ends
     appDrawerDrop: MutableRefObject<AppDrawerDropHandler | undefined>,
+    //registered by the root level's creation controls, called by the App Drawer's "Platzieren"
+    placeRequest: MutableRefObject<PlaceRequestHandler | undefined>,
 }
 
 const HomescreenDataContext = createContext<HomescreenDataValue | undefined>(undefined)

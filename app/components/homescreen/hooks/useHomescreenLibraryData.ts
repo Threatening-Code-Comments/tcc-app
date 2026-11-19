@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from "react";
 import {runOnJS, useAnimatedReaction, useSharedValue} from "react-native-reanimated";
 import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@homescreen/types";
 import {getFoldersFromDb, getPagesFromDb, getRoutinesFromDb, getTileEventStatsFromDb, getTilesFromDb, HOMESCREEN_DATA_SOURCE} from "@components/homescreen/data-source";
-import {AppDrawerDropHandler, DragPreview} from "@components/homescreen/homescreen-data-context";
+import {AppDrawerDropHandler, DragPreview, PlaceRequestHandler} from "@components/homescreen/homescreen-data-context";
 import {syncRoutineFolders} from "@homescreen/crud/routine_folders";
 import {HomescreenSnapshot, toSnapshot} from "@homescreen/persistence/rows";
 import {usePersistHomescreen} from "@homescreen/hooks/usePersistHomescreen";
@@ -20,6 +20,7 @@ export function useHomescreenLibraryData() {
     const dragPreview = useSharedValue<DragPreview | undefined>(undefined);
     const homescreenAreaBounds = useSharedValue<{ x: number, y: number, width: number, height: number } | undefined>(undefined);
     const appDrawerDrop = useRef<AppDrawerDropHandler | undefined>(undefined);
+    const placeRequest = useRef<PlaceRequestHandler | undefined>(undefined);
     const [dataLoaded, setDataLoaded] = useState(false)
     //what the database held at load time — the persistence baseline (only with the real db)
     const [loadedSnapshot, setLoadedSnapshot] = useState<HomescreenSnapshot | undefined>(undefined)
@@ -78,5 +79,5 @@ export function useHomescreenLibraryData() {
 
     usePersistHomescreen(folders, tiles, routines, pages, loadedSnapshot)
 
-    return {folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, dataLoaded}
+    return {folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, placeRequest, dataLoaded}
 }
