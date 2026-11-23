@@ -12,4 +12,5 @@ export const getFoldersFromDb = source.getFoldersFromDb
 export const getTilesFromDb = source.getTilesFromDb
 export const getRoutinesFromDb = source.getRoutinesFromDb
 export const getPagesFromDb = source.getPagesFromDb
+export const insertTileEventInDb = source.insertTileEventInDb
 export const getTileEventStatsFromDb = source.getTileEventStatsFromDb

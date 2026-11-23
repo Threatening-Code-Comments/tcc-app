@@ -1,34 +1,43 @@
 import React from "react";
-import {Alert, TouchableOpacity, View} from "react-native";
+import {Alert, ScrollView, TouchableOpacity, View} from "react-native";
 import {Text, TextInput} from "react-native-paper";
 import {usePopup} from "@components/hooks/usePopup";
 import {IconButton} from "@components/IconButton";
 import {useHomescreenData} from "@components/homescreen/homescreen-data-context";
 import {canDeletePage, deletePage, updatePage, updateRoutine} from "@homescreen/crud/library";
-import {rainbow} from "@homescreen/util";
+import {ColorSwatches} from "@homescreen/ui/components/color-swatches";
+import {TileDetails} from "@homescreen/ui/components/tile-details";
 
-//what a swatch row offers; the current colour is always shown as well
-const SWATCH_COUNT = 12
-const SWATCHES = Array.from({length: SWATCH_COUNT}, (_, i) => rainbow(SWATCH_COUNT, i))
-
-export type LibraryTarget = { kind: "routine" | "page", id: number }
+export type LibraryTarget =
+    | { kind: "routine" | "page", id: number }
+    //`from`: the routine whose tile list it was opened from, for the way back
+    | { kind: "tile", id: number, from?: number }
 
 /**
- * The ⓘ popup of a routine or a page: what it is (info), and from there its edit mode —
- * name and colour. A page that has no routines can be deleted. Moving a routine to another
- * page is done with "Verschieben" in the drawer's select mode, not here.
+ * The App Drawer's popup for a tile, a routine or a page: what it is (info), and from there
+ * its edit mode. A routine lists its tiles (collapsed at first), and a tile of that list opens
+ * in the same popup with a way back. A page that has no routines can be deleted. Moving a
+ * routine to another page is done with "Verschieben" in the select mode, not here.
  */
 export const useLibraryInfoPopup = () => {
     const {routines, pages, tiles} = useHomescreenData()
     const [target, setTarget] = React.useState<LibraryTarget | undefined>(undefined)
     const [editing, setEditing] = React.useState(false)
+    const [tilesOpen, setTilesOpen] = React.useState(false)
     const [name, setName] = React.useState("")
     const [color, setColor] = React.useState("")
 
+    //from outside: a fresh popup
     const open = (t: LibraryTarget) => {
         setTarget(t)
         setEditing(false)
+        setTilesOpen(false)
         popup.setVisible(true)
+    }
+    //inside the popup (routine ⇄ one of its tiles): the tile list stays as it was left
+    const navigate = (t: LibraryTarget) => {
+        setTarget(t)
+        setEditing(false)
     }
     const close = () => {
         popup.setVisible(false)
@@ -68,13 +77,21 @@ export const useLibraryInfoPopup = () => {
     }
 
     let popupContent: React.ReactNode = null
-    if (entity) {
+    if (target?.kind === "tile") {
+        //opened from a routine's tile list: "‹ routine" goes back to it
+        const from = target.from !== undefined ? allRoutines.find(r => r.id === target.from) : undefined
+        popupContent = (
+            <TileDetails tileId={target.id}
+                         back={from && {label: from.name, onPress: () => navigate({kind: "routine", id: from.id})}}/>
+        )
+    } else if (entity) {
         const kindLabel = routine ? "Routine" : "Page"
+        const routineTiles = routine ? allTiles.filter(t => t.rootRoutineId === routine.id) : []
         //the facts: where a routine sits and how big it is
         const facts = routine
             ? [
                 `Page: ${allPages.find(p => p.id === routine.rootPageId)?.name ?? "–"}`,
-                `${allTiles.filter(t => t.rootRoutineId === routine.id).length} tiles`,
+                `${routineTiles.length} tiles`,
             ]
             : (() => {
                 const pageRoutines = allRoutines.filter(r => r.rootPageId === page.id)
@@ -91,16 +108,7 @@ export const useLibraryInfoPopup = () => {
 
                 <TextInput label={"Name"} value={name} autoFocus onChangeText={setName}/>
 
-                <View style={{flexDirection: "row", flexWrap: "wrap", gap: 8}}>
-                    {[...new Set([entity.color, ...SWATCHES])].map(swatch => (
-                        <TouchableOpacity key={swatch} onPress={() => setColor(swatch)}>
-                            <View style={{
-                                width: 36, height: 36, borderRadius: 8, backgroundColor: swatch,
-                                borderWidth: 3, borderColor: swatch === color ? "white" : "transparent",
-                            }}/>
-                        </TouchableOpacity>
-                    ))}
-                </View>
+                <ColorSwatches original={entity.color} selected={color} onSelect={setColor}/>
 
                 <View style={{flexDirection: "row", justifyContent: "space-around"}}>
                     <IconButton iconName={"save"} text={"Save"} disabled={name.trim() === ""} onPress={save}/>
@@ -120,6 +128,27 @@ export const useLibraryInfoPopup = () => {
                     <Text style={{opacity: 0.6}}>{kindLabel}</Text>
                     {facts.map(fact => <Text key={fact}>{fact}</Text>)}
                 </View>
+
+                {/*a routine's tiles, folded away until asked for (there can be 50)*/}
+                {routine && routineTiles.length > 0 && (<>
+                    <TouchableOpacity onPress={() => setTilesOpen(o => !o)}
+                                      style={{flexDirection: "row", alignItems: "center", gap: 6, minHeight: 36}}>
+                        <Text style={{fontWeight: "700"}}>{tilesOpen ? "▾" : "▸"} Tiles ({routineTiles.length})</Text>
+                    </TouchableOpacity>
+                    {tilesOpen && (
+                        <ScrollView style={{maxHeight: 220}} nestedScrollEnabled>
+                            {routineTiles.map(t => (
+                                <TouchableOpacity key={t.id}
+                                                  onPress={() => navigate({kind: "tile", id: t.id, from: routine.id})}
+                                                  style={{flexDirection: "row", alignItems: "center", gap: 10, minHeight: 40}}>
+                                    <View style={{width: 16, height: 16, borderRadius: 4, backgroundColor: t.color}}/>
+                                    <Text numberOfLines={1} style={{flex: 1}}>{t.name}</Text>
+                                </TouchableOpacity>
+                            ))}
+                        </ScrollView>
+                    )}
+                </>)}
+
                 <IconButton iconName={"edit"} text={"Edit"} onPress={startEditing}/>
             </View>)
     }

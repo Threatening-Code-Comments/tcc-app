@@ -1,7 +1,15 @@
 import {useEffect, useRef, useState} from "react";
 import {runOnJS, useAnimatedReaction, useSharedValue} from "react-native-reanimated";
 import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@homescreen/types";
-import {getFoldersFromDb, getPagesFromDb, getRoutinesFromDb, getTileEventStatsFromDb, getTilesFromDb, HOMESCREEN_DATA_SOURCE} from "@components/homescreen/data-source";
+import {
+    getFoldersFromDb,
+    getPagesFromDb,
+    getRoutinesFromDb,
+    getTileEventStatsFromDb,
+    getTilesFromDb,
+    HOMESCREEN_DATA_SOURCE,
+    insertTileEventInDb
+} from "@components/homescreen/data-source";
 import {
     AppDrawerDropHandler,
     DragPreview,
@@ -33,6 +41,17 @@ export function useHomescreenLibraryData() {
     const [loadedSnapshot, setLoadedSnapshot] = useState<HomescreenSnapshot | undefined>(undefined)
     //plain React state, deliberately not a SharedValue — see TileEventStats
     const [tileEventStats, setTileEventStats] = useState<TileEventStats>(new Map())
+    //a tap on a tile: the event is written first, and only then do the stats move, so what
+    //is shown never gets ahead of what is saved. Rejects when the write fails.
+    const logTileEvent = async (tileId: number) => {
+        const timestamp = new Date()
+        await insertTileEventInDb(tileId, timestamp)
+        setTileEventStats(prev => {
+            const next = new Map(prev)
+            next.set(tileId, {count: (prev.get(tileId)?.count ?? 0) + 1, lastAt: timestamp})
+            return next
+        })
+    }
     //JS-side mirror of `tiles` for rendering. Reading tiles.value during render is a
     //synchronous call into the UI runtime that copies the whole library back — once per
     //item and per folder-preview child, on every re-render while dragging. The mirror is
@@ -86,5 +105,5 @@ export function useHomescreenLibraryData() {
 
     usePersistHomescreen(folders, tiles, routines, pages, loadedSnapshot)
 
-    return {folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder, dataLoaded}
+    return {folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder, dataLoaded}
 }

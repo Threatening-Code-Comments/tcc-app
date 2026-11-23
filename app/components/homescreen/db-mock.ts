@@ -32,6 +32,11 @@ export async function getRoutinesFromDb() {
     return routinesFromDb
 }
 
+//the mock keeps nothing: a logged event only shows up in the stats until the next reload
+export async function insertTileEventInDb(_tileId: number, _timestamp: Date): Promise<void> {
+    await wait(50)
+}
+
 export async function getPagesFromDb(): Promise<Page[]> {
     await wait(200)
     return pagesFromDb

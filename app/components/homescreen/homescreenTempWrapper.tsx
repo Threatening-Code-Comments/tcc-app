@@ -10,7 +10,7 @@ import {TooltipHost, tooltipDismissTouchProps} from "@components/Tooltip";
 
 export const HomescreenTempWrapper = () => {
     const {colors} = useTheme();
-    const {folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder, dataLoaded} = useHomescreenLibraryData()
+    const {folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder, dataLoaded} = useHomescreenLibraryData()
     const gridRef = useRef<View>(null)
 
     //measures this view's window-absolute bounds — the shared coordinate origin an App
@@ -26,7 +26,7 @@ export const HomescreenTempWrapper = () => {
         <View ref={gridRef} onLayout={measureBounds} style={[styles.grid, {backgroundColor: colors.background}]}
               {...tooltipDismissTouchProps}>
             {dataLoaded
-                ? <HomescreenDataProvider value={{folders, tiles, tileById, routines, pages, tileEventStats, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder}}>
+                ? <HomescreenDataProvider value={{folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder}}>
                     <HomescreenNavigator/>
                     <AppDrawer/>
                     <DragPreviewOverlay/>

@@ -40,6 +40,8 @@ export type HomescreenDataValue = {
     pages: SharedValue<Page[]>,
     //tap count + last tap per tile — plain JS, not a SharedValue (see TileEventStats)
     tileEventStats: TileEventStats,
+    //writes one event for the tile and moves its stats; rejects if it couldn't be saved
+    logTileEvent: (tileId: number) => Promise<void>,
     //the App-Drawer-drag-onto-homescreen bridge: AppDrawer and the Homescreen area are
     //siblings (not parent/child), so this is how a drag started in one reaches the other.
     dragPreview: SharedValue<DragPreview | undefined>,

@@ -199,6 +199,27 @@ describeProd('homescreen persistence on a real prod backup', () => {
         expect(syncRoutineFolders(reloadedFolders, reloadedTiles, routines)).toBeUndefined()
     })
 
+    it('a logged event is written and moves that tile\'s stats, nothing else', async () => {
+        const {repo} = m
+        const before = await repo.getTileEventStatsFromDb()
+        const tiles = await repo.getTilesFromDb()
+        //one tile that has events and one that has none, if the backup has both
+        const withEvents = tiles.find(t => before.has(t.id))
+        const without = tiles.find(t => !before.has(t.id))
+
+        const now = new Date()
+        await repo.insertTileEventInDb(withEvents.id, now)
+        if (without) await repo.insertTileEventInDb(without.id, now)
+
+        const after = await repo.getTileEventStatsFromDb()
+        expect(after.get(withEvents.id).count).toBe(before.get(withEvents.id).count + 1)
+        expect(after.get(withEvents.id).lastAt.getTime()).toBe(now.getTime())
+        if (without) expect(after.get(without.id)).toEqual({count: 1, lastAt: now})
+        //every other tile is untouched
+        const touched = new Set([withEvents.id, without?.id])
+        for (const [id, s] of before) if (!touched.has(id)) expect(after.get(id)).toEqual(s)
+    })
+
     it('routines and pages: new, renamed, moved to another page and deleted ones survive a reload', async () => {
         const {repo, writer, rows, diff} = m
 

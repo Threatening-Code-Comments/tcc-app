@@ -47,6 +47,9 @@ export const folderPathLabel = (folder: HS3Folder, folders: HS3Folder[]): string
 export const updateRoutine = (routines: Routine[], id: number, patch: Partial<Pick<Routine, "name" | "color">>): Routine[] =>
     routines.map(r => r.id === id ? {...r, ...patch} : r)
 
+export const updateTile = (tiles: Tile[], id: number, patch: Partial<Pick<Tile, "name" | "color">>): Tile[] =>
+    tiles.map(t => t.id === id ? {...t, ...patch} : t)
+
 export const updatePage = (pages: Page[], id: number, patch: Partial<Pick<Page, "name" | "color">>): Page[] =>
     pages.map(p => p.id === id ? {...p, ...patch} : p)
 

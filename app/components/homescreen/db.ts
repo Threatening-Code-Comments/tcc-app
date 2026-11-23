@@ -41,6 +41,11 @@ export async function getTileEventStatsFromDb(): Promise<TileEventStats> {
     return new Map(rows.map(r => [r.tileId, {count: Number(r.count), lastAt: new Date(Number(r.lastAt))}]))
 }
 
+//one tap on a tile: an event without extra data, like the old tiles screen wrote it
+export async function insertTileEventInDb(tileId: number, timestamp: Date): Promise<void> {
+    await db().insert(tileEvents).values({tileId, timestamp, data: ""})
+}
+
 export async function getRoutinesFromDb(): Promise<Routine[]> {
     return db().select({id: routines.id, name: routines.name, color: routines.color, rootPageId: routines.rootPageId}).from(routines)
 }

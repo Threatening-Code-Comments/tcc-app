@@ -9,7 +9,8 @@ import {
     newFolderForRoutine,
     newItemForTile,
     updatePage,
-    updateRoutine
+    updateRoutine,
+    updateTile
 } from '@homescreen/crud/library';
 import {HS3Folder, Page, Routine, Tile} from '@components/homescreen/types';
 
@@ -66,6 +67,13 @@ describe('editing routines and pages', () => {
         const updated = updateRoutine(routines, 2, {name: 'Neu', color: '#ff0000'})
         expect(updated[1]).toMatchObject({id: 2, name: 'Neu', color: '#ff0000', rootPageId: 1})
         expect(updated[0]).toBe(routines[0])
+    })
+
+    it('renames and recolours only the tile asked for, and keeps its routine', () => {
+        const tiles = [tile(1, 4), tile(2, 4)]
+        const updated = updateTile(tiles, 1, {name: 'Kaffee', color: '#ff0000'})
+        expect(updated[0]).toMatchObject({id: 1, name: 'Kaffee', color: '#ff0000', rootRoutineId: 4})
+        expect(updated[1]).toBe(tiles[1])
     })
 
     it('renames and recolours only the page asked for', () => {

@@ -377,6 +377,7 @@ export function AppDrawer() {
     })
 
     const libraryInfoPopup = useLibraryInfoPopup()
+    const openTilePopup = (tileId: number) => libraryInfoPopup.open({kind: "tile", id: tileId})
     const placeTargetPopup = usePlaceTargetPopup({
         count: selectedRoutineIds.size > 0 ? selectedRoutineIds.size : selectedIds.size, onPick: placeIn,
     })
@@ -574,6 +575,7 @@ export function AppDrawer() {
                             ) : undefined
                             return <TileGrid tiles={searchResults} header={header}
                                               emptyLabel={found > 0 ? undefined : "Nichts gefunden."}
+                                              onOpenTile={openTilePopup}
                                               dragPreview={dragPreview} onDrop={handleDrop}
                                               selectMode={isSelectMode} selectedIds={selectedIds} onToggleSelect={toggleSelected}
                                               onDelete={isDeleteMode ? deleteTile : undefined} onLayout={onLayout}/>
@@ -598,6 +600,7 @@ export function AppDrawer() {
                                 </View>
                             )
                             return <TileGrid tiles={activeGroup.tiles} dragPreview={dragPreview} onDrop={handleDrop}
+                                              onOpenTile={openTilePopup}
                                               selectMode={isSelectMode} selectedIds={selectedIds} onToggleSelect={toggleSelected}
                                               onDelete={isDeleteMode ? deleteTile : undefined} header={header} onLayout={onLayout}/>
                         }
@@ -750,13 +753,15 @@ type SelectProps = {
     selectMode?: boolean
     selectedIds?: ReadonlySet<number>
     onToggleSelect?: (tileId: number) => void
+    //outside select mode a plain tap opens the tile's popup
+    onOpenTile?: (tileId: number) => void
 }
 
 //a routine can hold 50+ tiles, and a broad search can match all of them at once — each
 //AppDrawerTile carries its own GestureDetector/Pan recognizer, and mounting hundreds of
 //those simultaneously (as the previous plain View+map inside a ScrollView did) overwhelms
 //react-native-gesture-handler. FlatList only ever mounts what's near the viewport.
-const TileGrid = ({tiles, emptyLabel, dragPreview, onDrop, onDelete, selectMode, selectedIds, onToggleSelect, header, onLayout}: {
+const TileGrid = ({tiles, emptyLabel, dragPreview, onDrop, onDelete, selectMode, selectedIds, onToggleSelect, onOpenTile, header, onLayout}: {
     tiles: Tile[], emptyLabel?: string, header?: React.ReactNode, onLayout?: (e: any) => void
 } & Partial<DragProps> & DeleteProps & SelectProps) => (
     <FlatList
@@ -772,12 +777,12 @@ const TileGrid = ({tiles, emptyLabel, dragPreview, onDrop, onDelete, selectMode,
         ListHeaderComponent={header as any}
         renderItem={({item}) => <AppDrawerTile tile={item} dragPreview={dragPreview} onDrop={onDrop} onDelete={onDelete}
                                                selected={!!selectedIds?.has(item.id)} selectionActive={!!selectMode}
-                                               onToggleSelect={onToggleSelect}/>}
+                                               onToggleSelect={onToggleSelect} onOpenTile={onOpenTile}/>}
         ListEmptyComponent={!!emptyLabel ? <Text style={{opacity: 0.6}}>{emptyLabel}</Text> : null}
     />
 )
 
-const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete, selected, selectionActive, onToggleSelect}: {
+const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete, selected, selectionActive, onToggleSelect, onOpenTile}: {
     tile: Tile, selected?: boolean, selectionActive?: boolean
 } & Partial<DragProps> & DeleteProps & SelectProps) => {
     const contrastColor = getContrastColor(tile.color)
@@ -829,11 +834,16 @@ const AppDrawerTile = ({tile, dragPreview, onDrop, onDelete, selected, selection
             hasSelected.value = false
             runOnJS(disarmSelect)()
         })
-    //in select mode a plain tap marks/unmarks — fires only if the pan above let go before
-    //its hold (the Exclusive below)
+    //a plain tap: in select mode it marks/unmarks, otherwise it opens the tile's popup —
+    //fires only if the pan above let go before its hold (the Exclusive below)
     const tapGesture = Gesture.Tap()
         .onEnd((_e, success) => {
-            if (success && selectionActive && onToggleSelect) runOnJS(onToggleSelect)(tile.id)
+            if (!success) return
+            if (selectionActive) {
+                if (onToggleSelect) runOnJS(onToggleSelect)(tile.id)
+            } else if (onOpenTile) {
+                runOnJS(onOpenTile)(tile.id)
+            }
         })
 
     const content = (
