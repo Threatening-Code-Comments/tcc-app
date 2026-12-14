@@ -1,0 +1,34 @@
+{
+    "bucket": {
+        "id": "bucket_hwq3cg",
+        "title": "🌱 Ziel 2: Rules-Update (nach dem Play-Store-Release)",
+        "layout": "BOXES",
+        "order": 1,
+        "lastEditedBy": "AI",
+        "updatedAt": "2026-12-14T15:23:26.135400600Z"
+    },
+    "items": [
+        {
+            "id": "itm_w95tmd",
+            "bucketId": "bucket_hwq3cg",
+            "parentId": null,
+            "order": 0,
+            "title": "Rules",
+            "body": "**Eigenes Thema, der User formuliert es noch aus.** Erste Beispiele (14.12.):\n- „Ich muss alle 3 Tage meinen Zugang wechseln“ → **Fälligkeit / Intervall** (mindestens alle X)\n- „Max. 2× pro Tag Koffein“ → **Obergrenze pro Zeitraum**\n- „Möglichst viel Zeit zwischen Energy-Drink-Käufen“ → **Abstand maximieren** (kein fester Grenzwert, eher ein Trend oder Rekord)\n\nIm Display-State gibt es einen „Rules“-Button, im Analytics-Widget spielen Rules mit rein.\n\n**Offen:** Gehört Rules ins Play-Store-Ziel, oder kommt es danach? Und wie sieht der Rules-State aus (Liste der Regeln der Tile + Anlegen/Bearbeiten)?",
+            "status": "OPEN",
+            "blockedBy": null,
+            "sourceRefs": [],
+            "links": [],
+            "type": "QUESTION",
+            "stage": "IDEA",
+            "lastEditedBy": "AI",
+            "numberOverride": null,
+            "answer": null,
+            "version": null,
+            "shippedIn": null,
+            "createdAt": "2026-12-14T15:07:41.799759100Z",
+            "updatedAt": "2026-12-14T15:23:26.135400600Z",
+            "conflict": null
+        }
+    ]
+}
