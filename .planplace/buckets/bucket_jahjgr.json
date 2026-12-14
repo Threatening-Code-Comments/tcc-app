@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 0,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-14T15:23:26.149431Z"
+        "updatedAt": "2026-12-14T15:30:49.646800200Z"
     },
     "items": [
         {
@@ -168,7 +168,7 @@
             "parentId": null,
             "order": 1,
             "title": "Tile-Popup v2: Display + Edit",
-            "body": "**DoD:** Display- und Edit-State wie im Entwurf (`docs/design/tile-popup-v2-sketch.jpg`), mit Platzhalter statt Analytics-Widget. Auf dem Gerät getestet, aus Drawer, Routine und Homescreen gleich.\n\n**Schnitt (14.12.):** Der Entwurf ist zu groß für einen Ast. Deshalb depth-first in Äste geteilt:\n1. **dieser Ast:** Display + Edit (das Gerüst, in das alles andere einhängt)\n2. Events-State\n3. Analytics-Widget\n4. Rules\nDie „Rules“- und „Events“-Buttons im Display zeigen auf die Äste 2 und 4. Bis die fertig sind, siehe Lücken-Frage.\n\n**Stand:** Die Basis (`785f4d8`) ist da: Info, Log event, Name und Farbe bearbeiten. Sie öffnet aus Drawer, Routinen-Tile-Liste und Homescreen-Long-Press.",
+            "body": "**DoD:** Display- und Edit-State wie im Entwurf (`docs/design/tile-popup-v2-sketch.jpg`) und den Antworten vom 14.12. Platzhalter statt Analytics-Widget, Platzhalter-State hinter „Events“. Drawer-Karten: Tap loggt, ⓘ öffnet. Auf dem Gerät getestet, überall identisch.\n\n**Schnitt (14.12.):** Der Entwurf ist in Äste geteilt, depth-first:\n1. **dieser Ast:** Display + Edit (das Gerüst, in das alles andere einhängt)\n2. Events-State\n3. Analytics-Widget\n4. optional: Erinnerung (Mini-Rule)\nRules kommen im Update danach (🌱 Ziel 2), deshalb gibt es keinen Rules-Button.\n\n**Stand:** Die Basis (`785f4d8`) ist da: Info, Log event, Name und Farbe bearbeiten. Sie öffnet aus Drawer, Routinen-Tile-Liste und Homescreen-Long-Press.\n\n**Offen in diesem Ast:** nur die Display-Slots-Frage (blockiert die DoD nicht).",
             "status": "CURRENT",
             "blockedBy": null,
             "sourceRefs": [],
@@ -181,7 +181,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-10-01T12:52:40.631258700Z",
-            "updatedAt": "2026-12-14T15:07:28.379345100Z",
+            "updatedAt": "2026-12-14T15:23:37.011677200Z",
             "conflict": null
         },
         {
@@ -1021,25 +1021,25 @@
             "conflict": null
         },
         {
-            "id": "itm_1cyfxf",
+            "id": "itm_zh9lg6",
             "bucketId": "bucket_jahjgr",
             "parentId": null,
             "order": 10,
-            "title": "Optional: Erinnerung „N Tage nach dem letzten Event“ (Mini-Rule)",
-            "body": "User (14.12.): Rules kommen erst im Update danach. Eine **Notification, wenn bald der Zugang gewechselt werden muss**, wäre aber jetzt schon sehr hilfreich. Wenn es wenig Aufwand ist, kommt sie ins Haupt-Update.\n\n**Einschätzung (Claude):** klein, etwa ½ bis 1 Tag, wenn es genau dieser eine Typ bleibt:\n- `expo-notifications` dazu (nativ → **neuer Build**, kein OTA-Update), Benachrichtigungs-Erlaubnis abfragen (Android 13+)\n- Pro Tile ein Feld „Erinnern nach X Tagen“ (Migration), gesetzt im **Edit-State**. So braucht es keinen Rules-Button\n- Bei jedem Log/Undo/Datumsänderung: die lokale Notification auf „letztes Event + X Tage“ neu planen (ungenaue Zeit reicht; exakte Alarme bräuchten eine Play-Store-Erklärung)\n- Später wird das die erste Regel vom Typ „Intervall“ im Rules-Update, das Feld wandert dann dorthin\n\n**Offen:** reinnehmen ja/nein? Und reicht „am Tag X“, oder soll sie „einen Tag vorher“ kommen?",
+            "title": "Display-Slots: sinnvolle Defaults",
+            "body": "**DoD:** Homescreen-Items zeigen je nach Größe sinnvolle, **nicht doppelte** Werte, und mindestens ein zeitbezogener Zähler ist dabei. Ob die Slots einstellbar werden, ist zu entscheiden (siehe Frage). Auf dem Gerät mit Prod-Daten getestet.\n\n**Problem heute** (`item-and-folder.tsx:146`): Die Slots sind fest verdrahtet, Name → „zuletzt“ → `taps_total` → `taps_total`. Die Anzahl hängt nur an der Breite (`width + 1`), die Höhe wird ignoriert. Ein breiteres Item zeigt deshalb einfach zweimal „Taps gesamt“.\n\n**User (14.12.):**\n- Muss **vor dem Play-Store-Update** an Relevanz gewinnen, mindestens mit sinnvollen Default-States\n- **Taps gesamt** sind bei fast allen Tiles egal, interessant sind **zeitbezogene** Zählungen („Döner in den letzten 2 Wochen“)\n- **„Zuletzt“** ist fast immer interessant (selten nicht)\n- Prod hat nur „Taps gesamt“ + „zuletzt“: schon ganz gut, für Basic-Analytics aber nicht genug\n- Gesamtzahl gehört eher ins Popup (Analytics-Widget)\n\n**Vorschlag für die Defaults (Claude, zum Absegnen):** 1 breit = Name + zuletzt · 2 breit = + „letzte 7 Tage“ · 3 breit = + „letzte 30 Tage“. Die Stats-Abfrage zählt dann pro Tile auch Zeitfenster, das ist dieselbe Datenbasis, die das Analytics-Widget später braucht.",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
             "links": [],
-            "type": "QUESTION",
+            "type": "NOTE",
             "stage": "IDEA",
             "lastEditedBy": "AI",
             "numberOverride": null,
             "answer": null,
             "version": null,
             "shippedIn": null,
-            "createdAt": "2026-12-14T15:23:26.149431Z",
-            "updatedAt": "2026-12-14T15:23:26.149431Z",
+            "createdAt": "2026-12-14T15:30:49.646800200Z",
+            "updatedAt": "2026-12-14T15:30:49.646800200Z",
             "conflict": null
         }
     ]

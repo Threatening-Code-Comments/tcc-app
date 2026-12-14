@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 1,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-14T15:23:26.135400600Z"
+        "updatedAt": "2026-12-14T15:30:49.631248100Z"
     },
     "items": [
         {
@@ -14,12 +14,12 @@
             "parentId": null,
             "order": 0,
             "title": "Rules",
-            "body": "**Eigenes Thema, der User formuliert es noch aus.** Erste Beispiele (14.12.):\n- „Ich muss alle 3 Tage meinen Zugang wechseln“ → **Fälligkeit / Intervall** (mindestens alle X)\n- „Max. 2× pro Tag Koffein“ → **Obergrenze pro Zeitraum**\n- „Möglichst viel Zeit zwischen Energy-Drink-Käufen“ → **Abstand maximieren** (kein fester Grenzwert, eher ein Trend oder Rekord)\n\nIm Display-State gibt es einen „Rules“-Button, im Analytics-Widget spielen Rules mit rein.\n\n**Offen:** Gehört Rules ins Play-Store-Ziel, oder kommt es danach? Und wie sieht der Rules-State aus (Liste der Regeln der Tile + Anlegen/Bearbeiten)?",
+            "body": "**Kommt im Update nach dem Play-Store-Release (User, 14.12.).** Im Haupt-Update stehen gute Events und der Homescreen im Vordergrund. Rules sind ein Extra obendrauf. Im Haupt-Update gibt es deshalb **keinen Rules-Button**.\n\nErste Beispiele, wird noch ausformuliert:\n- „Ich muss alle 3 Tage meinen Zugang wechseln“ → **Fälligkeit / Intervall** (mindestens alle X). Eine Mini-Version davon steht evtl. schon im Haupt-Update (Erinnerung „N Tage nach dem letzten Event“)\n- „Max. 2× pro Tag Koffein“ → **Obergrenze pro Zeitraum**\n- „Möglichst viel Zeit zwischen Energy-Drink-Käufen“ → **Abstand maximieren** (eher Trend/Rekord als Grenzwert)\n\nZu klären, wenn dieser Baum dran ist: Rules-State im Popup (Liste + Anlegen/Bearbeiten), wie Rules ins Analytics-Widget spielen (integriert oder separat), Notifications pro Regeltyp.",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
             "links": [],
-            "type": "QUESTION",
+            "type": "NOTE",
             "stage": "IDEA",
             "lastEditedBy": "AI",
             "numberOverride": null,
@@ -27,7 +27,29 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-12-14T15:07:41.799759100Z",
-            "updatedAt": "2026-12-14T15:23:26.135400600Z",
+            "updatedAt": "2026-12-14T15:23:36.997656400Z",
+            "conflict": null
+        },
+        {
+            "id": "itm_1cyfxf",
+            "bucketId": "bucket_hwq3cg",
+            "parentId": null,
+            "order": 1,
+            "title": "Zugang-Erinnerung: erste Regel vom Typ Intervall",
+            "body": "**Entscheidung (User, 14.12.):** Kommt der Konsistenz halber mit ins Rules-Update, nicht ins Haupt-Update. **Wann** erinnert wird (am Tag X, einen Tag vorher …), entscheidet der Nutzer selbst in der Regel.\n- Technisch: `expo-notifications` (nativ, kommt also mit einem Store-Build), Benachrichtigungs-Erlaubnis (Android 13+), bei jedem Log/Undo/Datumsänderung die lokale Notification neu planen. Ungenaue Zeit reicht, exakte Alarme bräuchten eine Play-Store-Erklärung\n- Ist die erste Regel vom Typ **Intervall** (siehe Rules)",
+            "status": "OPEN",
+            "blockedBy": null,
+            "sourceRefs": [],
+            "links": [],
+            "type": "NOTE",
+            "stage": "IDEA",
+            "lastEditedBy": "AI",
+            "numberOverride": null,
+            "answer": null,
+            "version": null,
+            "shippedIn": null,
+            "createdAt": "2026-12-14T15:23:26.149431Z",
+            "updatedAt": "2026-12-14T15:30:49.631248100Z",
             "conflict": null
         }
     ]
