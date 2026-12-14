@@ -1,0 +1,55 @@
+{
+    "id": "ses_lrppmz",
+    "title": "Folder-Popover-Areas + Save-Guard",
+    "goals": [
+        "itm_l64g2b",
+        "itm_j9axj5"
+    ],
+    "status": "DONE",
+    "startedAt": "2026-09-28T12:47:55.123019500Z",
+    "endedAt": "2026-09-28T16:13:52.026156900Z",
+    "log": [
+        {
+            "timestamp": "2026-09-28T12:47:55.123019500Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-28T12:48:01.291069200Z",
+            "kind": "CURRENT",
+            "text": "addFolder vs moveToFolder-popover areas deaktivieren nicht korrekt",
+            "itemId": "itm_l64g2b"
+        },
+        {
+            "timestamp": "2026-09-28T16:03:20.140135200Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-28T16:03:24.895945400Z",
+            "kind": "DONE",
+            "text": "Create: Save-Button disabled, wenn Layout unmögliche Items erzeugt",
+            "itemId": "itm_j9axj5"
+        },
+        {
+            "timestamp": "2026-09-28T16:03:24.919551100Z",
+            "kind": "NOTE",
+            "text": "Popover-Areas: 2. Versuch (Area-Styles nur noch von Shared Values abhängig) wartet auf User-Test",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-28T16:13:52.003112200Z",
+            "kind": "DONE",
+            "text": "addFolder vs moveToFolder-popover areas deaktivieren nicht korrekt",
+            "itemId": "itm_l64g2b"
+        },
+        {
+            "timestamp": "2026-09-28T16:13:52.026156900Z",
+            "kind": "END",
+            "text": "Popover-Areas (transparent→rgba-Fix, create bleibt nicht hängen) + Save-Guard bei Create; commits 4fabed8, 130b968",
+            "itemId": null
+        }
+    ]
+}

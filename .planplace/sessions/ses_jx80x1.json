@@ -1,0 +1,628 @@
+{
+    "id": "ses_jx80x1",
+    "title": "Repo-Seeding",
+    "goals": [],
+    "status": "DONE",
+    "startedAt": "2026-09-27T12:29:36.966001Z",
+    "endedAt": "2026-09-27T12:29:37.016595Z",
+    "log": [
+        {
+            "timestamp": "2026-09-27T12:29:36.966001Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Homescreen-Grundgerüst (HS4)",
+            "itemId": "itm_fvkbbx"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Dot-Grid + Item-Slots + Farben pro Item/Ordner",
+            "itemId": "itm_du8t4y"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Drag & Drop innerhalb einer Ebene (useHomescreenDragAndDrop)",
+            "itemId": "itm_j8ts5i"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Ordner als Popup (FolderModal) + Breadcrumb",
+            "itemId": "itm_d3ht6n"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Edit-Mode mit Tile-Wiggle statt Tint",
+            "itemId": "itm_o718x0"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Refactor: per-level Homescreen, HomescreenNavigator, hooks/ + ui/",
+            "itemId": "itm_vlvfga"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Datenmodell: Homescreen-Item vs. Tile getrennt",
+            "itemId": "itm_k3qjbv"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "App Drawer",
+            "itemId": "itm_t5t16l"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Rebuild gegen echte Tile-Library",
+            "itemId": "itm_58d33b"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Gruppierung nach Routine, Suche flacht ab",
+            "itemId": "itm_v1vbm8"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Drag aus Drawer auf Homescreen (Root-Ebene)",
+            "itemId": "itm_u6wxmd"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Cancel-Bar + grid-gesnappte Drop-Preview",
+            "itemId": "itm_6udjbz"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Creation-Flow",
+            "itemId": "itm_2efjwv"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "\"+\" legt neues Tile an und registriert es in der Library",
+            "itemId": "itm_fl9gbs"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "\"+\" bietet \"vorhandenes Tile platzieren\" (Suche + Layout-Overlay)",
+            "itemId": "itm_unwygk"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "onAddFolder: create or move (#75)",
+            "itemId": "itm_hag3nb"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Homescreen-Bugs & Polish",
+            "itemId": "itm_vzauxj"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Resize unmöglich / Moving items (#76, #65)",
+            "itemId": "itm_epug9m"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Folder overflow (#77)",
+            "itemId": "itm_mz34ns"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Indikator für nicht platzierbare Items (#60)",
+            "itemId": "itm_w5lcph"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Rudimentäres Item-Design (#78)",
+            "itemId": "itm_6y936g"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Drawer-Drag v2",
+            "itemId": "itm_davny1"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Drop in geöffneten Ordner (currentLevel in die Bridge fädeln)",
+            "itemId": "itm_76xqrl"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Kollisions-/Folder-Hover-Feedback während des Drags",
+            "itemId": "itm_khj4fd"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Reichen Routinen-Ordner + Suche im Drawer, oder brauchen Pages ein eigenes Äquivalent?",
+            "itemId": "itm_phwxoc"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.979525300Z",
+            "kind": "CREATE",
+            "text": "Alt-Issues #51, #58, #62, #66 (Homescreen/Ordner/blaue Squares/App Drawer) schließen?",
+            "itemId": "itm_521xab"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Tile-Tracking (Tap → Event)",
+            "itemId": "itm_lqczfy"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Counter-Tap mit Delay (#12)",
+            "itemId": "itm_3du5tj"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Tiles löschbar (#41)",
+            "itemId": "itm_a2f60x"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Farbslider für Tiles",
+            "itemId": "itm_qcjj2k"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Icons über react-native-paper",
+            "itemId": "itm_nc4dhp"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Event-Anzeige",
+            "itemId": "itm_5ovlpn"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Zeitanzeige verbessert (#37)",
+            "itemId": "itm_o4hfgr"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Jahr in EventDisplay",
+            "itemId": "itm_8safim"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Tile-Bugs",
+            "itemId": "itm_wd0bpx"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Farben editieren auf Tiles geht nicht (#31)",
+            "itemId": "itm_kkmazm"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Farbslider starten nicht an zufälligem Punkt (#30)",
+            "itemId": "itm_vy52yh"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Tile-Info-Popup",
+            "itemId": "itm_mmh0ht"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Item-Slots hier konfigurieren",
+            "itemId": "itm_44mwqc"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Graph der Events über Zeit",
+            "itemId": "itm_sg61j7"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Regel/Button für Counter-Reset (total vs. letzte 7 Tage)",
+            "itemId": "itm_ot5stl"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Item-Slots & Auswertungen",
+            "itemId": "itm_g6f1hh"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Mehr Slot-Kategorien, einfache Stats über Rohsummen hinaus",
+            "itemId": "itm_w8ghlf"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Custom Views / Tile-Analytics (#47)",
+            "itemId": "itm_sfc704"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Events ausbauen",
+            "itemId": "itm_gizueh"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Event Card (#28) + Fix Event Display (#44)",
+            "itemId": "itm_8vnqn1"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Routine Event Page (#27)",
+            "itemId": "itm_9sq6vv"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "\"Event hinzugefügt\"-Bottom-Popup (#15)",
+            "itemId": "itm_h5oweu"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Extra-Infos für Tile-Events (#34)",
+            "itemId": "itm_7wifdu"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Datum editieren ohne Reload (Callbacks, #28)",
+            "itemId": "itm_32amyv"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.985529Z",
+            "kind": "CREATE",
+            "text": "Events-Feature wieder aktivieren - 1.5 oder früher?",
+            "itemId": "itm_ekpuoh"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Pages → Routinen → Tiles + Dashboard",
+            "itemId": "itm_wp0hak"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Kaskaden-Löschen von Pages/Routinen/Dashboard (#41)",
+            "itemId": "itm_dyreea"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "RoutineTile-Layout + kürzere Texte (#32, #29)",
+            "itemId": "itm_w1v6u4"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Pages/Routinen durch App Library ablösen",
+            "itemId": "itm_t3ipcp"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Tags",
+            "itemId": "itm_2vrf21"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Tags implementieren (#49)",
+            "itemId": "itm_rpmep1"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Taggable Zeiträume (#39)",
+            "itemId": "itm_rfxgdh"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Dashboard-Gruppen (#38)",
+            "itemId": "itm_rbo1qi"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Durch Homescreen-Ordner schon erledigt?",
+            "itemId": "itm_0iuw67"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.990030100Z",
+            "kind": "CREATE",
+            "text": "Wann fliegt die alte Pages/Dashboard-UI raus - mit 1.4 oder parallel weiterlaufen?",
+            "itemId": "itm_yblaph"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "SQLite + Drizzle",
+            "itemId": "itm_lt1f9g"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Migrations-Button + Startup-Meldung (DE)",
+            "itemId": "itm_olvobc"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "DB-Backup",
+            "itemId": "itm_96nt2b"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Datei teilen",
+            "itemId": "itm_fjwzqg"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "In Ordner speichern",
+            "itemId": "itm_qga5ph"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Restore aus Datei",
+            "itemId": "itm_cphw6i"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Homescreen: echte Persistenz + .db-Import",
+            "itemId": "itm_bjne94"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Schema für Homescreen-Items/Ordner (Drizzle-Migration)",
+            "itemId": "itm_8jkeb3"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Mock-Datenquelle durch DB ersetzen",
+            "itemId": "itm_ml00hs"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Prod-DB-Export aus `local-data/` importieren/testen",
+            "itemId": "itm_kl7jac"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "Migration alter Dashboard-Daten auf Homescreen",
+            "itemId": "itm_1pgu4h"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.993538700Z",
+            "kind": "CREATE",
+            "text": "routineTiles: ungetesteter Codepfad",
+            "itemId": "itm_y2d6jf"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "EAS Build/Update + App-Varianten",
+            "itemId": "itm_46nvkt"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "update-Script für EAS Updates (#24, #26)",
+            "itemId": "itm_hq6q6s"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Minifying, Splashscreen, Versionierung",
+            "itemId": "itm_vmy452"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Play-Store-ready (v1.2)",
+            "itemId": "itm_8er1kl"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Play-Store-Compliance",
+            "itemId": "itm_4srndy"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Expo SDK 51 → 54",
+            "itemId": "itm_z7hm6x"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Target Android 16 + 16-KB-Pages",
+            "itemId": "itm_259fv4"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "EAS-Build-Fix (.npmrc legacy-peer-deps)",
+            "itemId": "itm_7qzqfz"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "drizzle-orm Bump (CVE-2026-39356)",
+            "itemId": "itm_4ehkh8"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Release 1.3 abschließen",
+            "itemId": "itm_o9z464"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "PR #80 mergen → master",
+            "itemId": "itm_077zbo"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Versionen angleichen (package.json 1.1.0 vs. app.config 1.3.0)",
+            "itemId": "itm_pdf6l4"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Store-Screenshots aktualisieren (#35)",
+            "itemId": "itm_0argwx"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "git-Tag v1.3.0 setzen (letzter Tag: v1.2.2)",
+            "itemId": "itm_e3uxl2"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "1.3 nur als Compliance-Release (ohne Homescreen) ausliefern?",
+            "itemId": "itm_fbnexu"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Branch-Aufräumen",
+            "itemId": "itm_rybtwk"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "iOS-Support (#36)",
+            "itemId": "itm_r9vo0f"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:36.998550Z",
+            "kind": "CREATE",
+            "text": "Übersetzbarkeit / i18n (#23)",
+            "itemId": "itm_ozhlra"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Tests",
+            "itemId": "itm_fpfson"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Integration-Smoke-Test (jest, `app/__tests__/integration`)",
+            "itemId": "itm_h5a0kp"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Metro: __tests__ + .claude/worktrees aus Bundling ausschließen",
+            "itemId": "itm_wzelrw"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Tests reparieren (#72)",
+            "itemId": "itm_zvksmq"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "placementGrid-Tests fixen",
+            "itemId": "itm_8s5x3e"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Modal/Popup-Bugs",
+            "itemId": "itm_6ui8q8"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Back-Button-Support im Modal",
+            "itemId": "itm_rtfitr"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Placeholder-Overflow im Modal (#43)",
+            "itemId": "itm_e9148o"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "Icons in Modals (#33)",
+            "itemId": "itm_18cj7c"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.002564500Z",
+            "kind": "CREATE",
+            "text": "IconButton-gap reimplementieren",
+            "itemId": "itm_y2ez8l"
+        },
+        {
+            "timestamp": "2026-09-27T12:29:37.016595Z",
+            "kind": "END",
+            "text": "TCC-App geseedet: 6 Buckets, 1.2.2 shipped, Roadmap 1.3/1.4/1.5/someday, 6 offene Fragen",
+            "itemId": null
+        }
+    ]
+}

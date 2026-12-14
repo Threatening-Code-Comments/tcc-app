@@ -1,0 +1,156 @@
+{
+    "id": "ses_h3422p",
+    "title": "Homescreen Persistenz-Sketch",
+    "goals": [
+        "itm_bjne94"
+    ],
+    "status": "DONE",
+    "startedAt": "2026-09-29T15:13:13.302386700Z",
+    "endedAt": "2026-09-29T15:40:45.648744Z",
+    "log": [
+        {
+            "timestamp": "2026-09-29T15:13:13.302386700Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "ℹ️ Was dieser Bucket ist",
+            "itemId": "itm_nsf213"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "✓ Stand heute (Schritte 1–4 fertig)",
+            "itemId": "itm_13d1wb"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "Schritt 5: Echte Persistenz",
+            "itemId": "itm_lull38"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "1. Drizzle-Schema: hs_folders + hs_items",
+            "itemId": "itm_f8i158"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "2. Repository-Layer statt db-mock",
+            "itemId": "itm_b67ama"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "3. Laden: flache Tabellen → HS3Folder-Baum",
+            "itemId": "itm_lg6012"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "4. Schreiben: Mutationen persistieren",
+            "itemId": "itm_1re2jc"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "5. Roundtrip-Tests",
+            "itemId": "itm_bjj51q"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "6. Prod-DB-Export aus local-data/ laden und testen",
+            "itemId": "itm_oz9ywa"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "7. Migration alter dashboard-Daten → Homescreen",
+            "itemId": "itm_k76ght"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "❓ Schreibstrategie: pro Operation oder Snapshot?",
+            "itemId": "itm_dkz4gh"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "❓ Pages bei der Dashboard-Migration",
+            "itemId": "itm_hbo6ua"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "❓ Alte dashboard-Tabellen danach droppen?",
+            "itemId": "itm_u6suvd"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "❓ UX-Reste vor oder nach der Persistenz?",
+            "itemId": "itm_y3ojwx"
+        },
+        {
+            "timestamp": "2026-09-29T15:13:13.335001500Z",
+            "kind": "CREATE",
+            "text": "Danach (1.5, nur Ausblick)",
+            "itemId": "itm_mbps71"
+        },
+        {
+            "timestamp": "2026-09-29T15:24:58.400919400Z",
+            "kind": "CREATE",
+            "text": "Tiles zwischen Routinen/Pages verschieben",
+            "itemId": "itm_qvnp8e"
+        },
+        {
+            "timestamp": "2026-09-29T15:24:58.452168300Z",
+            "kind": "DONE",
+            "text": "❓ Alte dashboard-Tabellen danach droppen?",
+            "itemId": "itm_u6suvd"
+        },
+        {
+            "timestamp": "2026-09-29T15:24:58.452168300Z",
+            "kind": "DONE",
+            "text": "❓ UX-Reste vor oder nach der Persistenz?",
+            "itemId": "itm_y3ojwx"
+        },
+        {
+            "timestamp": "2026-09-29T15:26:42.535667400Z",
+            "kind": "DONE",
+            "text": "❓ Schreibstrategie: wo wird in die DB gespeichert?",
+            "itemId": "itm_dkz4gh"
+        },
+        {
+            "timestamp": "2026-09-29T15:31:33.491824500Z",
+            "kind": "DONE",
+            "text": "❓ Pages bei der Dashboard-Migration",
+            "itemId": "itm_hbo6ua"
+        },
+        {
+            "timestamp": "2026-09-29T15:40:41.923973500Z",
+            "kind": "CURRENT",
+            "text": "Schritt 5: Echte Persistenz",
+            "itemId": "itm_lull38"
+        },
+        {
+            "timestamp": "2026-09-29T15:40:41.923973500Z",
+            "kind": "CURRENT",
+            "text": "1. Drizzle-Schema: hs_folders + hs_items",
+            "itemId": "itm_f8i158"
+        },
+        {
+            "timestamp": "2026-09-29T15:40:45.648744Z",
+            "kind": "END",
+            "text": "Persistenz-Plan (Schritt 5) im Sketch-Bucket ausgearbeitet, alle Fragen entschieden (Schreibstrategie B, Page→Ordner, dashboard droppen); Verschieben-Thematik danach. Schritt 5 + Schema auf CURRENT für den nächsten Chat.",
+            "itemId": null
+        }
+    ]
+}

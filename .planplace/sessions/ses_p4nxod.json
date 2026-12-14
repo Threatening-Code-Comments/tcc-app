@@ -1,0 +1,217 @@
+{
+    "id": "ses_p4nxod",
+    "title": "Drawer-Scale + Creation-Flow",
+    "goals": [
+        "itm_o30zhf",
+        "itm_2efjwv"
+    ],
+    "status": "DONE",
+    "startedAt": "2026-09-27T13:11:04.260511100Z",
+    "endedAt": "2026-09-27T13:35:04.605896700Z",
+    "log": [
+        {
+            "timestamp": "2026-09-27T13:11:04.260511100Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:11:04.286570200Z",
+            "kind": "CURRENT",
+            "text": "item-scale noch nicht richtig",
+            "itemId": "itm_o30zhf"
+        },
+        {
+            "timestamp": "2026-09-27T13:12:07.838776500Z",
+            "kind": "DONE",
+            "text": "item-scale noch nicht richtig",
+            "itemId": "itm_o30zhf"
+        },
+        {
+            "timestamp": "2026-09-27T13:12:07.853836300Z",
+            "kind": "CURRENT",
+            "text": "Creation-Flow",
+            "itemId": "itm_2efjwv"
+        },
+        {
+            "timestamp": "2026-09-27T13:12:07.853836300Z",
+            "kind": "CURRENT",
+            "text": "\"+\" legt neues Tile an und registriert es in der Library",
+            "itemId": "itm_fl9gbs"
+        },
+        {
+            "timestamp": "2026-09-27T13:12:41.857798300Z",
+            "kind": "CREATE",
+            "text": "\"+\" → Folder-FAB ohne onPress",
+            "itemId": "itm_w5nkoy"
+        },
+        {
+            "timestamp": "2026-09-27T13:14:11.326650600Z",
+            "kind": "DONE",
+            "text": "Creation-Flow",
+            "itemId": "itm_2efjwv"
+        },
+        {
+            "timestamp": "2026-09-27T13:14:11.326650600Z",
+            "kind": "DONE",
+            "text": "\"+\" legt neues Tile an und registriert es in der Library",
+            "itemId": "itm_fl9gbs"
+        },
+        {
+            "timestamp": "2026-09-27T13:14:11.326650600Z",
+            "kind": "DONE",
+            "text": "\"+\" bietet \"vorhandenes Tile platzieren\" (Suche + Layout-Overlay)",
+            "itemId": "itm_unwygk"
+        },
+        {
+            "timestamp": "2026-09-27T13:14:11.326650600Z",
+            "kind": "DONE",
+            "text": "onAddFolder: create or move (#75)",
+            "itemId": "itm_hag3nb"
+        },
+        {
+            "timestamp": "2026-09-27T13:14:11.326650600Z",
+            "kind": "DONE",
+            "text": "\"+\" → Folder-FAB ohne onPress",
+            "itemId": "itm_w5nkoy"
+        },
+        {
+            "timestamp": "2026-09-27T13:14:11.351190800Z",
+            "kind": "END",
+            "text": "Drawer 4 Spalten (874093d), Creation-Flow: Existing + Folder im \"+\"-Menü (ce043de); #75 war schon umgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:17:55.894066300Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:17:55.910583800Z",
+            "kind": "CREATE",
+            "text": "Delete-Button für Items/Folder fehlt",
+            "itemId": "itm_e8r5jc"
+        },
+        {
+            "timestamp": "2026-09-27T13:17:55.910583800Z",
+            "kind": "CREATE",
+            "text": "Routinen über \"Existing\" auf den Homescreen",
+            "itemId": "itm_a682vd"
+        },
+        {
+            "timestamp": "2026-09-27T13:17:55.910583800Z",
+            "kind": "CREATE",
+            "text": "Gelben Backdrop im Layout-Overlay entfernen",
+            "itemId": "itm_edycin"
+        },
+        {
+            "timestamp": "2026-09-27T13:20:00.320115900Z",
+            "kind": "DONE",
+            "text": "Delete-Button für Items/Folder fehlt",
+            "itemId": "itm_e8r5jc"
+        },
+        {
+            "timestamp": "2026-09-27T13:20:00.320115900Z",
+            "kind": "DONE",
+            "text": "Routinen über \"Existing\" auf den Homescreen",
+            "itemId": "itm_a682vd"
+        },
+        {
+            "timestamp": "2026-09-27T13:20:00.320115900Z",
+            "kind": "DONE",
+            "text": "Gelben Backdrop im Layout-Overlay entfernen",
+            "itemId": "itm_edycin"
+        },
+        {
+            "timestamp": "2026-09-27T13:20:00.332113700Z",
+            "kind": "CREATE",
+            "text": "Routine-Folder: Kopie oder Live-Link?",
+            "itemId": "itm_8or4pz"
+        },
+        {
+            "timestamp": "2026-09-27T13:20:03.668225800Z",
+            "kind": "END",
+            "text": "+ Delete im Long-Press-Popup, Routinen über Existing, Backdrop neutral (2776e96, gepusht)",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:25:33.967627400Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:25:33.995225200Z",
+            "kind": "CREATE",
+            "text": "Homescreen: X-Badge im Edit-Mode entfernt Platzierung",
+            "itemId": "itm_octsn1"
+        },
+        {
+            "timestamp": "2026-09-27T13:25:33.995225200Z",
+            "kind": "CREATE",
+            "text": "App Drawer: Delete löscht Tile aus der Library",
+            "itemId": "itm_oxj26r"
+        },
+        {
+            "timestamp": "2026-09-27T13:26:53.793280700Z",
+            "kind": "DONE",
+            "text": "Homescreen: X-Badge im Edit-Mode entfernt Platzierung",
+            "itemId": "itm_octsn1"
+        },
+        {
+            "timestamp": "2026-09-27T13:26:53.793280700Z",
+            "kind": "DONE",
+            "text": "App Drawer: Delete löscht Tile aus der Library",
+            "itemId": "itm_oxj26r"
+        },
+        {
+            "timestamp": "2026-09-27T13:26:57.761753300Z",
+            "kind": "END",
+            "text": "+ ×-Badge im Edit-Mode (Platzierung entfernen), Tile-Delete im App Drawer (0867afb, gepusht)",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:32:59.488856100Z",
+            "kind": "DONE",
+            "text": "Routine-Folder: Kopie oder Live-Link?",
+            "itemId": "itm_8or4pz"
+        },
+        {
+            "timestamp": "2026-09-27T13:32:59.514921300Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:32:59.536Z",
+            "kind": "CREATE",
+            "text": "Routine-Folder live mit Routine verknüpfen",
+            "itemId": "itm_il41km"
+        },
+        {
+            "timestamp": "2026-09-27T13:35:04.562046600Z",
+            "kind": "DONE",
+            "text": "Routine-Folder live mit Routine verknüpfen",
+            "itemId": "itm_il41km"
+        },
+        {
+            "timestamp": "2026-09-27T13:35:04.587130600Z",
+            "kind": "CREATE",
+            "text": "Jest findet Mocks doppelt aus .claude/worktrees/*",
+            "itemId": "itm_5tcqu6"
+        },
+        {
+            "timestamp": "2026-09-27T13:35:04.605896700Z",
+            "kind": "END",
+            "text": "+ Routine-Folder live verknüpft (cbd0d5c, gepusht, 21/21 Tests)",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-27T13:37:37.873586500Z",
+            "kind": "DONE",
+            "text": "Jest findet Mocks doppelt aus .claude/worktrees/*",
+            "itemId": "itm_5tcqu6"
+        }
+    ]
+}

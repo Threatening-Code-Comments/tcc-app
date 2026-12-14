@@ -1,0 +1,16 @@
+{
+    "id": "ses_fjz30z",
+    "title": "Einfinden: Stand Homescreen und Prod-Daten",
+    "goals": [],
+    "status": "CURRENT",
+    "startedAt": "2026-10-30T11:38:23.184575800Z",
+    "endedAt": null,
+    "log": [
+        {
+            "timestamp": "2026-10-30T11:38:23.184575800Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        }
+    ]
+}

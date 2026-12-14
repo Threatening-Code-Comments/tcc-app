@@ -1,0 +1,175 @@
+{
+    "id": "ses_195fcx",
+    "title": "Homescreen-Persistenz",
+    "goals": [
+        "itm_lull38",
+        "itm_d4rm2w"
+    ],
+    "status": "DONE",
+    "startedAt": "2026-09-29T15:42:32.632647800Z",
+    "endedAt": "2026-10-01T12:26:28.119304500Z",
+    "log": [
+        {
+            "timestamp": "2026-09-29T15:42:32.632647800Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T15:44:58.550553Z",
+            "kind": "DONE",
+            "text": "1. Drizzle-Schema: hs_folders + hs_items",
+            "itemId": "itm_f8i158"
+        },
+        {
+            "timestamp": "2026-09-29T15:44:58.574158500Z",
+            "kind": "CREATE",
+            "text": "Fund: PRAGMA foreign_keys ist nirgends an",
+            "itemId": "itm_z1qy9q"
+        },
+        {
+            "timestamp": "2026-09-29T15:44:58.574158500Z",
+            "kind": "CREATE",
+            "text": "Fund: dashboard-Schema erzeugt bei jedem generate kaputten Rebuild",
+            "itemId": "itm_uq44do"
+        },
+        {
+            "timestamp": "2026-09-29T15:45:07.669885400Z",
+            "kind": "NOTE",
+            "text": "Schema + Migration 0002 committet (2a71606 auf hs-persistence-wt), wartet auf FF nach homescreen-sdk54",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T15:52:02.439289100Z",
+            "kind": "CURRENT",
+            "text": "2. Repository-Layer statt db-mock",
+            "itemId": "itm_b67ama"
+        },
+        {
+            "timestamp": "2026-09-29T15:54:20.271869Z",
+            "kind": "DONE",
+            "text": "2. Repository-Layer statt db-mock",
+            "itemId": "itm_b67ama"
+        },
+        {
+            "timestamp": "2026-09-29T15:54:20.294224600Z",
+            "kind": "DONE",
+            "text": "3. Laden: flache Tabellen → HS3Folder-Baum",
+            "itemId": "itm_lg6012"
+        },
+        {
+            "timestamp": "2026-09-29T15:54:20.314319500Z",
+            "kind": "CREATE",
+            "text": "❓ foreign_keys einschalten oder explizit löschen?",
+            "itemId": "itm_kenzkj"
+        },
+        {
+            "timestamp": "2026-09-29T15:54:31.546572200Z",
+            "kind": "NOTE",
+            "text": "Schritt 2+3 committet (99f6b2d auf hs-persistence-wt), Tests grün",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T16:00:20.541951500Z",
+            "kind": "CURRENT",
+            "text": "4. Schreiben: Mutationen persistieren",
+            "itemId": "itm_1re2jc"
+        },
+        {
+            "timestamp": "2026-09-29T16:04:17.180292100Z",
+            "kind": "DONE",
+            "text": "4. Schreiben: Mutationen persistieren",
+            "itemId": "itm_1re2jc"
+        },
+        {
+            "timestamp": "2026-09-29T16:04:17.203363Z",
+            "kind": "NOTE",
+            "text": "Schritt 4 committet (b3bfe6e), 45 Tests grün, Datenquelle auf \"db\"",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T16:57:58.026988800Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T16:57:58.051539400Z",
+            "kind": "NOTE",
+            "text": "Schritt 5 committet (55075a3), 56 Tests grün, NaN-Ordner-ID-Bug gefixt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-30T09:42:11.961775Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-30T09:42:11.985409500Z",
+            "kind": "NOTE",
+            "text": "Schritt 6 automatisiert: Prod-Backup-Integrationstest grün (e4ff8a2); Gerätetest liegt beim User",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-30T10:34:59.289219400Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-30T10:34:59.313832700Z",
+            "kind": "NOTE",
+            "text": "Crash-Fix auf dem Gerät bestätigt (User): App läuft mit importiertem Prod-Backup",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-01T10:45:32.357682400Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-01T10:45:32.383255800Z",
+            "kind": "END",
+            "text": "Homescreen-Persistenz komplett: Schema, Laden/Schreiben, Tests, Prod-Import, Sidebar, Crash-Fix, Dashboard-Migration (Commits auf hs-persistence-wt bis 1fb6784)",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-01T12:20:40.842757300Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-01T12:20:40.868471300Z",
+            "kind": "NOTE",
+            "text": "Umbau Homescreen-Ebene + Popover per adb verifiziert, in homescreen-sdk54 gemergt (bis 6b1408c)",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-01T12:25:24.390625600Z",
+            "kind": "DONE",
+            "text": "Ordner-Hover (isAddFolder) ruckelt bei vielen Items",
+            "itemId": "itm_d4rm2w"
+        },
+        {
+            "timestamp": "2026-10-01T12:25:24.424188600Z",
+            "kind": "CURRENT",
+            "text": "Fund: ItemDisplaySlotName crasht bei leerem Namen",
+            "itemId": "itm_rdl3kg"
+        },
+        {
+            "timestamp": "2026-10-01T12:26:28.095262800Z",
+            "kind": "DONE",
+            "text": "Fund: ItemDisplaySlotName crasht bei leerem Namen",
+            "itemId": "itm_rdl3kg"
+        },
+        {
+            "timestamp": "2026-10-01T12:26:28.119304500Z",
+            "kind": "END",
+            "text": "Persistenz komplett + Drag-Performance strukturell gelöst (UI-Thread-Drag, useLevelView, Popover), alle Funde behoben; homescreen-sdk54 bis 41079bf",
+            "itemId": null
+        }
+    ]
+}

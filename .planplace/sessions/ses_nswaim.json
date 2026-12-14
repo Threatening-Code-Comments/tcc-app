@@ -1,0 +1,42 @@
+{
+    "id": "ses_nswaim",
+    "title": "Popover Clickaway",
+    "goals": [
+        "itm_pcnoau"
+    ],
+    "status": "DONE",
+    "startedAt": "2026-09-28T11:12:03.730295600Z",
+    "endedAt": "2026-09-28T11:16:46.906904500Z",
+    "log": [
+        {
+            "timestamp": "2026-09-28T11:12:03.730295600Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-28T11:12:03.757044200Z",
+            "kind": "CURRENT",
+            "text": "folder popover + app drawer sollten clickaway-section außerhalb zum schließen haben",
+            "itemId": "itm_pcnoau"
+        },
+        {
+            "timestamp": "2026-09-28T11:16:46.858631500Z",
+            "kind": "DONE",
+            "text": "folder popover + app drawer sollten clickaway-section außerhalb zum schließen haben",
+            "itemId": "itm_pcnoau"
+        },
+        {
+            "timestamp": "2026-09-28T11:16:46.887757300Z",
+            "kind": "NOTE",
+            "text": "FolderModal + AppDrawer: Pressable-Backdrop schließt per Tap außerhalb; tsc ok, jest ok (bis auf vorbestehenden Emulator-Smoketest); nicht auf Gerät getestet, nicht committet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-28T11:16:46.906904500Z",
+            "kind": "END",
+            "text": "Clickaway-Schließen für Ordner-Popup und App-Drawer umgesetzt (uncommitted auf homescreen-sdk54)",
+            "itemId": null
+        }
+    ]
+}
