@@ -30,6 +30,9 @@ export type PlaceRequestHandler = (targets: PlaceTarget[]) => void
 //pick this up as soon as they mount
 export type PendingPlace = { folderId: number | undefined, targets: PlaceTarget[] }
 
+//an event a homescreen tap just logged, which the toast can still take back
+export type LoggedEvent = { tileId: number, eventId: number }
+
 export type HomescreenDataValue = {
     folders: SharedValue<HS3Folder[]>,
     tiles: SharedValue<Tile[]>,
@@ -40,8 +43,12 @@ export type HomescreenDataValue = {
     pages: SharedValue<Page[]>,
     //tap count + last tap per tile — plain JS, not a SharedValue (see TileEventStats)
     tileEventStats: TileEventStats,
-    //writes one event for the tile and moves its stats; rejects if it couldn't be saved
-    logTileEvent: (tileId: number) => Promise<void>,
+    //writes one event for the tile and moves its stats; resolves with the new event's id,
+    //rejects if it couldn't be saved
+    logTileEvent: (tileId: number) => Promise<number>,
+    //a tap on a tile on the homescreen: logs an event (a quick second tap is ignored) and
+    //offers it for undo in a toast. Never rejects — a failed write shows its own toast.
+    tapTile: (tileId: number) => Promise<void>,
     //the App-Drawer-drag-onto-homescreen bridge: AppDrawer and the Homescreen area are
     //siblings (not parent/child), so this is how a drag started in one reaches the other.
     dragPreview: SharedValue<DragPreview | undefined>,

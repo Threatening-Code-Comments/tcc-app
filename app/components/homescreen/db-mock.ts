@@ -1,4 +1,4 @@
-import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@components/homescreen/types";
+import {HS3Folder, Page, Routine, Tile, TileEventStat, TileEventStats} from "@components/homescreen/types";
 
 type MockData = {
     //the exported mock file predates pages: its routines have no rootPageId
@@ -33,8 +33,19 @@ export async function getRoutinesFromDb() {
 }
 
 //the mock keeps nothing: a logged event only shows up in the stats until the next reload
-export async function insertTileEventInDb(_tileId: number, _timestamp: Date): Promise<void> {
+let nextMockEventId = 1
+export async function insertTileEventInDb(_tileId: number, _timestamp: Date): Promise<number> {
     await wait(50)
+    return nextMockEventId++
+}
+
+export async function deleteTileEventInDb(_eventId: number): Promise<void> {
+    await wait(50)
+}
+
+//nothing was kept, so after an undo a tile is back at its snapshot stats
+export async function getTileEventStatFromDb(tileId: number): Promise<TileEventStat | undefined> {
+    return (await getTileEventStatsFromDb()).get(tileId)
 }
 
 export async function getPagesFromDb(): Promise<Page[]> {

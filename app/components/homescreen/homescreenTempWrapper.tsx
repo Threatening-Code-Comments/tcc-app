@@ -7,10 +7,11 @@ import {useHomescreenLibraryData} from "@components/homescreen/hooks/useHomescre
 import {HomescreenDataProvider} from "@components/homescreen/homescreen-data-context";
 import {DragPreviewOverlay} from "@components/homescreen/ui/components/drag-preview-overlay";
 import {TooltipHost, tooltipDismissTouchProps} from "@components/Tooltip";
+import {LoggedEventToast} from "@components/homescreen/ui/components/logged-event-toast";
 
 export const HomescreenTempWrapper = () => {
     const {colors} = useTheme();
-    const {folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder, dataLoaded} = useHomescreenLibraryData()
+    const {folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, tapTile, loggedEvent, undoLoggedEvent, dismissLoggedEvent, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder, dataLoaded} = useHomescreenLibraryData()
     const gridRef = useRef<View>(null)
 
     //measures this view's window-absolute bounds — the shared coordinate origin an App
@@ -26,10 +27,13 @@ export const HomescreenTempWrapper = () => {
         <View ref={gridRef} onLayout={measureBounds} style={[styles.grid, {backgroundColor: colors.background}]}
               {...tooltipDismissTouchProps}>
             {dataLoaded
-                ? <HomescreenDataProvider value={{folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder}}>
+                ? <HomescreenDataProvider value={{folders, tiles, tileById, routines, pages, tileEventStats, logTileEvent, tapTile, dragPreview, homescreenAreaBounds, appDrawerDrop, placeHandlers, pendingPlace, navigateToFolder}}>
                     <HomescreenNavigator/>
                     <AppDrawer/>
                     <DragPreviewOverlay/>
+                    <LoggedEventToast event={loggedEvent}
+                                      tileName={loggedEvent && tileById.get(loggedEvent.tileId)?.name}
+                                      onUndo={undoLoggedEvent} onDismiss={dismissLoggedEvent}/>
                 </HomescreenDataProvider>
                 : <Text variant={"headlineMedium"}>Loading...</Text>}
             <TooltipHost/>

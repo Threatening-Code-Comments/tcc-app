@@ -57,7 +57,7 @@ type LevelView = {
 }
 
 export const Homescreen = ({folderId, onEnterFolder}: Props) => {
-    const {folders, dragPreview, homescreenAreaBounds, appDrawerDrop} = useHomescreenData()
+    const {folders, dragPreview, homescreenAreaBounds, appDrawerDrop, tapTile} = useHomescreenData()
     const [mountKey, setMountKey] = useState(0)
     //stable, so memoized children (CreateElementControls) don't re-render because of it
     const remount = useCallback(() => setMountKey(k => k + 1), [])
@@ -131,9 +131,11 @@ export const Homescreen = ({folderId, onEnterFolder}: Props) => {
 
     const {homescreenState, longTap} = useHomescreenEditMode()
 
+    //a tap on an item logs an event for its tile (undo via the toast); in edit mode it does
+    //nothing, like an app icon while the homescreen wiggles. Folders open either way.
     const onElementTap = (e: HS3Element) => {
         if ("itemId" in e) {
-            console.log("ITEM HAS BEEN TUOCHED", e.itemId)
+            if (homescreenState.value !== "edit") tapTile(e.tileId)
         } else {
             onEnterFolder(e.folderId)
         }

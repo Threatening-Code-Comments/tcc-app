@@ -220,6 +220,28 @@ describeProd('homescreen persistence on a real prod backup', () => {
         for (const [id, s] of before) if (!touched.has(id)) expect(after.get(id)).toEqual(s)
     })
 
+    it('undo of a logged event deletes exactly that event and puts the tile\'s stats back', async () => {
+        const {repo} = m
+        const before = await repo.getTileEventStatsFromDb()
+        const tiles = await repo.getTilesFromDb()
+        const withEvents = tiles.find(t => before.has(t.id))
+        const without = tiles.find(t => !before.has(t.id))
+
+        const eventId = await repo.insertTileEventInDb(withEvents.id, new Date())
+        expect(typeof eventId).toBe('number')
+        expect((await repo.getTileEventStatFromDb(withEvents.id)).count).toBe(before.get(withEvents.id).count + 1)
+        await repo.deleteTileEventInDb(eventId)
+        expect(await repo.getTileEventStatFromDb(withEvents.id)).toEqual(before.get(withEvents.id))
+
+        //a tile whose only event is undone has no stats at all again
+        if (without) {
+            const only = await repo.insertTileEventInDb(without.id, new Date())
+            await repo.deleteTileEventInDb(only)
+            expect(await repo.getTileEventStatFromDb(without.id)).toBeUndefined()
+        }
+        expect(await repo.getTileEventStatsFromDb()).toEqual(before)
+    })
+
     it('routines and pages: new, renamed, moved to another page and deleted ones survive a reload', async () => {
         const {repo, writer, rows, diff} = m
 
