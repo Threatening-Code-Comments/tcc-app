@@ -42,6 +42,8 @@
 
 ## Stufen
 <!-- Validiert 23.12. -->
+<!-- Einordnung (23.12.): Phasen sind etwas extra tacked on. Als einziges großes Feature sind sie unabhängig
+     von den anderen und rein additiv machbar, deshalb kommen sie nach den Must-have-Features. -->
 - **v1:** Phase anlegen mit Start und optional geplantem Ende, „jetzt starten“, in der Zukunft vormerken,
   retroaktiv nachtragen, zentral verwalten, Nachfolger beendet die Phase.
 - **v2:**

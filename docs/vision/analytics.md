@@ -41,6 +41,8 @@
 - **v1:**
   - pro Tile im Tile-Popup: Auto-Analytics mit Taps pro Zeitfenster, Muster per groupby, Kalender-Heatmap
   - eine Auto-Analytic direkt **persistieren** (= eine feste Analytic)
+  - **Display-Slots** als KPI aus einer Analytic, mit Default-Zeitfenster in den Einstellungen, pro Tile
+    änderbar (23.12.)
   - **Analytics-Tile** auf dem Homescreen: zeigt eine bestimmte feste Analytic an, ist reine Anzeige
 - **v2:**
   - Tag- bzw. Collection-Analytics, kumuliert oder einzeln, zuerst für flache Tags
@@ -64,8 +66,13 @@ Die kleinste Form von „Analytics lebt auf dem Homescreen“: Ein Item zeigt je
     „Döner in den letzten 2 Wochen“.
   - **„Zuletzt“** ist fast immer interessant.
   - Die Gesamtzahl gehört eher ins Popup.
-- **Defaults** (Vorschlag Claude, Umsetzung auf dem Board unter „Display-Slots“): 1 breit = Name + zuletzt,
-  2 breit = + letzte 7 Tage, 3 breit = + letzte 30 Tage.
+- **Ein Slot zeigt später eine Art KPI aus einer Analytic** (23.12.). Deshalb kommt der Umbau erst, wenn
+  Analytics da ist und man damit etwas Sinnvolles machen kann. „Taps gesamt“ bleibt als Option, ist aber
+  meistens wenig aussagekräftig.
+- **Default-Zeitfenster:** In den Einstellungen wählt man ein Default-Zeitfenster für Tiles, zum Beispiel
+  „letzte 2 Wochen“. Für einzelne Tiles kann man es ändern. Das ist schon fast reines Analytics-Thema.
+- Ein früherer Vorschlag (Claude, 14.12.) für feste Defaults war: 1 breit = Name + zuletzt, 2 breit = + letzte
+  7 Tage, 3 breit = + letzte 30 Tage. Er ist durch das KPI-Konzept überholt.
 - Früher auf dem Board: „mehr Slot-Kategorien, einfache Stats über Rohsummen hinaus“, „Custom Views /
   Tile-Analytics (#47)“.
 

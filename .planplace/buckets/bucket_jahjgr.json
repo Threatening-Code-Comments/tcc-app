@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 0,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-23T21:15:15.201669Z"
+        "updatedAt": "2026-12-23T21:24:20.527498300Z"
     },
     "items": [
         {
@@ -974,28 +974,6 @@
             "shippedIn": null,
             "createdAt": "2026-12-14T15:23:15.625043400Z",
             "updatedAt": "2026-12-14T15:23:15.625043400Z",
-            "conflict": null
-        },
-        {
-            "id": "itm_zh9lg6",
-            "bucketId": "bucket_jahjgr",
-            "parentId": null,
-            "order": 3,
-            "title": "Display-Slots: sinnvolle Defaults",
-            "body": "**DoD:** Homescreen-Items zeigen je nach Größe sinnvolle, **nicht doppelte** Werte, und mindestens ein zeitbezogener Zähler ist dabei. Die Slots bleiben fest (nicht einstellbar). Auf dem Gerät mit Prod-Daten getestet.\n\n📖 Vision: `docs/vision/analytics.md#display-slots`. Dort stehen auch die offenen Fragen „Tile, Instanz oder global?“ und „Counter-Reset“. Die gehören nicht zu dieser DoD.\n\n**Problem heute** (`item-and-folder.tsx:146`): Die Slots sind fest verdrahtet, Name → „zuletzt“ → `taps_total` → `taps_total`. Die Anzahl hängt nur an der Breite (`width + 1`), die Höhe wird ignoriert. Ein breiteres Item zeigt deshalb einfach zweimal „Taps gesamt“.\n\n**Vorschlag für die Defaults (Claude, zum Absegnen):** 1 breit = Name + zuletzt · 2 breit = + „letzte 7 Tage“ · 3 breit = + „letzte 30 Tage“. Die Stats-Abfrage zählt dann pro Tile auch **Zeitfenster**. Das ist dieselbe Datenbasis, die das Analytics-Widget und später Rules brauchen.",
-            "status": "OPEN",
-            "blockedBy": null,
-            "sourceRefs": [],
-            "links": [],
-            "type": "NOTE",
-            "stage": "IDEA",
-            "lastEditedBy": "AI",
-            "numberOverride": null,
-            "answer": null,
-            "version": null,
-            "shippedIn": null,
-            "createdAt": "2026-12-14T15:30:49.646800200Z",
-            "updatedAt": "2026-12-23T21:14:32.665349300Z",
             "conflict": null
         }
     ]
