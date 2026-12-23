@@ -38,7 +38,9 @@
   - eine Auto-Analytic direkt **persistieren** (= eine feste Analytic)
   - **Analytics-Tile** auf dem Homescreen: zeigt eine bestimmte feste Analytic an, ist reine Anzeige
 - **v2:**
-  - Tag- bzw. Collection-Analytics, kumuliert oder einzeln
+  - Tag- bzw. Collection-Analytics, kumuliert oder einzeln, zuerst für flache Tags
+  - danach Analytics für **verschachtelte Tags**. Die sind tatsächlich schwerer, die Datengrundlage gibt es
+    aber schon seit Tags v1
   - Ergebnisse von Regeln (siehe *Bezug zu Rules*)
   - Analytics im Routinen-Popup
   - Quickviewer als eigener Bereich (→ [ui.md](ui.md#sidebar))

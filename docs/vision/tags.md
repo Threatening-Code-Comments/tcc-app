@@ -25,11 +25,13 @@
 
 ## Stufen
 <!-- Validiert 23.12. -->
-- **v1:** feste Tags an Tiles, zentraler Tags-Screen, implizite Tags aus Routinen und Pages.
+- **v1:** feste Tags an Tiles, zentraler Tags-Screen, implizite Tags aus Routinen und Pages, **Tags in Tags**
+  (verschachtelt) als Teil des Grundkonzepts. Die Datengrundlage steht damit von Anfang an. Was später kommt,
+  ist die Integration: Analytics für verschachtelte Tags (→ [analytics.md](analytics.md#stufen)).
 - **v2:**
   - Extra-Tags an einzelnen Events.
   - Implizite Tags in feste umwandeln, beim Verschieben oder normal über die Popups bzw. den Main-Bereich.
-- **irgendwann:** Tags aus Tags (rekursiv), Tags zusammenführen.
+- **irgendwann:** Tags zusammenführen.
 
 ## Offene Fragen
 

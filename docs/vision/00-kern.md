@@ -16,6 +16,9 @@
   eigenen Main-Bereich, in dem man es voll konfiguriert. Daneben kann es woanders leben: im Popup, auf dem
   Homescreen usw. (→ [ui.md](ui.md#sidebar))
 - **Zentral verwaltet:** Tags, Phasen und Rules werden jeweils an einer zentralen Stelle verwaltet.
+- **Konzept vollständig, Integration gestaffelt:** Ein Grundkonzept kommt mit seinem vollen Datenmodell,
+  zum Beispiel Tags gleich mit Verschachtelung. Die Stufen trennen erst die Integrationen in andere Themen,
+  zum Beispiel Analytics für verschachtelte Tags. Die Datengrundlage lässt sich so jederzeit schon herstellen.
 - **single | collection:** Das Ziel einer Regel oder Auswertung ist eine einzelne Tile oder eine Collection.
   Eine Collection ist einfach ein **Tag** (siehe Kernmodell). Dadurch muss man keine „n Cases“ bauen.
 
