@@ -22,7 +22,7 @@
 - [tags.md](tags.md): Tags an Tiles und Events.
 
 ## Stufen
-<!-- Vorschlag (23.12.), noch nicht validiert -->
+<!-- Validiert 23.12. -->
 - **v1:** Event per Tap loggen + Undo (umgesetzt), Zeit bearbeiten, Event-Liste der Tile (Events-State im
   Popup).
 - **v2:** Extra-Tags an einzelnen Events (Personen usw.). Events erben die Tags der Tile live.

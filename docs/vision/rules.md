@@ -35,7 +35,7 @@
 - Zeitfenster aus dem Kern.
 
 ## Stufen
-<!-- Vorschlag (23.12.), noch nicht validiert -->
+<!-- Validiert 23.12. -->
 - **v1:** „Events pro Zeitfenster“ auf einer Tile, fail/success, mit Erinnerung. Die erste Regel ist die
   Zugang-Erinnerung, den Zeitpunkt stellt der Nutzer ein.
 - **v2:** „max. pro Zeitfenster“, Collection als Target, Spektrum (beide Arten), Anpassungen pro Phase.

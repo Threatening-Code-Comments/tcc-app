@@ -23,7 +23,7 @@
 - Ist selbst die Grundlage für Collection-Rules, Collection-Analytics und Event-Tags.
 
 ## Stufen
-<!-- Vorschlag (23.12.), noch nicht validiert -->
+<!-- Validiert 23.12. -->
 - **v1:** feste Tags an Tiles, zentraler Tags-Screen, implizite Tags aus Routinen und Pages.
 - **v2:**
   - Extra-Tags an einzelnen Events.

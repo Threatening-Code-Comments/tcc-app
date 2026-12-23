@@ -32,7 +32,7 @@
 - [rules.md](rules.md): Auswertung von Regel-Ergebnissen (siehe unten).
 
 ## Stufen
-<!-- Vorschlag (23.12.), noch nicht validiert -->
+<!-- Validiert 23.12. -->
 - **v1:**
   - pro Tile im Tile-Popup: Auto-Analytics mit Taps pro Zeitfenster, Muster per groupby, Kalender-Heatmap
   - eine Auto-Analytic direkt **persistieren** (= eine feste Analytic)
