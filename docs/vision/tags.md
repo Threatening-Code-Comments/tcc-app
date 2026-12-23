@@ -1,26 +1,37 @@
 # Tags
 
 ## Punkte
-- routines und pages geben quasi 'implizite' tags mit
-  - die müsste man auch eigentlich zu 'festen' tags converten können bei verschieben, oder halt normal durch die popups / den main-bereich
-- muss man auch zentral in eigenem screen verwalten können
-  - mehr übersicht, ordnung, etc
-- muss aber auch über einen tag zb zugänglich sein (tipp auf den tag, auf 'tags main->specific tag->back-button für alle')
+<!-- Unsortiert: neue Notizen hier rein. -->
 
 ## Idee
-<!-- In 2–3 Sätzen. -->
+- Ein Tag gruppiert Tiles. Er ist die **Collection** für Rules und Analytics (→ [00-kern.md](00-kern.md#kernmodell)).
+- Routinen und Pages geben quasi „implizite“ Tags mit.
+- Tags müssen in einem eigenen Screen zentral verwaltet werden können: mehr Übersicht, Ordnung usw.
+- Ein Tag hängt an einer Tile. Ein Event bekommt live die Tags seiner Tile, dazu eigene Extra-Tags
+  (→ [events.md](events.md)).
 
 ## Beispiele
-<!-- Echte Fälle aus dem Alltag. -->
+- Personen als Extra-Tag an einem Event (→ [events.md](events.md#beispiele)).
+- Ein Tag, der zwei Routinen enthält: Das ist einfach ein Tag aus Tags (rekursiv). Dafür ist das tatsächlich
+  ein bisschen groß angesetzt.
 
 ## Begriffe
+- **impliziter Tag**: kommt aus einer Routine oder Page.
+- **fester Tag**: selbst vergeben.
 
 ## Hängt ab von
-<!-- Andere Themen, mit Link. -->
+- Ist selbst die Grundlage für Collection-Rules, Collection-Analytics und Event-Tags.
 
 ## Stufen
-- **v1:**
+<!-- Vorschlag (23.12.), noch nicht validiert -->
+- **v1:** feste Tags an Tiles, zentraler Tags-Screen, implizite Tags aus Routinen und Pages.
 - **v2:**
-- **irgendwann:**
+  - Extra-Tags an einzelnen Events.
+  - Implizite Tags in feste umwandeln, beim Verschieben oder normal über die Popups bzw. den Main-Bereich.
+- **irgendwann:** Tags aus Tags (rekursiv), Tags zusammenführen.
 
 ## Offene Fragen
+
+## UI
+- Ein Tag muss auch direkt zugänglich sein: Tipp auf den Tag → Tags-Main → bestimmter Tag → Back-Button für
+  alle (→ [ui.md](ui.md)).

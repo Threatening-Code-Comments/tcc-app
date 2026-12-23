@@ -1,47 +1,57 @@
 # Rules
 
 ## Punkte
-- goal-möglichkeiten
-  - (timeframe hier = zb days, week, n weeks, etc)  
-    - (siehe analytics, werden ja alle zentraler gebraucht, anders zu dem geplanten größeren zeiträume feature, das sieht man in dem feature dann; namensdistinction wäre praktisch)
-    - wobei ein zeitraum auch quasi einfluss auf rules haben sollen könnte, aber zwei unterschiedliche themen yk
-  - events per every timeframe
-    - zugang wechseln alle 3 tage, medikamente täglich einnehmen
-  - events max per timeframe
-    - weniger koffein / konsumreduzierung oä
-  - quasi nicht hartes limit, sondern eher 'viel ist gut' oder 'wenig ist gut'
-- targets = single | collection wieder für alles möglich
-- (target += rules selber..? aktuell kein beispiel parat, aber wenn erlaubt wäre ja nicht schlecht wenn nicht die ui überladen wird dann..?)
-  - (rule oder rules..?)
--  result types
-  - fail / success
-  - spektrum
-    - zb good to bad, bin mir da noch nicht sicher
-    - vielleicht generell setzen können oder halt diskret verteilen können..?
-    - zb bei mood tiles wäre ja cool wenn man die tiles der collection 'tag mood' dann wie eine liste sortieren könnte, welches besser ist als das andere etc, dann mehrere rules um die richtig in analytics direkt einbinden zu können)
-- braucht eigenen main-bereich
-- (google/samsung calendar termin wiederholen inspo wieder)
-- 
+<!-- Unsortiert: neue Notizen hier rein. -->
 
 ## Idee
-<!-- In 2–3 Sätzen. -->
+- Eine Regel setzt ein Ziel auf einem **Target** (single | collection = Tile oder Tag) pro **Zeitfenster**
+  und liefert ein Ergebnis.
+- Regeln brauchen einen eigenen Main-Bereich (→ [ui.md](ui.md#sidebar)).
+- Es ist nicht unbedingt ein hartes Limit, sondern eher „viel ist gut“ oder „wenig ist gut“.
 
 ## Beispiele
-<!-- Echte Fälle aus dem Alltag. -->
+- **Events pro Zeitfenster:** Zugang wechseln alle 3 Tage, Medikamente täglich nehmen.
+- **Events max. pro Zeitfenster:** weniger Koffein, Konsumreduzierung o.ä.
+- Inspo: Google- bzw. Samsung-Kalender, „Termin wiederholen“.
 
 ## Begriffe
+- **Zeitfenster** (in den Notizen „timeframe“): zum Beispiel Tage, Woche, n Wochen. Wird auch zentraler
+  gebraucht (→ [analytics.md](analytics.md)). Bewusst anders benannt als das größere Feature
+  [Zeiträume](zeitraeume.md).
+- **Ziel-Arten:** Events pro Zeitfenster | Events max. pro Zeitfenster.
+- **Target:** single | collection.
+- **Result-Types:**
+  - **fail / success**
+  - **Spektrum**, zum Beispiel gut bis schlecht. Es gibt zwei Arten, beide sind gemeint:
+    - **dynamisch/generisch:** Wie gut ist die Regel erfüllt? Liegt irgendwo zwischen dynamisch und
+      generisch. Vielleicht generell setzen oder diskret verteilen können?
+    - **diskret:** Die Tiles einer Collection bekommen eine Rangfolge. Beispiel Mood: Die Tiles der
+      Collection „Tag Mood“ wie eine Liste sortieren können, welches besser ist als das andere. Dazu dann
+      mehrere Rules, um sie richtig in Analytics einbinden zu können.
 
 ## Hängt ab von
-<!-- Andere Themen, mit Link. -->
+- [tags.md](tags.md): Collection als Target.
+- [zeitraeume.md](zeitraeume.md): Anpassungen pro Zeitraum (siehe unten).
+- Zeitfenster aus dem Kern.
 
 ## Stufen
-- **v1:**
-- **v2:**
-- **irgendwann:**
+<!-- Vorschlag (23.12.), noch nicht validiert -->
+- **v1:** „Events pro Zeitfenster“ auf einer Tile, fail/success, mit Erinnerung. Die erste Regel ist die
+  Zugang-Erinnerung, den Zeitpunkt stellt der Nutzer ein.
+- **v2:** „max. pro Zeitfenster“, Collection als Target, Spektrum (beide Arten), Anpassungen pro Zeitraum.
+- **irgendwann:** Regeln als Target von Regeln? Aktuell gibt es kein Beispiel. Wenn es erlaubt wäre, wäre es
+  aber nicht schlecht, solange die UI nicht überladen wird. Offen ist, ob eine Regel oder mehrere Regeln
+  Target sein können.
 
 ## Offene Fragen
 
+## Zeitraum-Anpassungen
+- Die Einstellungen dafür leben **in der Regel**, damit Zeiträume nicht overbearing werden.
+- Ein Eintrag „Zeitraum-Regelanpassung hinzufügen“ öffnet einen eigenen Tab: ein frischer Bildschirm für die
+  Regel in diesem Zeitraum.
+- Beispiel: „alkoholfrei“ verändert die Bewertung einer Regel auf dem Alkohol-Tag (→ [zeitraeume.md](zeitraeume.md#bezug-zu-rules)).
+
 ## Bezug zu Analytics
-<!-- Was eine Regel aus den Auswertungen braucht (z.B. Zählung im Zeitfenster, Abstand seit dem letzten Event).
-     Die Auswertungen selbst stehen in analytics.md. -->
-→ [analytics.md](analytics.md#bezug-zu-rules)
+- Die Auswertungen von Regel-Ergebnissen (Heatmap mit Success-Punkten, pass/fail im Graph usw.) stehen in
+  [analytics.md](analytics.md#bezug-zu-rules).
+- Eine Regel braucht aus den Auswertungen: die Zählung pro Zeitfenster und den Abstand seit dem letzten Event.

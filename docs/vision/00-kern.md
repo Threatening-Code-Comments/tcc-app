@@ -1,22 +1,44 @@
 # Kern: Grundidee & Kernmodell
 
 ## Punkte
-- 'leben können' meint sowas wie 'kann angezeigt werden, man kommt aber durch (einen beliebig umständlichen weg immer) weg zur main-seite'
-- 'main seite' bezieht sich meistens nicht auf die homepage, sondern auf den screen, in dem man die (zb analytics oder tags) voll konfigurieren kann, sowas wie einstellungen wäre der main screen zu einstellungen zb
+<!-- Unsortiert: neue Notizen hier rein, sie werden später in die Abschnitte unten einsortiert. -->
 
 ## Grundidee
-<!-- Wofür ist die App da, in ein paar Sätzen? -->
+- Für Power-User ist die App quasi ein **privates ERP-System**. Man kann aber auch einfach **eine einzelne
+  random Sache mit einer einzigen Tile** tracken.
+- Der zweite Fall soll **ridiculously easy and quick** sein. Der erste soll so einfach wie möglich sein.
+  Einrichten passiert in spare times, danach ist es nur kurzes Muscle Memory: **max. 3 s**, dann ist das Event
+  geloggt, das Handy wieder weg, und alles ist erfasst.
+
+## Prinzipien
+<!-- Muster, die in fast jedem Thema vorkommen. -->
+- **Main-Bereich + „leben können“:** Jedes große Thema (Analytics, Rules, Tags, Zeiträume, Events) hat einen
+  eigenen Main-Bereich, in dem man es voll konfiguriert. Daneben kann es woanders leben: im Popup, auf dem
+  Homescreen usw. (→ [ui.md](ui.md#sidebar))
+- **Zentral verwaltet:** Tags, Zeiträume und Rules werden jeweils an einer zentralen Stelle verwaltet.
+- **single | collection:** Das Ziel einer Regel oder Auswertung ist eine einzelne Tile oder eine Collection.
+  Eine Collection ist einfach ein **Tag** (siehe Kernmodell). Dadurch muss man keine „n Cases“ bauen.
 
 ## Kernmodell
-<!-- Die Bausteine und wie sie zusammenhängen. Die Themen-Dateien verweisen hierher. -->
-- **Tile**:
-- **Event**: → [events.md](events.md)
-- **Zeitraum**: → [zeitraeume.md](zeitraeume.md)
-- **Tag**: → [tags.md](tags.md)
-- **Regel**: → [rules.md](rules.md)
-- **Page / Routine**: (Begriffs-Idee: „Topic“ / „Category“?)
+- **Tile**: das Ding, das man antippt. Ein Tap loggt ein Event.
+- **Event**: ein Tap auf eine Tile zu einem Zeitpunkt, mit Extra-Infos über Tags. → [events.md](events.md)
+- **Tag**: gruppiert Tiles (= Collection). Eine Tile kann mehrere Tags haben, ein Event zusätzlich eigene.
+  → [tags.md](tags.md)
+- **Page / Routine**: geben einen **impliziten Tag** mit. Ein Tag, der zwei Routinen enthält, ist dann
+  einfach ein Tag aus Tags (rekursiv). Begriffs-Idee: „Topic“ / „Category“?
+- **Zeitfenster**: das, was Rules und Analytics zählen, zum Beispiel pro Tag, alle 3 Tage, letzte 7 Tage.
+  Es wird zentral gebraucht (Display-Slots, Rules, Analytics).
+- **Zeitraum**: ein Lebensabschnitt mit Label, zum Beispiel FSJ, alkoholfrei, medicated. Er ist optional.
+  → [zeitraeume.md](zeitraeume.md)
+- **Regel**: ein Ziel auf einer Tile oder einem Tag pro Zeitfenster, mit Ergebnis. → [rules.md](rules.md)
 
 ## Begriffe
-<!-- Glossar: ein Wort, eine Bedeutung. -->
+- **leben können**: Etwas kann woanders angezeigt werden. Man kommt aber immer (auf einem beliebig
+  umständlichen Weg) zu seiner Main-Seite.
+- **Main-Seite / Main-Bereich**: meistens nicht die Homepage, sondern der Screen, in dem man das Thema
+  (z.B. Analytics oder Tags) voll konfigurieren kann. Bei Einstellungen wäre das zum Beispiel der
+  Einstellungs-Screen.
+- **Collection**: ein Tag, als Ziel einer Regel oder Auswertung.
+- **Zeitfenster** und **Zeitraum**: bewusst zwei Wörter für zwei Dinge (siehe Kernmodell).
 
 ## Offene Fragen

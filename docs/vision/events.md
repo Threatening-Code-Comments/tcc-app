@@ -1,32 +1,42 @@
 # Events
 
 ## Punkte
-- aux-infos wären schön
-  - mainly über tags von tiles möglich
-  - vielleicht auch tags an events hängen können als einzelne sachen? wenn nur 1x gebraucht zb, dann weniger tile-bloat
-  - bekommen automatisch die tags der tile
-    - bei änderung an tags einer tile frage ob die rückwirkend für die events gemacht werden sollten..?
-      - oder log von änderungen dass man immer wiederherstellen könnte..? das würde ja ultra bloaten wenn man kein borderline git da rein bauen möchte
-  - zusammenführen können von tiles / tags dann irgendwann auch..? auseinanderziehen ja schwer möglich retroaktiv, idk
-    - mainly für weniger bloat, glaube aber die aktuelle organisation ist so gut dass das nicht so nötig wird?
-- vllt auch ein event über 2(bzw n) tiles mit tags dann 'verbinden' können? dass ein event zu mehreren sachen gehört?
-  - eine tile mit mehreren tags macht das schon, aber auch über die event-sicht quasi auch
-- 
+<!-- Unsortiert: neue Notizen hier rein. -->
 
 ## Idee
-<!-- In 2–3 Sätzen. -->
+- Aux-Infos wären schön, hauptsächlich über die Tags der Tiles.
+- Man soll Tags auch an einzelne Events hängen können. Wenn etwas nur 1× gebraucht wird, gibt es so weniger
+  Tile-Bloat.
 
 ## Beispiele
-<!-- Echte Fälle aus dem Alltag. -->
+- **Trinken mit Freunden:** Heute sind „Alkohol“ und „mit Person getrunken“ zwei unabhängige Tiles. Besser
+  wäre ein Event, an dem auch eine Person hängt, am besten mit wenig Aufwand. Zum Beispiel pro Person die
+  Tile „mit <Person> getrunken“ mit dem Extra-Tag „Alkohol“, oder bei einem Joint-Event einmalig eine Person
+  taggen.
 
 ## Begriffe
+- **Event-Tags**: Ein Event hat **live** die Tags seiner Tile, dazu eigene Extra-Tags (zum Beispiel eine
+  Person).
 
 ## Hängt ab von
-<!-- Andere Themen, mit Link. -->
+- [tags.md](tags.md): Tags an Tiles und Events.
 
 ## Stufen
-- **v1:**
-- **v2:**
+<!-- Vorschlag (23.12.), noch nicht validiert -->
+- **v1:** Event per Tap loggen + Undo (umgesetzt), Zeit bearbeiten, Event-Liste der Tile (Events-State im
+  Popup).
+- **v2:** Extra-Tags an einzelnen Events (Personen usw.). Events erben die Tags der Tile live.
 - **irgendwann:**
+  - Tiles oder Tags zusammenführen. Auseinanderziehen ist retroaktiv ja schwer möglich. Es wäre hauptsächlich
+    für weniger Bloat, die aktuelle Organisation ist aber wahrscheinlich so gut, dass es nicht so nötig wird.
+    Ein Beispiel: „Ich kiffe so selten, dass ich nicht mehr logge, ob Joint oder Blunt.“ Das macht die Suche
+    allerdings auch wieder hinfällig.
 
 ## Offene Fragen
+- Ein Event, das zu mehreren Tiles gehört (n Tiles „verbinden“)? Die Extra-Tags an Events (Beispiel oben)
+  decken das wahrscheinlich ab. Das muss sich zeigen.
+
+## Entschieden
+- **Tags live statt kopiert** (23.12.): Ändert man die Tags einer Tile, gilt das rückwirkend für ihre
+  Events. Es gibt kein Änderungslog und keine Rückfrage beim Ändern. Das hätte ultra gebloatet, man hätte
+  quasi ein borderline git einbauen müssen.
