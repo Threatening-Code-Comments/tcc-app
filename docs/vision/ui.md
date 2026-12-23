@@ -28,7 +28,7 @@
 - Jedes Thema bringt seinen Bereich mit. Die Sidebar wächst mit den Releases.
 
 ## Stufen
-<!-- Vorschlag (23.12.), noch nicht validiert -->
+<!-- Validiert 23.12. -->
 - **v1:** Sidebar mit Home + Settings, jeder weitere Bereich kommt mit seinem Thema.
 - **v2:** Quickviewer.
 - **irgendwann:**

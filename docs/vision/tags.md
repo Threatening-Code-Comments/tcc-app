@@ -12,7 +12,8 @@
 
 ## Beispiele
 - Personen als Extra-Tag an einem Event (→ [events.md](events.md#beispiele)).
-- **Tags in Tags:** „Konsum“ enthält „Koffein“ und „Substanzen“. „Substanzen“ enthält die Routinen „Gras“ und
+- **Tags in Tags:** „Konsum“ enthält „Koffein“ und „Substanzen“. „Koffein“ ist der (feste oder implizite) Tag
+  einer Routine mit zum Beispiel Energy Drink und Kaffee. „Substanzen“ enthält die Routinen „Gras“ und
   „Alkohol“, also deren implizite Tags. Absichtlich ein schwereres Beispiel, es ist aber relevant.
 
 ## Begriffe

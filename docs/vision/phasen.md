@@ -28,7 +28,8 @@
   damit man **keine Datentypen für Phasen** bauen muss, sonst würde das Feature zu viel.
 - **Keine Phasen-Typen**: Etwas wie eine „eigene Art von Phase“ gibt es absichtlich nicht. Was
   zusammengehört, zeigt allein die Nachfolger-Kette. Phasen, die parallel laufen (alkoholfrei und
-  nüchtern), sind einfach getrennte Ketten.
+  nüchtern), sind einfach getrennte Ketten. Sonst müssten Nutzer immer Phasen-Typen anlegen, und das wäre
+  umständlicher als nützlich, vor allem weil die Ketten automatisch entstehen.
 - **Geplantes Ende**: Es sollte eine Option sein, weil es so einfach einzurichten ist. Genutzt wird es
   wahrscheinlich nicht oft, es gibt nur wenige planbare Phasen.
 - **Vorgemerkte Phase**: Eine Phase, die erst in Zukunft startet, kann man vorher notieren. Das kostet ja

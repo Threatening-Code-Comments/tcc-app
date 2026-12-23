@@ -41,9 +41,9 @@
   - Tag- bzw. Collection-Analytics, kumuliert oder einzeln
   - Ergebnisse von Regeln (siehe *Bezug zu Rules*)
   - Analytics im Routinen-Popup
+  - Quickviewer als eigener Bereich (→ [ui.md](ui.md#sidebar))
 - **irgendwann:**
   - Namen automatisch erzeugen lassen, aber auch selbst vergeben können
-  - Quickviewer als eigener Bereich (→ [ui.md](ui.md#sidebar))
 
 ## Offene Fragen
 - Bei zu vielen oder doppelten Farben vielleicht andere Formen oder sogar Farbmischungen (Outlines,
