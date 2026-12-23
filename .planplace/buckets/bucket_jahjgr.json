@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 0,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-23T21:24:20.527498300Z"
+        "updatedAt": "2026-12-23T21:30:19.344170900Z"
     },
     "items": [
         {
@@ -168,7 +168,7 @@
             "parentId": null,
             "order": 1,
             "title": "Tile-Popup v2: Display + Edit",
-            "body": "**DoD:** Display- und Edit-State wie im Entwurf (`docs/design/tile-popup-v2-sketch.jpg`) und den Antworten vom 14.12. Platzhalter statt Analytics-Widget, Platzhalter-State hinter „Events“. Drawer-Karten: Tap loggt, ⓘ öffnet. Auf dem Gerät getestet, überall identisch.\n\n**Schnitt (14.12.):** Der Entwurf ist in Äste geteilt, depth-first:\n1. **dieser Ast:** Display + Edit (das Gerüst, in das alles andere einhängt)\n2. Events-State\n3. Display-Slots: sinnvolle Defaults\n4. Analytics-Widget\nRules (mit der Zugang-Erinnerung) kommen im Update danach (🌱 Ziel 2), deshalb gibt es keinen Rules-Button.\n\n**Stand:** Die Basis (`785f4d8`) ist da: Info, Log event, Name und Farbe bearbeiten. Sie öffnet aus Drawer, Routinen-Tile-Liste und Homescreen-Long-Press.",
+            "body": "**DoD:** Display- und Edit-State wie im Entwurf (`docs/design/tile-popup-v2-sketch.jpg`) und den Antworten vom 14.12. Platzhalter statt Analytics-Widget, Platzhalter-State hinter „Events“. Drawer-Karten: Tap loggt, ⓘ öffnet. Auf dem Gerät getestet, überall identisch.\n\n**Schnitt (14.12., aktualisiert 23.12.):** Der Entwurf ist in Äste geteilt, depth-first:\n1. **dieser Ast:** Display + Edit (das Gerüst, in das alles andere einhängt)\n2. Events-State\n3. Analytics-Widget\nDie Display-Slots sind nicht mehr im Release, sie kommen als KPI aus Analytics (🧭 Analytics v1 Rest). Rules (mit der Zugang-Erinnerung) kommen im Update danach (🌱 Ziel 2), deshalb gibt es keinen Rules-Button.\n\n**Stand:** Die Basis (`785f4d8`) ist da: Info, Log event, Name und Farbe bearbeiten. Sie öffnet aus Drawer, Routinen-Tile-Liste und Homescreen-Long-Press.",
             "status": "CURRENT",
             "blockedBy": null,
             "sourceRefs": [],
@@ -181,7 +181,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-10-01T12:52:40.631258700Z",
-            "updatedAt": "2026-12-14T15:30:59.971928500Z",
+            "updatedAt": "2026-12-23T21:24:48.482957300Z",
             "conflict": null
         },
         {
@@ -974,6 +974,28 @@
             "shippedIn": null,
             "createdAt": "2026-12-14T15:23:15.625043400Z",
             "updatedAt": "2026-12-14T15:23:15.625043400Z",
+            "conflict": null
+        },
+        {
+            "id": "itm_wen9x8",
+            "bucketId": "bucket_jahjgr",
+            "parentId": "itm_pocala",
+            "order": 4,
+            "title": "Bugfix: Display-Slots zeigen keine doppelten Werte",
+            "body": "User (23.12.): ins Release aufnehmen, bis die KPI-Slots kommen (🧭 Analytics v1 Rest).\n- Heute (`item-and-folder.tsx:146`): Name → „zuletzt“ → `taps_total` → `taps_total`. Ein breiteres Item zeigt „Taps gesamt“ doppelt\n- Fix: Jeder Wert erscheint nur einmal, übrige Slots bleiben leer. Mit dem Default-Zeitfenster (eigener Ast) kommt „Taps im Zeitfenster“ als Wert dazu\n- Klein, kein Feature-Umbau",
+            "status": "OPEN",
+            "blockedBy": null,
+            "sourceRefs": [],
+            "links": [],
+            "type": "NOTE",
+            "stage": "IDEA",
+            "lastEditedBy": "AI",
+            "numberOverride": null,
+            "answer": null,
+            "version": null,
+            "shippedIn": null,
+            "createdAt": "2026-12-23T21:30:19.344170900Z",
+            "updatedAt": "2026-12-23T21:30:19.344170900Z",
             "conflict": null
         }
     ]

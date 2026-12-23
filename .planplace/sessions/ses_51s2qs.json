@@ -113,6 +113,12 @@
             "kind": "DELETE",
             "text": "Analytics-Tiles auf dem Homescreen",
             "itemId": "itm_7tihi5"
+        },
+        {
+            "timestamp": "2026-12-23T21:30:19.344170900Z",
+            "kind": "CREATE",
+            "text": "Bugfix: Display-Slots zeigen keine doppelten Werte",
+            "itemId": "itm_wen9x8"
         }
     ]
 }

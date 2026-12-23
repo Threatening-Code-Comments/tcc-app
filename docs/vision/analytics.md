@@ -71,6 +71,8 @@ Die kleinste Form von „Analytics lebt auf dem Homescreen“: Ein Item zeigt je
   meistens wenig aussagekräftig.
 - **Default-Zeitfenster:** In den Einstellungen wählt man ein Default-Zeitfenster für Tiles, zum Beispiel
   „letzte 2 Wochen“. Für einzelne Tiles kann man es ändern. Das ist schon fast reines Analytics-Thema.
+  Es kommt **schon ins Play-Store-Release** (23.12.): Sidebar → Settings, das Zeitfenster der Tile ist im
+  Display-State des Popups sichtbar und im Edit-State pro Tile einstellbar. Die KPI-Slots kommen später.
 - Ein früherer Vorschlag (Claude, 14.12.) für feste Defaults war: 1 breit = Name + zuletzt, 2 breit = + letzte
   7 Tage, 3 breit = + letzte 30 Tage. Er ist durch das KPI-Konzept überholt.
 - Früher auf dem Board: „mehr Slot-Kategorien, einfache Stats über Rohsummen hinaus“, „Custom Views /

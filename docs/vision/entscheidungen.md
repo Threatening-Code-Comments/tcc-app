@@ -4,6 +4,7 @@ Neueste oben. Eine Zeile pro Entscheidung, damit die Frage später nicht neu auf
 
 | Datum | Thema | Entscheidung | Warum |
 |---|---|---|---|
+| 23.12.2026 | Release | Sidebar v1 (Home + Settings) und Default-Zeitfenster für Taps (Settings, im Popup sichtbar bzw. pro Tile einstellbar) kommen ins Play-Store-Release | Release soll nicht barebones sein; „Taps gesamt“ allein sagt wenig |
 | 23.12.2026 | Analytics | Display-Slots werden erst mit Analytics umgebaut, als KPI aus einer Analytic, mit Default-Zeitfenster in den Einstellungen, pro Tile änderbar. Nicht im Play-Store-Release | „Taps gesamt“ sagt wenig aus; vorher kann man nichts Sinnvolles reinsetzen |
 | 23.12.2026 | Planung | Reihenfolge nach dem Rules-Update: Tags v1 → Analytics v1 (Rest) → Phasen v1 | Tags sind die Grundlage vieler Features; Phasen sind rein additiv und weniger dringend |
 | 23.12.2026 | Planung | Vision in `docs/vision/`, Umsetzung auf dem Planplace-Board; Board-Äste verweisen auf ihren Doc-Abschnitt | Richtung und Arbeit getrennt halten, Überblick behalten |
