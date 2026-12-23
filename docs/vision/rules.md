@@ -17,7 +17,7 @@
 ## Begriffe
 - **Zeitfenster** (in den Notizen „timeframe“): zum Beispiel Tage, Woche, n Wochen. Wird auch zentraler
   gebraucht (→ [analytics.md](analytics.md)). Bewusst anders benannt als das größere Feature
-  [Zeiträume](zeitraeume.md).
+  [Phasen](phasen.md).
 - **Ziel-Arten:** Events pro Zeitfenster | Events max. pro Zeitfenster.
 - **Target:** single | collection.
 - **Result-Types:**
@@ -31,25 +31,25 @@
 
 ## Hängt ab von
 - [tags.md](tags.md): Collection als Target.
-- [zeitraeume.md](zeitraeume.md): Anpassungen pro Zeitraum (siehe unten).
+- [phasen.md](phasen.md): Anpassungen pro Phase (siehe unten).
 - Zeitfenster aus dem Kern.
 
 ## Stufen
 <!-- Vorschlag (23.12.), noch nicht validiert -->
 - **v1:** „Events pro Zeitfenster“ auf einer Tile, fail/success, mit Erinnerung. Die erste Regel ist die
   Zugang-Erinnerung, den Zeitpunkt stellt der Nutzer ein.
-- **v2:** „max. pro Zeitfenster“, Collection als Target, Spektrum (beide Arten), Anpassungen pro Zeitraum.
+- **v2:** „max. pro Zeitfenster“, Collection als Target, Spektrum (beide Arten), Anpassungen pro Phase.
 - **irgendwann:** Regeln als Target von Regeln? Aktuell gibt es kein Beispiel. Wenn es erlaubt wäre, wäre es
   aber nicht schlecht, solange die UI nicht überladen wird. Offen ist, ob eine Regel oder mehrere Regeln
   Target sein können.
 
 ## Offene Fragen
 
-## Zeitraum-Anpassungen
-- Die Einstellungen dafür leben **in der Regel**, damit Zeiträume nicht overbearing werden.
-- Ein Eintrag „Zeitraum-Regelanpassung hinzufügen“ öffnet einen eigenen Tab: ein frischer Bildschirm für die
-  Regel in diesem Zeitraum.
-- Beispiel: „alkoholfrei“ verändert die Bewertung einer Regel auf dem Alkohol-Tag (→ [zeitraeume.md](zeitraeume.md#bezug-zu-rules)).
+## Phasen-Regelanpassung
+- Die Einstellungen dafür leben **in der Regel**, damit Phasen nicht overbearing werden.
+- Ein Eintrag „Phasen-Regelanpassung hinzufügen“ öffnet einen eigenen Tab: ein frischer Bildschirm für die
+  Regel in dieser Phase.
+- Beispiel: „alkoholfrei“ verändert die Bewertung einer Regel auf dem Alkohol-Tag (→ [phasen.md](phasen.md#bezug-zu-rules)).
 
 ## Bezug zu Analytics
 - Die Auswertungen von Regel-Ergebnissen (Heatmap mit Success-Punkten, pass/fail im Graph usw.) stehen in

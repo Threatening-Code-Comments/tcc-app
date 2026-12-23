@@ -9,7 +9,7 @@
   - Analytics
   - Rules
   - Events
-  - Zeiträume
+  - Phasen
   - Tags
   - Quickviewer: quasi eine schnelle Vorschau für Analytics, ohne dass man eine ganze erstellen muss. Einen
     guten Quickview sollte man aber immer in eine „feste“ Analytic umwandeln können.
@@ -36,6 +36,7 @@
 ## Offene Fragen
 - Sidebar eigentlich auf der rechten Seite? Bzw. LTR-Support? Oder ist das unsauber?
   - Ich möchte vermeiden, dass man so oft rüberreichen muss für zentrale Funktionen.
-  - Claude (23.12.): Wenn es um die Reichweite geht, wäre eine Navigation unten (Bottom Sheet oder Leiste)
-    wahrscheinlich besser als jede Seite. Auf Android kollidieren außerdem beide Ränder mit der
-    Zurück-Geste.
+  - Claude (23.12.): Wenn es um die Reichweite geht, wäre eine Navigation unten wahrscheinlich besser als
+    jede Seite. Auf Android kollidieren außerdem beide Ränder mit der Zurück-Geste.
+  - **Entschieden (23.12.):** Die Sidebar öffnet über einen **Button unten in der Bottom App Bar (BAB)**,
+    nicht über eine Geste. Das ist sowieso sauberer.

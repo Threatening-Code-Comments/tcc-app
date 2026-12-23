@@ -22,24 +22,28 @@
 
 ## Begriffe
 - **Zeitfenster**: worüber gezählt wird (→ [00-kern.md](00-kern.md#kernmodell)).
+- **Auto-Analytics**: was ein Tile- oder Routinen-Popup von selbst zeigt. Das ist eng verwandt mit dem
+  Quickviewer: eine Vorschau, die man direkt persistieren können sollte.
+- **feste Analytic**: eine persistierte Analytic. Sie kann woanders leben, zum Beispiel als Analytics-Tile.
 
 ## Hängt ab von
 - [tags.md](tags.md): Collection-Analytics.
-- [zeitraeume.md](zeitraeume.md): Zeiträume als Kontext.
+- [phasen.md](phasen.md): Phasen als Kontext.
 - [rules.md](rules.md): Auswertung von Regel-Ergebnissen (siehe unten).
 
 ## Stufen
 <!-- Vorschlag (23.12.), noch nicht validiert -->
-- **v1:** pro Tile im Tile-Popup: Taps pro Zeitfenster, Muster per groupby, Kalender-Heatmap.
+- **v1:**
+  - pro Tile im Tile-Popup: Auto-Analytics mit Taps pro Zeitfenster, Muster per groupby, Kalender-Heatmap
+  - eine Auto-Analytic direkt **persistieren** (= eine feste Analytic)
+  - **Analytics-Tile** auf dem Homescreen: zeigt eine bestimmte feste Analytic an, ist reine Anzeige
 - **v2:**
-  - Tag- bzw. Collection-Analytics, kumuliert oder einzeln.
-  - Ergebnisse von Regeln (siehe *Bezug zu Rules*).
-  - Analytics im Routinen-Popup.
+  - Tag- bzw. Collection-Analytics, kumuliert oder einzeln
+  - Ergebnisse von Regeln (siehe *Bezug zu Rules*)
+  - Analytics im Routinen-Popup
 - **irgendwann:**
-  - Sowas wie eine Analytics-Tile muss es irgendwann geben. Workflow-technisch ist das ja nicht so schwer
-    nachzurüsten.
-  - Namen automatisch erzeugen lassen, aber auch selbst vergeben können.
-  - Quickviewer (→ [ui.md](ui.md#sidebar)).
+  - Namen automatisch erzeugen lassen, aber auch selbst vergeben können
+  - Quickviewer als eigener Bereich (→ [ui.md](ui.md#sidebar))
 
 ## Offene Fragen
 - Bei zu vielen oder doppelten Farben vielleicht andere Formen oder sogar Farbmischungen (Outlines,

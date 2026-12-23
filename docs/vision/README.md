@@ -7,7 +7,7 @@ steht im Planplace-Board. Ein Board-Item verweist auf den Abschnitt hier, aus de
 |---|---|
 | [00-kern.md](00-kern.md) | Grundidee der App, Kernmodell, Begriffe |
 | [events.md](events.md) | Events: was ein Event ist, loggen, bearbeiten, Extra-Infos |
-| [zeitraeume.md](zeitraeume.md) | Zeiträume: Fenster, Kalender, taggable Zeiträume |
+| [phasen.md](phasen.md) | Phasen: Lebensabschnitte labeln, Nachfolger, Kontext für Analytics |
 | [tags.md](tags.md) | Tags: was getaggt wird und wofür |
 | [analytics.md](analytics.md) | Analytics: Auswertungen, Ansichten, Widgets |
 | [rules.md](rules.md) | Rules: Regeln, Ziele, Erinnerungen |

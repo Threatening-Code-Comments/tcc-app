@@ -12,8 +12,8 @@
 
 ## Beispiele
 - Personen als Extra-Tag an einem Event (→ [events.md](events.md#beispiele)).
-- Ein Tag, der zwei Routinen enthält: Das ist einfach ein Tag aus Tags (rekursiv). Dafür ist das tatsächlich
-  ein bisschen groß angesetzt.
+- **Tags in Tags:** „Konsum“ enthält „Koffein“ und „Substanzen“. „Substanzen“ enthält die Routinen „Gras“ und
+  „Alkohol“, also deren implizite Tags. Absichtlich ein schwereres Beispiel, es ist aber relevant.
 
 ## Begriffe
 - **impliziter Tag**: kommt aus einer Routine oder Page.

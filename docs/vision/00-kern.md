@@ -12,10 +12,10 @@
 
 ## Prinzipien
 <!-- Muster, die in fast jedem Thema vorkommen. -->
-- **Main-Bereich + „leben können“:** Jedes große Thema (Analytics, Rules, Tags, Zeiträume, Events) hat einen
+- **Main-Bereich + „leben können“:** Jedes große Thema (Analytics, Rules, Tags, Phasen, Events) hat einen
   eigenen Main-Bereich, in dem man es voll konfiguriert. Daneben kann es woanders leben: im Popup, auf dem
   Homescreen usw. (→ [ui.md](ui.md#sidebar))
-- **Zentral verwaltet:** Tags, Zeiträume und Rules werden jeweils an einer zentralen Stelle verwaltet.
+- **Zentral verwaltet:** Tags, Phasen und Rules werden jeweils an einer zentralen Stelle verwaltet.
 - **single | collection:** Das Ziel einer Regel oder Auswertung ist eine einzelne Tile oder eine Collection.
   Eine Collection ist einfach ein **Tag** (siehe Kernmodell). Dadurch muss man keine „n Cases“ bauen.
 
@@ -24,12 +24,12 @@
 - **Event**: ein Tap auf eine Tile zu einem Zeitpunkt, mit Extra-Infos über Tags. → [events.md](events.md)
 - **Tag**: gruppiert Tiles (= Collection). Eine Tile kann mehrere Tags haben, ein Event zusätzlich eigene.
   → [tags.md](tags.md)
-- **Page / Routine**: geben einen **impliziten Tag** mit. Ein Tag, der zwei Routinen enthält, ist dann
-  einfach ein Tag aus Tags (rekursiv). Begriffs-Idee: „Topic“ / „Category“?
+- **Page / Routine**: geben einen **impliziten Tag** mit. Tags können Tags enthalten (rekursiv), zum Beispiel
+  „Konsum“ ⊃ „Koffein“ + „Substanzen“ ⊃ Routine „Gras“ + Routine „Alkohol“. Begriffs-Idee: „Topic“ / „Category“?
 - **Zeitfenster**: das, was Rules und Analytics zählen, zum Beispiel pro Tag, alle 3 Tage, letzte 7 Tage.
   Es wird zentral gebraucht (Display-Slots, Rules, Analytics).
-- **Zeitraum**: ein Lebensabschnitt mit Label, zum Beispiel FSJ, alkoholfrei, medicated. Er ist optional.
-  → [zeitraeume.md](zeitraeume.md)
+- **Phase**: ein Lebensabschnitt mit Label, zum Beispiel FSJ, alkoholfrei, medicated. Sie ist optional.
+  → [phasen.md](phasen.md)
 - **Regel**: ein Ziel auf einer Tile oder einem Tag pro Zeitfenster, mit Ergebnis. → [rules.md](rules.md)
 
 ## Begriffe
@@ -39,6 +39,6 @@
   (z.B. Analytics oder Tags) voll konfigurieren kann. Bei Einstellungen wäre das zum Beispiel der
   Einstellungs-Screen.
 - **Collection**: ein Tag, als Ziel einer Regel oder Auswertung.
-- **Zeitfenster** und **Zeitraum**: bewusst zwei Wörter für zwei Dinge (siehe Kernmodell).
+- **Zeitfenster** und **Phase**: bewusst zwei Wörter für zwei Dinge (siehe Kernmodell).
 
 ## Offene Fragen

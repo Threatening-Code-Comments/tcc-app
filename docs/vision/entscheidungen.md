@@ -4,10 +4,14 @@ Neueste oben. Eine Zeile pro Entscheidung, damit die Frage später nicht neu auf
 
 | Datum | Thema | Entscheidung | Warum |
 |---|---|---|---|
+| 23.12.2026 | Begriffe | Lebensabschnitte heißen „Phasen“ (nicht „Zeiträume“); `zeitraeume.md` → `phasen.md` | „Phase“ ist der korrekte Begriff für Lebensabschnitte |
+| 23.12.2026 | Phasen | Keine Phasen-Typen; Verwandtschaft nur über die Nachfolger-Kette, parallele Phasen sind getrennte Ketten. Geplantes Ende und vorgemerkte Phasen als Option in v1 | billig, Feature bleibt klein |
+| 23.12.2026 | Analytics | Analytics-Tile auf dem Homescreen schon in v1 (reine Anzeige einer festen Analytic); Auto-Analytics im Popup direkt persistierbar | eng verwandt mit dem Quickviewer |
+| 23.12.2026 | UI | Sidebar per Button in der Bottom App Bar statt per Geste | sauberer, keine Kollision mit der Zurück-Geste |
 | 23.12.2026 | Kern | Eine Collection ist einfach ein Tag; Routinen/Pages geben einen impliziten Tag mit | keine „n Cases“ für Tile/Routine/Page bauen |
 | 23.12.2026 | Events/Tags | Events haben die Tags ihrer Tile live (rückwirkend), plus eigene Extra-Tags | kein Änderungslog / „borderline git“ nötig; kein Gegenbeispiel |
-| 23.12.2026 | Begriffe | „Zeitfenster“ = was Rules/Analytics zählen (pro Tag, letzte 7 Tage); „Zeitraum“ = Lebensabschnitt (FSJ, alkoholfrei) | zwei Dinge, zwei Wörter |
-| 23.12.2026 | Rules/Zeiträume | Anpassungen einer Regel pro Zeitraum leben in der Regel (eigener Tab), nicht im Zeitraum | Zeiträume nicht overbearing machen |
-| 23.12.2026 | Zeiträume | Ein Nachfolger beendet einen Zeitraum; keine Datentypen für Zeiträume | Feature klein halten |
+| 23.12.2026 | Begriffe | „Zeitfenster“ = was Rules/Analytics zählen (pro Tag, letzte 7 Tage); Lebensabschnitte siehe Zeile oben | zwei Dinge, zwei Wörter |
+| 23.12.2026 | Rules/Phasen | Anpassungen einer Regel pro Phase leben in der Regel (eigener Tab), nicht in der Phase | Phasen nicht overbearing machen |
+| 23.12.2026 | Phasen | Ein Nachfolger beendet eine Phase; keine Datentypen für Phasen | Feature klein halten |
 | 23.12.2026 | UI | App Drawer bleibt beim Homescreen, kein eigener Sidebar-Bereich | schnell nach App-Start, Suche bleibt griffbereit |
 | 14.12.2026 | Rules | Rules kommen im Update nach dem Play-Store-Release; die Zugang-Erinnerung ist dort die erste Regel (Intervall), den Zeitpunkt wählt der Nutzer | Fokus vor dem Release: Events + Homescreen |
