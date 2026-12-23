@@ -15,6 +15,9 @@ steht im Planplace-Board. Ein Board-Item verweist auf den Abschnitt hier, aus de
 | [entscheidungen.md](entscheidungen.md) | Log: was entschieden wurde und warum |
 
 **So wird es benutzt**
+- **Vision hier, Umsetzung im Board.** Hier steht, was die App können soll und warum. Auf dem Planplace-Board
+  steht nur, was gebaut wird: Äste mit Definition of Done, und jeder verweist auf seinen Abschnitt hier
+  („📖 Vision: …“). Wird beim Bauen etwas Grundsätzliches entschieden, wandert es zurück hierher.
 - Ein Thema, eine Datei. Querbezüge sind ein Link plus ein Satz, nicht doppelt beschrieben.
 - **Stufen** (v1 → v2 → irgendwann) machen aus dem großen Bild kleine Releases: Ein Release baut eine
   Stufe aus einem oder mehreren Themen.

@@ -46,7 +46,8 @@
   retroaktiv nachtragen, zentral verwalten, Nachfolger beendet die Phase.
 - **v2:**
   - Phasen als Kontext in Analytics (zum Beispiel „seit medicated“).
-  - Eine Phase kann Eigenschaften haben, zum Beispiel optional einen Tag.
+  - Eine Phase kann Eigenschaften haben, zum Beispiel optional einen Tag. Früher „Taggable Zeiträume
+    (#39)“.
   - Mit Nachfolger: Cool wäre auch, wenn „nüchtern“ auf alkoholfrei + kiffend folgen könnte.
 - **irgendwann:** Werktage in Phasen, zum Beispiel für Friseur oder Bäcker.
   - Wahrscheinlich zu viel Aufwand für Nutzer. Wenn es keine normalen Werktage sind, ist es meistens Schicht.

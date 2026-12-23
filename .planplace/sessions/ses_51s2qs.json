@@ -1,0 +1,118 @@
+{
+    "id": "ses_51s2qs",
+    "title": "Vision-Docs ↔ Board abgleichen",
+    "goals": [],
+    "status": "CURRENT",
+    "startedAt": "2026-12-23T21:13:24.273551800Z",
+    "endedAt": null,
+    "log": [
+        {
+            "timestamp": "2026-12-23T21:13:24.273551800Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "❓ Display-Slots: Tile, Instanz oder global?",
+            "itemId": "itm_sdc1d3"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Tags",
+            "itemId": "itm_2vrf21"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Tags implementieren (#49)",
+            "itemId": "itm_rpmep1"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Taggable Zeiträume (#39)",
+            "itemId": "itm_rfxgdh"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "❓ Counter-Reset: automatisch oder manuell?",
+            "itemId": "itm_ot5stl"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Item-Slots & Auswertungen",
+            "itemId": "itm_g6f1hh"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Mehr Slot-Kategorien, einfache Stats über Rohsummen hinaus",
+            "itemId": "itm_w8ghlf"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Custom Views / Tile-Analytics (#47)",
+            "itemId": "itm_sfc704"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Extra-Infos für Tile-Events (#34)",
+            "itemId": "itm_7wifdu"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:32.629797300Z",
+            "kind": "DELETE",
+            "text": "Begriffe: „Topic“ / „Category“ statt Page / Routine?",
+            "itemId": "itm_y7okeo"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:46.188754900Z",
+            "kind": "CREATE",
+            "text": "Sidebar v1: Home + Settings + Rules-Bereich",
+            "itemId": "itm_xxnb4q"
+        },
+        {
+            "timestamp": "2026-12-23T21:14:46.188754900Z",
+            "kind": "CREATE",
+            "text": "Rules-Main-Bereich: Regeln anlegen, bearbeiten, Übersicht",
+            "itemId": "itm_q5o61l"
+        },
+        {
+            "timestamp": "2026-12-23T21:15:00.874230400Z",
+            "kind": "CREATE",
+            "text": "ℹ️ Was hier liegt",
+            "itemId": "itm_ww6niz"
+        },
+        {
+            "timestamp": "2026-12-23T21:15:00.874230400Z",
+            "kind": "CREATE",
+            "text": "Analytics v1 (Rest): persistieren + Analytics-Tile auf dem Homescreen",
+            "itemId": "itm_n86d68"
+        },
+        {
+            "timestamp": "2026-12-23T21:15:00.874230400Z",
+            "kind": "CREATE",
+            "text": "Tags v1: feste, implizite und verschachtelte Tags",
+            "itemId": "itm_mxkx27"
+        },
+        {
+            "timestamp": "2026-12-23T21:15:00.874230400Z",
+            "kind": "CREATE",
+            "text": "Phasen v1: Lebensabschnitte labeln",
+            "itemId": "itm_bsrinm"
+        },
+        {
+            "timestamp": "2026-12-23T21:15:15.175630400Z",
+            "kind": "DELETE",
+            "text": "Analytics-Tiles auf dem Homescreen",
+            "itemId": "itm_7tihi5"
+        }
+    ]
+}

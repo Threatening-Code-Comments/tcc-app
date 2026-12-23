@@ -8,7 +8,9 @@
   - Tile-Popup
   - Routinen-Popup
   - vielleicht auch einem Page-Popup, je nachdem, ob das ein Konzept wird
-  - Homescreen
+  - Homescreen (Display-Slots auf den Items, siehe unten, und später Analytics-Tiles)
+  - vielleicht ein schlankeres Ordner-Popup für Homescreen-Ordner: Zusammenfassung der enthaltenen Tiles
+    (Summen, letzte Events …) (Board, 02.10.)
 - Tag-basierte Analytics müssen auch möglich sein. Dann gibt es für die Themen ja nur single | collection.
 - Bei Collection-Analytics kann man auch umschalten zwischen kumulierten und einzelnen Daten. Beispiel beim
   Weed-Tag: „weed amount per day“, oder zusätzlich die Dimension „grün für Joint, braun für Bong, orange für
@@ -25,6 +27,9 @@
 - **Auto-Analytics**: was ein Tile- oder Routinen-Popup von selbst zeigt. Das ist eng verwandt mit dem
   Quickviewer: eine Vorschau, die man direkt persistieren können sollte.
 - **feste Analytic**: eine persistierte Analytic. Sie kann woanders leben, zum Beispiel als Analytics-Tile.
+- **Scoping**: Zeitfenster und Ansichtsform einer Analytic, oben rechts zum Beispiel „Month“, „Week“,
+  „Custom timeframe“ (Entwurf Tile-Popup, 14.12.).
+- **Display-Slots**: die Werte, die ein Homescreen-Item direkt anzeigt (siehe unten).
 
 ## Hängt ab von
 - [tags.md](tags.md): Collection-Analytics.
@@ -48,8 +53,33 @@
   - Namen automatisch erzeugen lassen, aber auch selbst vergeben können
 
 ## Offene Fragen
+- Sollen Regeln im Analytics-Widget integriert oder getrennt angezeigt werden? (14.12.)
 - Bei zu vielen oder doppelten Farben vielleicht andere Formen oder sogar Farbmischungen (Outlines,
   alternierend o.ä.)?
+
+## Display-Slots
+Die kleinste Form von „Analytics lebt auf dem Homescreen“: Ein Item zeigt je nach Größe ein paar Werte.
+- User (14.12.):
+  - **Taps gesamt** sind bei fast allen Tiles egal. Interessant sind **zeitbezogene** Zählungen, zum Beispiel
+    „Döner in den letzten 2 Wochen“.
+  - **„Zuletzt“** ist fast immer interessant.
+  - Die Gesamtzahl gehört eher ins Popup.
+- **Defaults** (Vorschlag Claude, Umsetzung auf dem Board unter „Display-Slots“): 1 breit = Name + zuletzt,
+  2 breit = + letzte 7 Tage, 3 breit = + letzte 30 Tage.
+- Früher auf dem Board: „mehr Slot-Kategorien, einfache Stats über Rohsummen hinaus“, „Custom Views /
+  Tile-Analytics (#47)“.
+
+**Offene Fragen**
+- **Tile, Instanz oder global?** Hier vermischt sich „das Popup ist für die Tile selbst“ mit der Platzierung
+  der Tile auf dem Homescreen. Mögliche Lösungen:
+  - ein extra State für Instanzen (Platzierungen)
+  - die Analytics-Tiles stärker dafür nutzen
+  - ein paar Dropdowns für den Slot-Typ, die auch global gesetzt sein könnten (eine Einstellung für alle Items)
+- **Counter-Reset, automatisch oder manuell?** Eine Idee, die der User schon lange mit sich trägt:
+  - Auf der Tile zählt der Wert „seit dem letzten Reset“, die Gesamtzahl steht dann im Popup.
+  - Das hängt mit Zeitfenster-Zählern zusammen: „letzte 2 Wochen“ ist im Grunde ein rollierender
+    Auto-Reset. Ein bisschen hängt es auch mit Rules zusammen.
+  - Komplexes Thema, der User denkt noch darüber nach.
 
 ## Bezug zu Rules
 - Rules haben unterschiedliche Result-Types. Deshalb gibt es Analytics, die (fail | success) zeigen, und

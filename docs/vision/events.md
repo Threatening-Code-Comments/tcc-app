@@ -7,6 +7,9 @@
 - Aux-Infos wären schön, hauptsächlich über die Tags der Tiles.
 - Man soll Tags auch an einzelne Events hängen können. Wenn etwas nur 1× gebraucht wird, gibt es so weniger
   Tile-Bloat.
+- Früher „Extra-Infos für Tile-Events (#34)“. Heute behilft man sich mit einer **extra Tile** für die
+  Zusatzinfo, wie in der Automatentheorie: ein Zustandsübergang in einen Zustand überführt. Diese
+  Hilfs-Tiles später wieder zusammenführen zu können, gehört dazu (14.12.).
 
 ## Beispiele
 - **Trinken mit Freunden:** Heute sind „Alkohol“ und „mit Person getrunken“ zwei unabhängige Tiles. Besser
@@ -24,7 +27,8 @@
 ## Stufen
 <!-- Validiert 23.12. -->
 - **v1:** Event per Tap loggen + Undo (umgesetzt), Zeit bearbeiten, Event-Liste der Tile (Events-State im
-  Popup).
+  Popup). Die Liste ist nach Datum absteigend, nach Tagen bzw. Einheiten gruppiert und eingeklappt, filterbar
+  nach Kalenderdatum (Details auf dem Board).
 - **v2:** Extra-Tags an einzelnen Events (Personen usw.). Events erben die Tags der Tile live.
 - **irgendwann:**
   - Tiles oder Tags zusammenführen. Auseinanderziehen ist retroaktiv ja schwer möglich. Es wäre hauptsächlich

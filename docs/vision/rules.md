@@ -11,7 +11,9 @@
 
 ## Beispiele
 - **Events pro Zeitfenster:** Zugang wechseln alle 3 Tage, Medikamente täglich nehmen.
-- **Events max. pro Zeitfenster:** weniger Koffein, Konsumreduzierung o.ä.
+- **Events max. pro Zeitfenster:** weniger Koffein (zum Beispiel max. 2× pro Tag), Konsumreduzierung o.ä.
+- **Abstand maximieren:** möglichst viel Zeit zwischen Energy-Drink-Käufen. Das ist eher ein Trend oder Rekord
+  als ein Grenzwert, also „viel ist gut“ (14.12.).
 - Inspo: Google- bzw. Samsung-Kalender, „Termin wiederholen“.
 
 ## Begriffe
@@ -44,6 +46,12 @@
   Target sein können.
 
 ## Offene Fragen
+- Ist „Abstand maximieren“ eine eigene Ziel-Art, oder ein Spektrum auf „Abstand seit dem letzten Event“?
+- Wie sieht der Rules-State im Tile-Popup aus (Liste + Anlegen/Bearbeiten)? Im Release vor Rules gibt es dort
+  bewusst keinen Rules-Button (14.12.).
+- Welche Notifications gibt es pro Regeltyp? Bei der Zugang-Erinnerung stellt der Nutzer den Zeitpunkt selbst
+  ein (14.12.).
+- Regeln im Analytics-Widget integriert oder getrennt? (→ [analytics.md](analytics.md#offene-fragen))
 
 ## Phasen-Regelanpassung
 - Die Einstellungen dafür leben **in der Regel**, damit Phasen nicht overbearing werden.

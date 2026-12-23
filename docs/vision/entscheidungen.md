@@ -4,6 +4,7 @@ Neueste oben. Eine Zeile pro Entscheidung, damit die Frage später nicht neu auf
 
 | Datum | Thema | Entscheidung | Warum |
 |---|---|---|---|
+| 23.12.2026 | Planung | Vision in `docs/vision/`, Umsetzung auf dem Planplace-Board; Board-Äste verweisen auf ihren Doc-Abschnitt | Richtung und Arbeit getrennt halten, Überblick behalten |
 | 23.12.2026 | Tags | Verschachtelte Tags gehören zum Grundkonzept (Tags v1); nur ihre Integration (z.B. Analytics) kommt später | Datengrundlage früh herstellen, Stufen trennen Integrationen statt Konzepte |
 | 23.12.2026 | Begriffe | Lebensabschnitte heißen „Phasen“ (nicht „Zeiträume“); `zeitraeume.md` → `phasen.md` | „Phase“ ist der korrekte Begriff für Lebensabschnitte |
 | 23.12.2026 | Phasen | Keine Phasen-Typen; Verwandtschaft nur über die Nachfolger-Kette, parallele Phasen sind getrennte Ketten. Geplantes Ende und vorgemerkte Phasen als Option in v1 | billig, Feature bleibt klein |

@@ -45,3 +45,7 @@
 - **Zeitfenster** und **Phase**: bewusst zwei Wörter für zwei Dinge (siehe Kernmodell).
 
 ## Offene Fragen
+- **Begriffe „Topic“ / „Category“** für Pages/Routinen (14.12.): Sie gefallen dem User. „Tile“ ist eher ein
+  UI-Begriff als ein Nutzerbegriff. Vorerst bleibt es bei Pages/Routinen/Tiles. Falls es kommt: UI-Texte und
+  Code-Namen getrennt entscheiden. Umbenennen im Code ist ein eigener großer Schritt, eventuell beim
+  Code-Stil-Umbau.

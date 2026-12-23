@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 0,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-14T15:30:49.646800200Z"
+        "updatedAt": "2026-12-23T21:15:15.201669Z"
     },
     "items": [
         {
@@ -168,7 +168,7 @@
             "parentId": null,
             "order": 1,
             "title": "Tile-Popup v2: Display + Edit",
-            "body": "**DoD:** Display- und Edit-State wie im Entwurf (`docs/design/tile-popup-v2-sketch.jpg`) und den Antworten vom 14.12. Platzhalter statt Analytics-Widget, Platzhalter-State hinter „Events“. Drawer-Karten: Tap loggt, ⓘ öffnet. Auf dem Gerät getestet, überall identisch.\n\n**Schnitt (14.12.):** Der Entwurf ist in Äste geteilt, depth-first:\n1. **dieser Ast:** Display + Edit (das Gerüst, in das alles andere einhängt)\n2. Events-State\n3. Analytics-Widget\n4. optional: Erinnerung (Mini-Rule)\nRules kommen im Update danach (🌱 Ziel 2), deshalb gibt es keinen Rules-Button.\n\n**Stand:** Die Basis (`785f4d8`) ist da: Info, Log event, Name und Farbe bearbeiten. Sie öffnet aus Drawer, Routinen-Tile-Liste und Homescreen-Long-Press.\n\n**Offen in diesem Ast:** nur die Display-Slots-Frage (blockiert die DoD nicht).",
+            "body": "**DoD:** Display- und Edit-State wie im Entwurf (`docs/design/tile-popup-v2-sketch.jpg`) und den Antworten vom 14.12. Platzhalter statt Analytics-Widget, Platzhalter-State hinter „Events“. Drawer-Karten: Tap loggt, ⓘ öffnet. Auf dem Gerät getestet, überall identisch.\n\n**Schnitt (14.12.):** Der Entwurf ist in Äste geteilt, depth-first:\n1. **dieser Ast:** Display + Edit (das Gerüst, in das alles andere einhängt)\n2. Events-State\n3. Display-Slots: sinnvolle Defaults\n4. Analytics-Widget\nRules (mit der Zugang-Erinnerung) kommen im Update danach (🌱 Ziel 2), deshalb gibt es keinen Rules-Button.\n\n**Stand:** Die Basis (`785f4d8`) ist da: Info, Log event, Name und Farbe bearbeiten. Sie öffnet aus Drawer, Routinen-Tile-Liste und Homescreen-Long-Press.",
             "status": "CURRENT",
             "blockedBy": null,
             "sourceRefs": [],
@@ -181,7 +181,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-10-01T12:52:40.631258700Z",
-            "updatedAt": "2026-12-14T15:23:37.011677200Z",
+            "updatedAt": "2026-12-14T15:30:59.971928500Z",
             "conflict": null
         },
         {
@@ -204,28 +204,6 @@
             "shippedIn": null,
             "createdAt": "2026-10-01T12:52:40.631761700Z",
             "updatedAt": "2026-12-14T15:07:51.196873600Z",
-            "conflict": null
-        },
-        {
-            "id": "itm_sdc1d3",
-            "bucketId": "bucket_jahjgr",
-            "parentId": "itm_3s7qwk",
-            "order": 6,
-            "title": "❓ Display-Slots: Tile, Instanz oder global?",
-            "body": "Was ein Homescreen-Item anzeigt (Name, Taps gesamt, „zuletzt“; `item-display-slots.tsx`). Es fehlte im Entwurf. Gedanken des Users (14.12.):\n- Hier vermischt sich „das Popup ist für die Tile selbst“ mit der Platzierung der Tile auf dem Homescreen\n- Vielleicht ein **extra State für Instanzen** (Platzierungen)?\n- Oder die **Analytics-Tiles** stärker dafür nutzen?\n- An sich sind es nur ein paar Dropdowns für den Slot-Typ, die könnten auch **global** gesetzt sein (eine Einstellung für alle Items)\n\nNoch offen. Für die DoD dieses Asts reicht es, wenn die Slots wie heute fest bleiben.",
-            "status": "OPEN",
-            "blockedBy": null,
-            "sourceRefs": [],
-            "links": [],
-            "type": "QUESTION",
-            "stage": "IDEA",
-            "lastEditedBy": "AI",
-            "numberOverride": null,
-            "answer": null,
-            "version": null,
-            "shippedIn": null,
-            "createdAt": "2026-10-01T12:52:40.631761700Z",
-            "updatedAt": "2026-12-14T15:23:15.638059600Z",
             "conflict": null
         },
         {
@@ -361,34 +339,12 @@
             "conflict": null
         },
         {
-            "id": "itm_ot5stl",
-            "bucketId": "bucket_jahjgr",
-            "parentId": "itm_py8944",
-            "order": 3,
-            "title": "Regel/Button für Counter-Reset (total vs. letzte 7 Tage)",
-            "body": "",
-            "status": "OPEN",
-            "blockedBy": null,
-            "sourceRefs": [],
-            "links": [],
-            "type": "NOTE",
-            "stage": "IDEA",
-            "lastEditedBy": "AI",
-            "numberOverride": null,
-            "answer": null,
-            "version": null,
-            "shippedIn": null,
-            "createdAt": "2026-09-27T12:29:36.984529900Z",
-            "updatedAt": "2026-12-14T15:07:51.196873600Z",
-            "conflict": null
-        },
-        {
             "id": "itm_gizueh",
             "bucketId": "bucket_jahjgr",
             "parentId": null,
             "order": 2,
             "title": "Tile-Popup: Events-State",
-            "body": "**DoD:** Aus dem Display-State führt „Events“ in eine Event-Liste der Tile. Man kann sie ansehen, sortieren, filtern und Events löschen bzw. im Datum ändern. Auf dem Gerät getestet. Muss im Play-Store-Update drin sein (bis dahin: Platzhalter-State im Display + Edit-Ast).\n\nLaut Entwurf 14.12.: so ähnlich wie die alte Event-Page (`app/events/TileEventCard.tsx`, `RoutineEventDisplay.tsx`, seit v1.2.1 deaktiviert), mit Verbesserungen:\n- Standard: **nach Datum absteigend**\n- **Sortieren, Suchen, Filtern nach Datum**, also Kalendertag/Zeitraum („was war im Februar 2026“, „was habe ich am 13.03.2020 gemacht“). *Nicht* Tags\n- Gruppiert nach **Tagen / Einheiten** (Monat o.ä., im Filter einstellbar), Gruppen **standardmäßig eingeklappt**\n- **Event bearbeiten:** noch nicht zu Ende gedacht, erstmal wie gehabt (Datum ändern). Darüber läuft auch das **Nachtragen**: loggen und dann die Zeit anpassen\n- Oben links Zurück zum Display (Unter-State)\n\n**Warum wichtig:** Seit `a5c113b` loggt jeder Tap. Zurücknehmen geht bisher nur über den Undo-Toast.",
+            "body": "**DoD:** Aus dem Display-State führt „Events“ in eine Event-Liste der Tile. Man kann sie ansehen, sortieren, filtern und Events löschen bzw. im Datum ändern. Auf dem Gerät getestet. Muss im Play-Store-Update drin sein (bis dahin: Platzhalter-State im Display + Edit-Ast).\n\n📖 Vision: `docs/vision/events.md#stufen` (Events v1).\n\nLaut Entwurf 14.12.: so ähnlich wie die alte Event-Page (`app/events/TileEventCard.tsx`, `RoutineEventDisplay.tsx`, seit v1.2.1 deaktiviert), mit Verbesserungen:\n- Standard: **nach Datum absteigend**\n- **Sortieren, Suchen, Filtern nach Datum**, also Kalendertag/Zeitraum („was war im Februar 2026“, „was habe ich am 13.03.2020 gemacht“). *Nicht* Tags, die kommen mit dem Tags-Ast\n- Gruppiert nach **Tagen / Einheiten** (Monat o.ä., im Filter einstellbar), Gruppen **standardmäßig eingeklappt**\n- **Event bearbeiten:** noch nicht zu Ende gedacht, erstmal wie gehabt (Datum ändern). Darüber läuft auch das **Nachtragen**: loggen und dann die Zeit anpassen\n- Oben links Zurück zum Display (Unter-State)\n\n**Warum wichtig:** Seit `a5c113b` loggt jeder Tap. Zurücknehmen geht bisher nur über den Undo-Toast.",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
@@ -401,7 +357,7 @@
             "version": "1.5",
             "shippedIn": null,
             "createdAt": "2026-09-27T12:29:36.984529900Z",
-            "updatedAt": "2026-12-14T15:23:15.656595600Z",
+            "updatedAt": "2026-12-23T21:14:32.676358200Z",
             "conflict": null
         },
         {
@@ -828,7 +784,7 @@
             "parentId": null,
             "order": 0,
             "title": "ℹ️ Ziel & Regeln",
-            "body": "**Ziel (Wurzel):** Die App läuft im Alltag über den Homescreen statt das alte Dashboard und ist so im Play Store. Der Code ist so, wie der User ihn selbst schreiben würde.\n\n**Wie der Baum gemeint ist (User, 14.12.):** global/deklarativ einmal definieren, dann **Ast für Ast runter** (depth-first). Kein iteratives Weiterschubsen von allem gleichzeitig.\n- Die Kinder der Wurzel sind die Meilensteine, in Reihenfolge. Genau **ein** Ast ist ▶ CURRENT\n- Jeder Meilenstein hat eine **Definition of Done** im Body. Erst wenn sie erfüllt ist, kommt der nächste dran\n- Was während der Arbeit auffällt und nicht zum aktiven Ast gehört → 🅿️ Parkplatz / Inbox\n- Gerätetests sammeln sich quer dazu in 🧪 User-Tests\n- Der Baum darf umgebaut werden, aber bewusst und als Ganzes, nicht nebenbei",
+            "body": "**Ziel (Wurzel):** Die App läuft im Alltag über den Homescreen statt das alte Dashboard und ist so im Play Store. Der Code ist so, wie der User ihn selbst schreiben würde.\n\n**Wie der Baum gemeint ist (User, 14.12.):** global/deklarativ einmal definieren, dann **Ast für Ast runter** (depth-first). Kein iteratives Weiterschubsen von allem gleichzeitig.\n- Die Kinder der Wurzel sind die Meilensteine, in Reihenfolge. Genau **ein** Ast ist ▶ CURRENT\n- Jeder Meilenstein hat eine **Definition of Done** im Body. Erst wenn sie erfüllt ist, kommt der nächste dran\n- Was während der Arbeit auffällt und nicht zum aktiven Ast gehört → 🅿️ Parkplatz / Inbox\n- Gerätetests sammeln sich quer dazu in 🧪 User-Tests\n- Der Baum darf umgebaut werden, aber bewusst und als Ganzes, nicht nebenbei\n\n**Vision vs. Umsetzung (23.12.):** *Wohin* die App geht, steht in `docs/vision/` (ein Thema pro Datei, Stufen v1/v2/irgendwann, Entscheidungs-Log). Das Board enthält nur, *was gebaut wird*.\n- Jeder Ast verweist mit „📖 Vision: …“ auf seinen Doc-Abschnitt\n- Ein Release (🌱/🌳 Ziel) baut einen Schnitt aus den Stufen. Noch nicht zugeordnete v1-Stufen liegen in 🧭\n- Grundsätzliches, das beim Bauen entschieden wird, wandert zurück in die Docs (`entscheidungen.md`)\n- Ideen aus der Inbox, die Vision sind, werden in die Docs einsortiert, nicht auf dem Board ausgebaut",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
@@ -841,7 +797,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-12-14T11:58:50.436799200Z",
-            "updatedAt": "2026-12-14T11:58:50.436799200Z",
+            "updatedAt": "2026-12-23T21:15:15.201669Z",
             "conflict": null
         },
         {
@@ -958,9 +914,9 @@
             "id": "itm_py8944",
             "bucketId": "bucket_jahjgr",
             "parentId": null,
-            "order": 3,
+            "order": 4,
             "title": "Analytics-Widget",
-            "body": "**DoD:** Ein Widget, das im Tile-Popup unter Rules/Events sitzt und die Events der Tile in mehreren Ansichten und Zeiträumen zeigt. Gebaut so, dass es später auch für Routinen und auf dem Homescreen nutzbar ist.\n\nBewusst ausgelagert (User, 14.12.): Hier gibt es sehr viele bewegliche Teile.\n- **Scoping + Ansichtsform:** oben rechts z.B. „Month“, „Week“, „Custom timeframe“\n- **Ansichten:** nicht nur Liniendiagramm, auch Wochentags-Muster, Tagesstunden-Muster und die **Kalender-Heatmap**\n- **Ebenen:** Im Tile-Popup nur diese Tile. Im Routinen-Popup später kumuliert (noch kaum durchdacht → Parkplatz)\n- **Rules** sollen hier reinspielen, entweder integriert oder separat angezeigt (offen)\n- **Ziel später:** Analytics-Tiles auf dem Homescreen (→ Parkplatz, aber die Architektur hier sollte das nicht verbauen)",
+            "body": "**DoD:** Ein Widget, das im Tile-Popup unter Events sitzt und die Events der Tile in mehreren Ansichten und Zeitfenstern zeigt (= **Auto-Analytics** der Tile). Gebaut so, dass es später auch für Routinen nutzbar ist, sich **persistieren** lässt (feste Analytic) und als **Analytics-Tile** auf den Homescreen kann.\n\n📖 Vision: `docs/vision/analytics.md#stufen`. Dieser Ast ist der Popup-Teil von Analytics v1. Persistieren + Analytics-Tile sind der Rest von v1 (🧭 Vision-Stufen ohne Release).\n\nBewusst ausgelagert (User, 14.12.): Hier gibt es sehr viele bewegliche Teile.\n- **Scoping + Ansichtsform:** oben rechts z.B. „Month“, „Week“, „Custom timeframe“\n- **Ansichten:** nicht nur Liniendiagramm, auch Wochentags-Muster, Tagesstunden-Muster (beides ein groupby) und die **Kalender-Heatmap**\n- **Ebenen:** Im Tile-Popup nur diese Tile. Kumuliert im Routinen-Popup ist Analytics v2\n- Rules spielen erst ab dem Rules-Update rein",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
@@ -973,7 +929,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-12-14T15:07:41.799759100Z",
-            "updatedAt": "2026-12-14T15:07:51.182040100Z",
+            "updatedAt": "2026-12-23T21:14:32.687874400Z",
             "conflict": null
         },
         {
@@ -1024,9 +980,9 @@
             "id": "itm_zh9lg6",
             "bucketId": "bucket_jahjgr",
             "parentId": null,
-            "order": 10,
+            "order": 3,
             "title": "Display-Slots: sinnvolle Defaults",
-            "body": "**DoD:** Homescreen-Items zeigen je nach Größe sinnvolle, **nicht doppelte** Werte, und mindestens ein zeitbezogener Zähler ist dabei. Ob die Slots einstellbar werden, ist zu entscheiden (siehe Frage). Auf dem Gerät mit Prod-Daten getestet.\n\n**Problem heute** (`item-and-folder.tsx:146`): Die Slots sind fest verdrahtet, Name → „zuletzt“ → `taps_total` → `taps_total`. Die Anzahl hängt nur an der Breite (`width + 1`), die Höhe wird ignoriert. Ein breiteres Item zeigt deshalb einfach zweimal „Taps gesamt“.\n\n**User (14.12.):**\n- Muss **vor dem Play-Store-Update** an Relevanz gewinnen, mindestens mit sinnvollen Default-States\n- **Taps gesamt** sind bei fast allen Tiles egal, interessant sind **zeitbezogene** Zählungen („Döner in den letzten 2 Wochen“)\n- **„Zuletzt“** ist fast immer interessant (selten nicht)\n- Prod hat nur „Taps gesamt“ + „zuletzt“: schon ganz gut, für Basic-Analytics aber nicht genug\n- Gesamtzahl gehört eher ins Popup (Analytics-Widget)\n\n**Vorschlag für die Defaults (Claude, zum Absegnen):** 1 breit = Name + zuletzt · 2 breit = + „letzte 7 Tage“ · 3 breit = + „letzte 30 Tage“. Die Stats-Abfrage zählt dann pro Tile auch Zeitfenster, das ist dieselbe Datenbasis, die das Analytics-Widget später braucht.",
+            "body": "**DoD:** Homescreen-Items zeigen je nach Größe sinnvolle, **nicht doppelte** Werte, und mindestens ein zeitbezogener Zähler ist dabei. Die Slots bleiben fest (nicht einstellbar). Auf dem Gerät mit Prod-Daten getestet.\n\n📖 Vision: `docs/vision/analytics.md#display-slots`. Dort stehen auch die offenen Fragen „Tile, Instanz oder global?“ und „Counter-Reset“. Die gehören nicht zu dieser DoD.\n\n**Problem heute** (`item-and-folder.tsx:146`): Die Slots sind fest verdrahtet, Name → „zuletzt“ → `taps_total` → `taps_total`. Die Anzahl hängt nur an der Breite (`width + 1`), die Höhe wird ignoriert. Ein breiteres Item zeigt deshalb einfach zweimal „Taps gesamt“.\n\n**Vorschlag für die Defaults (Claude, zum Absegnen):** 1 breit = Name + zuletzt · 2 breit = + „letzte 7 Tage“ · 3 breit = + „letzte 30 Tage“. Die Stats-Abfrage zählt dann pro Tile auch **Zeitfenster**. Das ist dieselbe Datenbasis, die das Analytics-Widget und später Rules brauchen.",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
@@ -1039,7 +995,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-12-14T15:30:49.646800200Z",
-            "updatedAt": "2026-12-14T15:30:49.646800200Z",
+            "updatedAt": "2026-12-23T21:14:32.665349300Z",
             "conflict": null
         }
     ]

@@ -34,6 +34,11 @@
 - **irgendwann:** Tags zusammenführen.
 
 ## Offene Fragen
+- Integration, beim Abgleich mit dem Board aufgefallen: Die Event-Liste filtert im Release nur nach Datum.
+  Ein Filter nach Tags käme mit den Tags dazu.
+
+## Herkunft
+- GitHub-Issues #48, #49 (Tags implementieren), #50
 
 ## UI
 - Ein Tag muss auch direkt zugänglich sein: Tipp auf den Tag → Tags-Main → bestimmter Tag → Back-Button für
