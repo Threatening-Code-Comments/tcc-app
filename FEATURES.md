@@ -28,7 +28,7 @@ Immer in dieser Reihenfolge:
 3. UI-State (Edit Mode, offene Modals)
 4. Aktionen: `addX`, `removeX`, `changeX`
 5. Modals
-6. JSX, ohne Berechnungen darin
+6. JSX, ohne Berechnungen darin. Ein einfacher Ternary ist ok; im Zweifel gewinnt die lesbarere Variante.
 
 ## Reihenfolge beim Bauen
 
