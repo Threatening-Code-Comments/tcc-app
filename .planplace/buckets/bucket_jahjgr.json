@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 0,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-23T21:30:19.344170900Z"
+        "updatedAt": "2026-12-23T21:30:30.198240400Z"
     },
     "items": [
         {
@@ -342,7 +342,7 @@
             "id": "itm_gizueh",
             "bucketId": "bucket_jahjgr",
             "parentId": null,
-            "order": 2,
+            "order": 3,
             "title": "Tile-Popup: Events-State",
             "body": "**DoD:** Aus dem Display-State führt „Events“ in eine Event-Liste der Tile. Man kann sie ansehen, sortieren, filtern und Events löschen bzw. im Datum ändern. Auf dem Gerät getestet. Muss im Play-Store-Update drin sein (bis dahin: Platzhalter-State im Display + Edit-Ast).\n\n📖 Vision: `docs/vision/events.md#stufen` (Events v1).\n\nLaut Entwurf 14.12.: so ähnlich wie die alte Event-Page (`app/events/TileEventCard.tsx`, `RoutineEventDisplay.tsx`, seit v1.2.1 deaktiviert), mit Verbesserungen:\n- Standard: **nach Datum absteigend**\n- **Sortieren, Suchen, Filtern nach Datum**, also Kalendertag/Zeitraum („was war im Februar 2026“, „was habe ich am 13.03.2020 gemacht“). *Nicht* Tags, die kommen mit dem Tags-Ast\n- Gruppiert nach **Tagen / Einheiten** (Monat o.ä., im Filter einstellbar), Gruppen **standardmäßig eingeklappt**\n- **Event bearbeiten:** noch nicht zu Ende gedacht, erstmal wie gehabt (Datum ändern). Darüber läuft auch das **Nachtragen**: loggen und dann die Zeit anpassen\n- Oben links Zurück zum Display (Unter-State)\n\n**Warum wichtig:** Seit `a5c113b` loggt jeder Tap. Zurücknehmen geht bisher nur über den Undo-Toast.",
             "status": "OPEN",
@@ -974,6 +974,28 @@
             "shippedIn": null,
             "createdAt": "2026-12-14T15:23:15.625043400Z",
             "updatedAt": "2026-12-14T15:23:15.625043400Z",
+            "conflict": null
+        },
+        {
+            "id": "itm_xxnb4q",
+            "bucketId": "bucket_jahjgr",
+            "parentId": null,
+            "order": 2,
+            "title": "Sidebar v1 + Default-Zeitfenster für Taps",
+            "body": "**DoD:** Es gibt eine Sidebar mit **Home + Settings**, die über einen Button in der Bottom App Bar öffnet (nicht per Geste). In den Settings stellt man ein **Default-Zeitfenster für Taps** ein (zum Beispiel „letzte 2 Wochen“). Im **Display-State** des Tile-Popups sieht man das Zeitfenster der Tile, im **Edit-State** kann man es pro Tile ändern. Auf dem Gerät getestet.\n\n📖 Vision: `docs/vision/ui.md` (Sidebar v1) und `docs/vision/analytics.md#display-slots` (Default-Zeitfenster).\n\n**Ins Play-Store-Release gezogen (User, 23.12.).**\n- **Annahme, beim Bauen bestätigen:** Die Homescreen-Items zeigen dann „Taps im Zeitfenster“ statt „Taps gesamt“. Die volle KPI-Konfiguration der Slots bleibt in 🧭 Analytics v1 (Rest)\n- Der Rules-Bereich kommt mit dem Rules-Update (🌱 Ziel 2) als nächster Sidebar-Eintrag dazu\n- Der App Drawer bleibt beim Homescreen, er ist kein Sidebar-Bereich",
+            "status": "OPEN",
+            "blockedBy": null,
+            "sourceRefs": [],
+            "links": [],
+            "type": "NOTE",
+            "stage": "IDEA",
+            "lastEditedBy": "AI",
+            "numberOverride": null,
+            "answer": null,
+            "version": null,
+            "shippedIn": null,
+            "createdAt": "2026-12-23T21:14:46.188255200Z",
+            "updatedAt": "2026-12-23T21:30:30.198240400Z",
             "conflict": null
         },
         {

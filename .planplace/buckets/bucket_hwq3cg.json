@@ -5,7 +5,7 @@
         "layout": "BOXES",
         "order": 1,
         "lastEditedBy": "AI",
-        "updatedAt": "2026-12-23T21:30:19.369734100Z"
+        "updatedAt": "2026-12-23T21:30:30.211252300Z"
     },
     "items": [
         {
@@ -53,34 +53,12 @@
             "conflict": null
         },
         {
-            "id": "itm_xxnb4q",
-            "bucketId": "bucket_hwq3cg",
-            "parentId": "itm_w95tmd",
-            "order": 1,
-            "title": "Sidebar v1 + Default-Zeitfenster für Taps",
-            "body": "**DoD:** Es gibt eine Sidebar mit **Home + Settings**, die über einen Button in der Bottom App Bar öffnet (nicht per Geste). In den Settings stellt man ein **Default-Zeitfenster für Taps** ein (zum Beispiel „letzte 2 Wochen“). Im **Display-State** des Tile-Popups sieht man das Zeitfenster der Tile, im **Edit-State** kann man es pro Tile ändern. Auf dem Gerät getestet.\n\n📖 Vision: `docs/vision/ui.md` (Sidebar v1) und `docs/vision/analytics.md#display-slots` (Default-Zeitfenster).\n\n**Ins Play-Store-Release gezogen (User, 23.12.).**\n- **Annahme, beim Bauen bestätigen:** Die Homescreen-Items zeigen dann „Taps im Zeitfenster“ statt „Taps gesamt“. Die volle KPI-Konfiguration der Slots bleibt in 🧭 Analytics v1 (Rest)\n- Der Rules-Bereich kommt mit dem Rules-Update (🌱 Ziel 2) als nächster Sidebar-Eintrag dazu\n- Der App Drawer bleibt beim Homescreen, er ist kein Sidebar-Bereich",
-            "status": "OPEN",
-            "blockedBy": null,
-            "sourceRefs": [],
-            "links": [],
-            "type": "NOTE",
-            "stage": "IDEA",
-            "lastEditedBy": "AI",
-            "numberOverride": null,
-            "answer": null,
-            "version": null,
-            "shippedIn": null,
-            "createdAt": "2026-12-23T21:14:46.188255200Z",
-            "updatedAt": "2026-12-23T21:30:19.369734100Z",
-            "conflict": null
-        },
-        {
             "id": "itm_q5o61l",
             "bucketId": "bucket_hwq3cg",
             "parentId": "itm_w95tmd",
             "order": 2,
             "title": "Rules-Main-Bereich: Regeln anlegen, bearbeiten, Übersicht",
-            "body": "📖 Vision: `docs/vision/rules.md`. Prinzip „Main-Bereich + leben können“ aus `00-kern.md`.\n- Zu klären beim Bauen: Wie sieht der Rules-State im Tile-Popup aus (Liste + Anlegen)? Steht in den offenen Fragen der Docs",
+            "body": "📖 Vision: `docs/vision/rules.md`. Prinzip „Main-Bereich + leben können“ aus `00-kern.md`.\n- Kommt als nächster Eintrag in die Sidebar. Die Sidebar selbst (Home + Settings) kommt schon im Play-Store-Release\n- Zu klären beim Bauen: Wie sieht der Rules-State im Tile-Popup aus (Liste + Anlegen)? Steht in den offenen Fragen der Docs",
             "status": "OPEN",
             "blockedBy": null,
             "sourceRefs": [],
@@ -93,7 +71,7 @@
             "version": null,
             "shippedIn": null,
             "createdAt": "2026-12-23T21:14:46.188754900Z",
-            "updatedAt": "2026-12-23T21:14:46.188754900Z",
+            "updatedAt": "2026-12-23T21:30:30.211252300Z",
             "conflict": null
         }
     ]
