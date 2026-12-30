@@ -28,18 +28,26 @@ Immer in dieser Reihenfolge:
 3. UI-State (Edit Mode, offene Modals)
 4. Aktionen: `addX`, `removeX`, `changeX`
 5. Modals
-6. JSX, ohne Berechnungen darin. Ein einfacher Ternary ist ok; im Zweifel gewinnt die lesbarere Variante.
+6. JSX
+
+## JSX
+
+Der Großteil des JSX steht im JSX-Bereich. Ein kleines Stück darf vorher im Code gebaut werden,
+wenn viel Logik darin steckt. Ein einfacher Ternary ist ok. Wird es zu komplex oder ist zu viel
+vermischt, wird daraus eine eigene Component.
 
 ## Reihenfolge beim Bauen
 
 1. **Verhalten** in ein paar Sätzen aufschreiben: Was kann man danach tun? Was ist nicht dabei?
-2. **Daten**: Typen und DB-Funktionen.
-3. **Logik** als reine Funktionen, mit Tests, wo es Regeln gibt.
-4. **Seite** in der Form oben, erst hässlich.
-5. **Bausteine** erst herausziehen, wenn die Seite steht.
+2. **Seite** als leere Component anlegen und registrieren.
+3. **Grobe Bereiche** als leere Components anlegen, nur die, die sicher kommen.
+4. **Füllen**, das Wichtigste zuerst. Daten, Logik und geteilte Elemente kommen dazu,
+   sobald ein Bereich sie braucht.
+5. **Aufräumen**: Was leer geblieben ist, fliegt raus.
 
 Ein neues Feature bekommt neue Dateien. Wächst dabei eine bestehende Datei über ihr Limit,
-wird sie zuerst geteilt.
+wird sie zuerst geteilt. Logik mit Regeln ist eine reine Funktion und hat Tests.
+UI und Gesten werden mit einer manuellen Checkliste geprüft.
 
 ## Reifegrade
 
