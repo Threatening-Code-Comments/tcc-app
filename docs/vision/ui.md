@@ -2,6 +2,9 @@
 
 ## Punkte
 <!-- Unsortiert: neue Notizen hier rein. -->
+- **Homescreen, Ketten-Aufrücken:** Zieht man ein Element auf eine belegte Zelle, rücken auch die
+  dahinter mit auf, solange am Ende Platz ist. `| 1 2 3 _ |`, neues Element auf Spalte 1 →
+  `| n 1 2 3 |`. Ohne Platz wird der Drop abgelehnt.
 
 ## Sidebar
 - Bereiche, jeweils der Main-Bereich eines Themas (→ [00-kern.md](00-kern.md#prinzipien)):
