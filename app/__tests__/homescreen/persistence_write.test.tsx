@@ -1,4 +1,4 @@
-import {HomescreenSnapshot, HsFolderRow, HsItemRow, HsTileRow, rowsToFolders, toSnapshot} from '@homescreen/persistence/rows';
+import {HomescreenSnapshot, HsFolderRow, HsItemRow, HsPageRow, HsRoutineRow, HsTileRow, rowsToFolders, toSnapshot} from '@homescreen/persistence/rows';
 import {diffById, diffSnapshots, HomescreenDiff, isEmptyDiff} from '@homescreen/persistence/diff';
 import {createHomescreenPersister} from '@homescreen/persistence/persister';
 import {HS3Folder, Tile} from '@components/homescreen/types';
@@ -9,8 +9,11 @@ const itemRow = (id: number, parentId: number | null, x = 0): HsItemRow =>
     ({id, tileId: 1, parentId, syncedFromRoutine: null, x, y: 0, w: 1, h: 1})
 const tileRow = (id: number, name = `t${id}`): HsTileRow =>
     ({id, name, mode: 0, color: '#000000', rootRoutineId: 1})
+const routineRow = (id: number, rootPageId = 1, name = `r${id}`): HsRoutineRow =>
+    ({id, name, color: '#abcdef', rootPageId})
+const pageRow = (id: number, name = `p${id}`): HsPageRow => ({id, name, color: '#fedcba'})
 const snapshot = (s: Partial<HomescreenSnapshot> = {}): HomescreenSnapshot =>
-    ({folders: [], items: [], tiles: [], ...s})
+    ({folders: [], items: [], tiles: [], routines: [], pages: [], ...s})
 
 describe('toSnapshot', () => {
     const tile: Tile = {id: 1, name: 't', mode: 0, color: '#000000', rootRoutineId: 1, events: [{tileId: 1, timestamp: new Date(0), data: 'x'}]}
@@ -28,6 +31,12 @@ describe('toSnapshot', () => {
         expect(s.folders).toEqual([{id: 3, parentId: null, name: 'f', color: '#111111', routineId: 5, x: 0, y: 0, w: 2, h: 2}])
         expect(s.items.map(i => [i.id, i.parentId, i.syncedFromRoutine])).toEqual([[1, null, null], [2, 3, 5]])
         expect(s.tiles).toEqual([{id: 1, name: 't', mode: 0, color: '#000000', rootRoutineId: 1}])
+    })
+
+    it('carries routines with their page and pages as plain rows', () => {
+        const s = toSnapshot([], [], [{id: 4, name: 'Essen', color: '#111111', rootPageId: 2}], [{id: 2, name: 'Work', color: '#222222'}])
+        expect(s.routines).toEqual([{id: 4, name: 'Essen', color: '#111111', rootPageId: 2}])
+        expect(s.pages).toEqual([{id: 2, name: 'Work', color: '#222222'}])
     })
 
     it('is the exact inverse of rowsToFolders', () => {
@@ -49,6 +58,27 @@ describe('diffSnapshots', () => {
     it('is empty when nothing changed', () => {
         const s = snapshot({folders: [folderRow(1, null)], items: [itemRow(1, 1)], tiles: [tileRow(1)]})
         expect(isEmptyDiff(diffSnapshots(s, structuredClone(s)))).toBe(true)
+    })
+
+    it('writes a routine moved to another page as one routine upsert, nothing else', () => {
+        const prev = snapshot({routines: [routineRow(1, 1), routineRow(2, 1)], pages: [pageRow(1), pageRow(2)]})
+        const next = snapshot({routines: [routineRow(1, 1), routineRow(2, 2)], pages: [pageRow(1), pageRow(2)]})
+        const d = diffSnapshots(prev, next)
+        expect(d.routines.upserts).toEqual([routineRow(2, 2)])
+        expect(d.routines.deletes).toEqual([])
+        expect(d.pages.upserts).toEqual([])
+        expect(d.folders.upserts.length + d.items.upserts.length + d.tiles.upserts.length).toBe(0)
+    })
+
+    it('reports new and removed routines and pages, and renamed ones as upserts', () => {
+        const prev = snapshot({routines: [routineRow(1), routineRow(2)], pages: [pageRow(1), pageRow(2)]})
+        const next = snapshot({routines: [routineRow(1, 1, 'renamed'), routineRow(3)], pages: [pageRow(1), pageRow(3)]})
+        const d = diffSnapshots(prev, next)
+        expect(d.routines.upserts.map(r => r.id)).toEqual([1, 3])
+        expect(d.routines.deletes).toEqual([2])
+        expect(d.pages.upserts.map(p => p.id)).toEqual([3])
+        expect(d.pages.deletes).toEqual([2])
+        expect(isEmptyDiff(d)).toBe(false)
     })
 
     it('orders folder upserts parents first and folder deletes children first', () => {

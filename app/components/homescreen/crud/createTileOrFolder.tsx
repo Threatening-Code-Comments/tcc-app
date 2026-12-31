@@ -1,6 +1,22 @@
-import {HS3Element, HS3Folder, HS3Item, HS3LayoutParams} from '../types'
+import {HS3Element, HS3Folder, HS3Item, HS3LayoutParams, Tile} from '../types'
 import {calculateNextPositionInFolder, moveElementsToFolder} from "@components/homescreen/crud/move_elements";
-import {getNextId, getRandomColor, isSameElement} from "@homescreen/util";
+import {getNextId, getNextTileId, getRandomColor, isSameElement} from "@homescreen/util";
+
+/**
+ * A brand new library tile, not placed anywhere yet. `rootRoutineId` 0 = uncategorized in
+ * the App Drawer. Shared by the "+" FAB (which then places it) and the App Drawer's own
+ * create button (which only adds it to the library).
+ */
+export function createLibraryTile(name: string, tiles: Tile[], rootRoutineId: number = 0): Tile {
+    return {
+        id: getNextTileId(tiles),
+        name,
+        color: getRandomColor(),
+        mode: 0,
+        rootRoutineId,
+        events: [],
+    }
+}
 
 export const addToNewFolder = (
     draggedElement: HS3Element,

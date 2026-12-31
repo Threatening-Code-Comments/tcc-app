@@ -6,6 +6,7 @@ import {getElementPath} from "@components/homescreen/util";
 import {usePopup} from "@components/hooks/usePopup";
 import {IconButton} from "@components/IconButton";
 import {useHomescreenData} from "@components/homescreen/homescreen-data-context";
+import {TileDetails} from "@homescreen/ui/components/tile-details";
 
 type Props = {
     element: HS3Element | undefined,
@@ -34,8 +35,11 @@ export const useElementPopup = (props: Props) => {
         : element.items.length + folders.filter(f => f.parentId === element.folderId).length
 
     const popupContent = !!element && (<View style={{display: 'flex', flexDirection: 'column', gap: 16}}>
-        <Text variant={"headlineSmall"}>{title}</Text>
-        <Text>{isItem ? "Item" : "Folder"} at {getElementPath(element, folders)}</Text>
+        {/*an item shows its tile (stats, "Log event", edit), a folder just its name*/}
+        {("itemId" in element)
+            ? <TileDetails tileId={element.tileId}/>
+            : <Text variant={"headlineSmall"}>{title}</Text>}
+        <Text>{isItem ? "Placed" : "Folder"} at {getElementPath(element, folders)}</Text>
 
         {!("itemId" in element) && element.routineId !== undefined && (
             <Text style={{opacity: 0.8}}>Linked to its routine — tiles follow it automatically.</Text>

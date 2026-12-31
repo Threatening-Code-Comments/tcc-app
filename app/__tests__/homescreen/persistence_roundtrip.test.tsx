@@ -20,7 +20,10 @@ function applyDiff(db: HomescreenSnapshot, diff: HomescreenDiff): HomescreenSnap
         d.deletes.forEach(id => byId.delete(id))
         return [...byId.values()]
     }
-    return {folders: apply(db.folders, diff.folders), items: apply(db.items, diff.items), tiles: apply(db.tiles, diff.tiles)}
+    return {
+        folders: apply(db.folders, diff.folders), items: apply(db.items, diff.items), tiles: apply(db.tiles, diff.tiles),
+        routines: apply(db.routines, diff.routines), pages: apply(db.pages, diff.pages),
+    }
 }
 
 //persists the change from `before` to `after` on top of a db holding `before`, then reloads
@@ -38,7 +41,10 @@ const clone = <T, >(x: T): T => structuredClone(x)
 
 const tile = (id: number, rootRoutineId = 1): Tile => ({id, name: `t${id}`, mode: 0, color: '#000000', rootRoutineId, events: []})
 const tiles = [tile(10), tile(11), tile(12), tile(13, 2)]
-const routines: Routine[] = [{id: 1, name: 'Konsum', color: '#ff0000'}, {id: 2, name: 'Schlaf', color: '#0000ff'}]
+const routines: Routine[] = [
+    {id: 1, name: 'Konsum', color: '#ff0000', rootPageId: 1},
+    {id: 2, name: 'Schlaf', color: '#0000ff', rootPageId: 1},
+]
 
 const start = (): HS3Folder[] => clone([
     {folderId: undefined, name: '', color: '#888888', parentId: undefined, layout: undefined, items: [

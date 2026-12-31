@@ -1,0 +1,36 @@
+{
+    "id": "ses_h1ucaf",
+    "title": "Homescreen: Drag-Limbo",
+    "goals": [
+        "itm_w5lcph"
+    ],
+    "status": "CURRENT",
+    "startedAt": "2026-09-29T11:36:18.807552600Z",
+    "endedAt": null,
+    "log": [
+        {
+            "timestamp": "2026-09-29T11:36:18.807552600Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T11:36:18.823582100Z",
+            "kind": "CURRENT",
+            "text": "Indikator für nicht platzierbare Items (#60)",
+            "itemId": "itm_w5lcph"
+        },
+        {
+            "timestamp": "2026-09-29T11:36:55.395878800Z",
+            "kind": "CREATE",
+            "text": "Fehlgeschlagener Drop: Item bleibt im Limbo",
+            "itemId": "itm_8chqn6"
+        },
+        {
+            "timestamp": "2026-09-29T11:38:42.036009Z",
+            "kind": "DONE",
+            "text": "Indikator für nicht platzierbare Items (#60)",
+            "itemId": "itm_w5lcph"
+        }
+    ]
+}

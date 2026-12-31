@@ -1,6 +1,6 @@
 import React, {createContext, MutableRefObject, useContext} from "react";
 import {SharedValue} from "react-native-reanimated";
-import {HS3Folder, Routine, Tile, TileEventStats} from "@components/homescreen/types";
+import {HS3Folder, Page, Routine, Tile, TileEventStats} from "@components/homescreen/types";
 
 /**
  * The central, relatively-stable data both the navigator and every homescreen level
@@ -22,6 +22,17 @@ export type DragPreview = {
 //actually got placed.
 export type AppDrawerDropHandler = (cancelled: boolean) => boolean
 
+//what the App Drawer's "Platzieren" hands to the homescreen's creation flow: library tiles
+//and routines (placed as linked folders), positioned one after the other
+export type PlaceTarget = { tileId: number } | { routineId: number }
+export type PlaceRequestHandler = (targets: PlaceTarget[]) => void
+//asked for a folder that isn't open yet: the folder is opened, and its creation controls
+//pick this up as soon as they mount
+export type PendingPlace = { folderId: number | undefined, targets: PlaceTarget[] }
+
+//an event a homescreen tap just logged, which the toast can still take back
+export type LoggedEvent = { tileId: number, eventId: number }
+
 export type HomescreenDataValue = {
     folders: SharedValue<HS3Folder[]>,
     tiles: SharedValue<Tile[]>,
@@ -29,8 +40,15 @@ export type HomescreenDataValue = {
     //(tiles.value during render is a sync copy from the UI runtime, see useHomescreenLibraryData)
     tileById: Map<number, Tile>,
     routines: SharedValue<Routine[]>,
+    pages: SharedValue<Page[]>,
     //tap count + last tap per tile — plain JS, not a SharedValue (see TileEventStats)
     tileEventStats: TileEventStats,
+    //writes one event for the tile and moves its stats; resolves with the new event's id,
+    //rejects if it couldn't be saved
+    logTileEvent: (tileId: number) => Promise<number>,
+    //a tap on a tile on the homescreen: logs an event (a quick second tap is ignored) and
+    //offers it for undo in a toast. Never rejects — a failed write shows its own toast.
+    tapTile: (tileId: number) => Promise<void>,
     //the App-Drawer-drag-onto-homescreen bridge: AppDrawer and the Homescreen area are
     //siblings (not parent/child), so this is how a drag started in one reaches the other.
     dragPreview: SharedValue<DragPreview | undefined>,
@@ -40,6 +58,12 @@ export type HomescreenDataValue = {
     homescreenAreaBounds: SharedValue<{ x: number, y: number, width: number, height: number } | undefined>,
     //registered by the root Homescreen, called by the App Drawer when its drag ends
     appDrawerDrop: MutableRefObject<AppDrawerDropHandler | undefined>,
+    //the App Drawer's "Platzieren": every level that is open has registered its creation
+    //controls here, keyed by its folderId (undefined = the root)
+    placeHandlers: MutableRefObject<Map<number | undefined, PlaceRequestHandler>>,
+    pendingPlace: MutableRefObject<PendingPlace | undefined>,
+    //registered by the navigator: opens a folder (undefined = back to the root)
+    navigateToFolder: MutableRefObject<((folderId: number | undefined) => void) | undefined>,
 }
 
 const HomescreenDataContext = createContext<HomescreenDataValue | undefined>(undefined)

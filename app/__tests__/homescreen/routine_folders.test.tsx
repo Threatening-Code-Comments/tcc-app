@@ -4,7 +4,7 @@ import {HS3Folder, Routine, Tile} from '@components/homescreen/types';
 const tile = (id: number, rootRoutineId: number): Tile =>
     ({id, name: `t${id}`, mode: 0, rootRoutineId, color: '#000', events: []})
 
-const routines: Routine[] = [{id: 1, name: 'Konsum', color: '#f00'}]
+const routines: Routine[] = [{id: 1, name: 'Konsum', color: '#f00', rootPageId: 1}]
 const root: HS3Folder = {folderId: undefined, name: 'root', color: '#fff', items: [], layout: {x: 0, y: 0, width: 4, height: 6}}
 const linked = (items: HS3Folder['items'] = []): HS3Folder =>
     ({folderId: 1, name: 'old', color: '#00f', items, routineId: 1, parentId: undefined, layout: {x: 0, y: 0, width: 1, height: 1}})

@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {useHomescreenNavigation} from "@homescreen/hooks/useHomescreenNavigation";
 import {FolderModal} from "@homescreen/ui/components/folder-modal";
 import {Homescreen} from "@components/homescreen/homescreen";
@@ -14,8 +14,16 @@ type Props = {}
  * inside that popup's own Homescreen instance and resets on navigation via remount.
  */
 export const HomescreenNavigator = (props: Props) => {
-    const {folders} = useHomescreenData()
+    const {folders, navigateToFolder} = useHomescreenData()
     const {currentLevel, folderPath, goToLevel, goUp} = useHomescreenNavigation(folders)
+
+    //lets the App Drawer open a folder ("Platzieren" into it)
+    useEffect(() => {
+        navigateToFolder.current = goToLevel
+        return () => {
+            navigateToFolder.current = undefined
+        }
+    })
 
     return <>
         <Homescreen folderId={undefined} onEnterFolder={goToLevel}/>

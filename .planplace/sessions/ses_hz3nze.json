@@ -1,0 +1,214 @@
+{
+    "id": "ses_hz3nze",
+    "title": "Board aufräumen + Tap-Logging",
+    "goals": [],
+    "status": "CURRENT",
+    "startedAt": "2026-12-14T11:01:27.378440600Z",
+    "endedAt": null,
+    "log": [
+        {
+            "timestamp": "2026-12-14T11:01:27.378440600Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.580826800Z",
+            "kind": "CREATE",
+            "text": "ℹ️ So funktioniert das Board",
+            "itemId": "itm_wa96a6"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.595365Z",
+            "kind": "CREATE",
+            "text": "ℹ️ Wie testen",
+            "itemId": "itm_wj36wm"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.595365Z",
+            "kind": "CREATE",
+            "text": "Tap auf Tile loggt Event + Undo-Toast",
+            "itemId": "itm_up09mb"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.595365Z",
+            "kind": "CREATE",
+            "text": "Edit-Mode: Tap loggt nichts, Ordner öffnen weiter",
+            "itemId": "itm_9up6eh"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.595365Z",
+            "kind": "CREATE",
+            "text": "Routine-/Page-Info-Popup (ⓘ)",
+            "itemId": "itm_t500af"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.595365Z",
+            "kind": "CREATE",
+            "text": "Drag ohne Ruckeln auf dem Gerät",
+            "itemId": "itm_o3l4j8"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.613421100Z",
+            "kind": "CREATE",
+            "text": "ℹ️ Reihenfolge = Priorität",
+            "itemId": "itm_x1vwtg"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:14.630507300Z",
+            "kind": "CREATE",
+            "text": "📥 Inbox",
+            "itemId": "itm_sgmih1"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:29.007900300Z",
+            "kind": "CURRENT",
+            "text": "Tile-Popup v2: UI neu denken",
+            "itemId": "itm_3s7qwk"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:29.025448100Z",
+            "kind": "CREATE",
+            "text": "❓ Wie soll das Tile-Popup aussehen? Welche States?",
+            "itemId": "itm_tgw5gm"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:37.291653400Z",
+            "kind": "DONE",
+            "text": "Tile-Info-Popup (Basis)",
+            "itemId": "itm_mmh0ht"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:37.307261600Z",
+            "kind": "DONE",
+            "text": "Ruckeln beim Draggen (Preview/Drop) — JSON.stringify-Re-Render-Bridge",
+            "itemId": "itm_5hvnvm"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:37.307261600Z",
+            "kind": "DONE",
+            "text": "Wann fliegt die alte Pages/Dashboard-UI raus - mit 1.4 oder parallel weiterlaufen?",
+            "itemId": "itm_yblaph"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:37.307261600Z",
+            "kind": "DONE",
+            "text": "Farben editieren auf Tiles geht nicht (#31)",
+            "itemId": "itm_kkmazm"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:37.307261600Z",
+            "kind": "DONE",
+            "text": "\"Event hinzugefügt\"-Bottom-Popup (#15)",
+            "itemId": "itm_h5oweu"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:37.307261600Z",
+            "kind": "DONE",
+            "text": "Events-Feature wieder aktivieren - 1.5 oder früher?",
+            "itemId": "itm_ekpuoh"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:49.186373100Z",
+            "kind": "DONE",
+            "text": "Homescreen-Bugs & Polish",
+            "itemId": "itm_vzauxj"
+        },
+        {
+            "timestamp": "2026-12-14T11:02:49.186373100Z",
+            "kind": "DONE",
+            "text": "Tile-Bugs",
+            "itemId": "itm_wd0bpx"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:14.049245300Z",
+            "kind": "DONE",
+            "text": "Tiles zwischen Routinen/Pages verschieben",
+            "itemId": "itm_qvnp8e"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:14.049245300Z",
+            "kind": "DONE",
+            "text": "Elemente im Drawer auswählen (Mehrfachauswahl)",
+            "itemId": "itm_m5gdq7"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:14.062786100Z",
+            "kind": "CREATE",
+            "text": "Reste aus Auswahl & Verschieben (Kleinkram)",
+            "itemId": "itm_nk1fcp"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:14.074820500Z",
+            "kind": "CREATE",
+            "text": "Routinen zwischen Pages verschieben",
+            "itemId": "itm_y1v56u"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.084643Z",
+            "kind": "DONE",
+            "text": "ℹ️ Was dieser Bucket ist",
+            "itemId": "itm_nsf213"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.084643Z",
+            "kind": "DONE",
+            "text": "Danach (Ausblick)",
+            "itemId": "itm_mbps71"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Homescreen",
+            "itemId": "itm_eo531g"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Tiles & Events",
+            "itemId": "itm_ps82qx"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Organisation (Pages/Routinen/Tags)",
+            "itemId": "itm_vaj9y2"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Daten & Persistenz",
+            "itemId": "itm_ei7umo"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Build & Release",
+            "itemId": "itm_283eb4"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Qualität & UI",
+            "itemId": "itm_cjhlx0"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:40.099670400Z",
+            "kind": "CREATE",
+            "text": "Homescreen: nächste Etappe (Sketch)",
+            "itemId": "itm_lu12mm"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:54.611836500Z",
+            "kind": "DONE",
+            "text": "Routinen/Pages bearbeiten: wo ist der Einstieg?",
+            "itemId": "itm_b7xt9g"
+        },
+        {
+            "timestamp": "2026-12-14T11:03:54.627401100Z",
+            "kind": "NOTE",
+            "text": "Board top-down umgebaut: Fokus / User-Tests / Als Nächstes / Parkplatz / Release & Wartung / Archiv; Tap→Event+Undo als a5c113b committet",
+            "itemId": null
+        }
+    ]
+}

@@ -3,9 +3,10 @@ import {usePopup} from "@components/hooks/usePopup";
 import {Text, TextInput} from "react-native-paper";
 import {HS3Element, HS3Folder, HS3Item, HS3LayoutParams, PixelPoint, Routine, Tile} from "@homescreen/types";
 import {TextField} from "rn-material-ui-textfield";
-import {clamp, getElementPath, getNextId, getNextTileId, getRandomColor} from "@homescreen/util";
+import {clamp, getElementPath, getNextId, getRandomColor} from "@homescreen/util";
 import {getContrastColor} from "@components/Colors";
-import {syncRoutineFolder} from "@homescreen/crud/routine_folders";
+import {createLibraryTile} from "@homescreen/crud/createTileOrFolder";
+import {newFolderForRoutine, newItemForTile} from "@homescreen/crud/library";
 import {IconButton} from "@components/IconButton";
 import {ScrollView, TouchableOpacity, View} from "react-native";
 import {Gesture, GestureDetector} from "react-native-gesture-handler";
@@ -31,14 +32,8 @@ export const useCreateTilePopup = (props: Props) => {
         popup.setVisible(false)
         setName("")
 
-        const newTile: Tile = {
-            id: getNextTileId(tiles.value),
-            name,
-            color: getRandomColor(),
-            mode: 0,
-            rootRoutineId: 0, //uncategorized in the App Drawer for now
-            events: [],
-        }
+        //uncategorized in the App Drawer for now
+        const newTile = createLibraryTile(name, tiles.value)
         tiles.value = [...tiles.value, newTile]
 
         onSubmitP({
@@ -91,28 +86,14 @@ export const usePlaceExistingTilePopup = (props: PlaceExistingProps) => {
         popup.setVisible(false)
         setQuery("")
 
-        onSubmitP({
-            itemId: getNextId("item", folders.value),
-            tileId: tile.id,
-            parentId: currentLevel,
-            layout: {x: 0, y: 0, width: 0, height: 0}
-        })
+        onSubmitP(newItemForTile(tile.id, folders.value, currentLevel))
     }
 
     const onPickRoutine = (routine: Routine) => {
         popup.setVisible(false)
         setQuery("")
 
-        const linkedFolder: HS3Folder = {
-            folderId: getNextId("folder", folders.value),
-            name: routine.name,
-            color: routine.color,
-            items: [],
-            routineId: routine.id,
-            parentId: currentLevel,
-            layout: {x: 0, y: 0, width: 0, height: 0}
-        }
-        onSubmitP(syncRoutineFolder(linkedFolder, folders.value, tiles.value, routines.value))
+        onSubmitP(newFolderForRoutine(routine, folders.value, tiles.value, routines.value, currentLevel))
     }
 
     //each shared value read once per render — a .value read is a synchronous copy from the UI
@@ -234,6 +215,43 @@ export const useCreateFolderPopup = (props: CreateFolderProps) => {
     }
 }
 
+type CreateLibraryTileProps = {
+    //where the tile lands in the App Drawer: a routine id, or 0 for "Ohne Routine"
+    rootRoutineId: number
+    routineName: string | undefined
+}
+
+//the App Drawer's "+": a new tile in the library only. Unlike the FAB's "Tile" it isn't
+//placed on the homescreen — it just shows up in the drawer, to be dragged out from there.
+export const useCreateLibraryTilePopup = ({rootRoutineId, routineName}: CreateLibraryTileProps) => {
+    const {tiles} = useHomescreenData()
+    const [name, setName] = React.useState<string>("")
+
+    const onSubmit = () => {
+        popup.setVisible(false)
+        tiles.value = [...tiles.value, createLibraryTile(name.trim(), tiles.value, rootRoutineId)]
+        setName("")
+    }
+
+    const popupContent = (<View style={{display: 'flex', flexDirection: 'column', gap: 20}}>
+        <Text variant={"headlineSmall"}>Create Tile</Text>
+        <Text>Routine: {routineName ?? "Ohne Routine"}</Text>
+
+        <TextInput label={"Name"}
+                   value={name}
+                   onChangeText={text => setName(text)}/>
+
+        <IconButton iconName={"add"} text={"Add"} disabled={name.trim() === ""} onPress={onSubmit}/>
+    </View>)
+    const popup = usePopup({children: popupContent})
+
+    return {
+        visible: popup.visible,
+        setVisible: popup.setVisible,
+        component: popup.component,
+    }
+}
+
 type CreateLayoutProps = {
     //false while the dragged-out layout can't be placed — disables Save
     canConfirm: boolean
@@ -241,6 +259,11 @@ type CreateLayoutProps = {
     onUpdate: (layout: HS3Element, coordinate: PixelPoint) => void
     onConfirm: (layout: HS3Element) => void
     onCancel: () => void
+    //several elements placed one after the other (the App Drawer's "Platzieren"): after a
+    //confirm the overlay carries on with whatever this returns, and closes on undefined
+    takeNext?: () => HS3Element | undefined
+    //progress line shown under the buttons ("Placing 2 of 5")
+    caption?: string
 }
 export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
     const [elementToCreate, setElement] = useState<HS3Element | undefined>(undefined)
@@ -248,15 +271,28 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
 
     const elementBuffer = useSharedValue(null)
     const startCoordinates = useSharedValue(null)
+    //whether a rectangle has been dragged out yet (what enables Save). Plain React state: the
+    //buffer above only changes on the UI thread, and reading it while rendering only shows the
+    //latest value if something else happens to re-render — which the "+" flow does by itself
+    //(its popups), but the drawer's "Platzieren" doesn't, so Save used to stay disabled there.
+    const [hasLayout, setHasLayout] = useState(false)
 
     const dismiss = () => {
         setElement(undefined)
+        setHasLayout(false)
         elementBuffer.value = undefined
         startCoordinates.value = undefined
     }
     const cancel = () => {
         runOnJS(props.onCancel)()
         dismiss()
+    }
+    //after a confirm: on to the next queued element, or close if there is none
+    const advance = () => {
+        setHasLayout(false)
+        elementBuffer.value = undefined
+        startCoordinates.value = undefined
+        setElement(props.takeNext?.())
     }
 
     const dragGesture = Gesture.Pan()
@@ -277,6 +313,7 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
 
             elementBuffer.value = newElement
 
+            runOnJS(setHasLayout)(true)
             runOnJS(props.onStart)(newElement, coordinates);
         })
         .onUpdate((e) => {
@@ -311,22 +348,25 @@ export const useCreateLayoutOverlay = (props: CreateLayoutProps) => {
                             marginTop: -20
                         }}>
                         <IconButton iconName={"save"} text={"Save"}
-                                    disabled={!elementBuffer.value || !props.canConfirm}
+                                    disabled={!hasLayout || !props.canConfirm}
                                     onPress={() => {
                                         props.onConfirm(elementBuffer.value)
-                                        dismiss()
+                                        advance()
                                     }}/>
 
                         <IconButton iconName={"close"} text={"Cancel"}
                                     type={"error"}
                                     onPress={() => cancel()}/>
                     </View>
+                    {props.caption && (
+                        <Text style={{textAlign: "center", marginTop: 12, fontWeight: "700"}}>{props.caption}</Text>
+                    )}
                 </View>
             </GestureDetector>)
         } else {
             setComponent(null)
         }
-    }, [elementToCreate, !!elementBuffer.value, props.canConfirm])
+    }, [elementToCreate, hasLayout, props.canConfirm, props.caption])
 
 
     return {

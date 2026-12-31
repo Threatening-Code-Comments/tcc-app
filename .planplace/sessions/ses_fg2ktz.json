@@ -1,0 +1,106 @@
+{
+    "id": "ses_fg2ktz",
+    "title": "Was fehlt noch: Drawer + Item-Popup",
+    "goals": [],
+    "status": "DONE",
+    "startedAt": "2026-10-01T12:52:25.937539400Z",
+    "endedAt": "2026-10-07T18:07:37.559229Z",
+    "log": [
+        {
+            "timestamp": "2026-10-01T12:52:25.937539400Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.604729Z",
+            "kind": "CREATE",
+            "text": "App Drawer v2",
+            "itemId": "itm_td1zbs"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.604729Z",
+            "kind": "CREATE",
+            "text": "Drag erst nach kurzem Halten starten (Scrollen bei vollen Routinen)",
+            "itemId": "itm_6yihvo"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.604729Z",
+            "kind": "CREATE",
+            "text": "Breadcrumbs im Drawer schöner machen",
+            "itemId": "itm_8ai9uv"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.604729Z",
+            "kind": "CREATE",
+            "text": "Elemente im Drawer auswählen (Mehrfachauswahl)",
+            "itemId": "itm_m5gdq7"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.604729Z",
+            "kind": "CREATE",
+            "text": "Zusätzliche Ordner-Ebene im Drawer?",
+            "itemId": "itm_cuzqoc"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.631761700Z",
+            "kind": "CREATE",
+            "text": "Item-Popup cooler machen (eigener Meilenstein)",
+            "itemId": "itm_3s7qwk"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.631761700Z",
+            "kind": "CREATE",
+            "text": "Analytics im Item-Popup",
+            "itemId": "itm_pq69hi"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.631761700Z",
+            "kind": "CREATE",
+            "text": "Display-Slots im Popup bearbeiten",
+            "itemId": "itm_sdc1d3"
+        },
+        {
+            "timestamp": "2026-10-01T12:52:40.652329800Z",
+            "kind": "CREATE",
+            "text": "Drag & Drop auf echtem Handy testen (Preview-Build)",
+            "itemId": "itm_36k4xg"
+        },
+        {
+            "timestamp": "2026-10-01T13:02:13.776746600Z",
+            "kind": "CURRENT",
+            "text": "Drag erst nach kurzem Halten starten (Scrollen bei vollen Routinen)",
+            "itemId": "itm_6yihvo"
+        },
+        {
+            "timestamp": "2026-10-01T13:03:02.352032500Z",
+            "kind": "DONE",
+            "text": "Drag erst nach kurzem Halten starten (Scrollen bei vollen Routinen)",
+            "itemId": "itm_6yihvo"
+        },
+        {
+            "timestamp": "2026-10-01T13:15:33.019742300Z",
+            "kind": "CURRENT",
+            "text": "Drag & Drop auf echtem Handy testen (Preview-Build)",
+            "itemId": "itm_36k4xg"
+        },
+        {
+            "timestamp": "2026-10-07T18:07:19.351643300Z",
+            "kind": "RESUME",
+            "text": "fortgesetzt",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-10-07T18:07:30.963923700Z",
+            "kind": "DONE",
+            "text": "Zusätzliche Ordner-Ebene im Drawer?",
+            "itemId": "itm_cuzqoc"
+        },
+        {
+            "timestamp": "2026-10-07T18:07:37.559229Z",
+            "kind": "END",
+            "text": "Drawer-Drag-Delay (350 ms), Halten+Ziehen auf dem Hauptscreen mit Halte-Signal, neue Ordner-Optik, runde Suche, Preview-APK; Entscheidung: Pages 1:1 übernehmen, als Nächstes Item-Moving",
+            "itemId": null
+        }
+    ]
+}

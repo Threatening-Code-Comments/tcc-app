@@ -1,0 +1,49 @@
+{
+    "id": "ses_0suzkh",
+    "title": "Drawer-Tastatur & Backtick-Body",
+    "goals": [
+        "itm_dit6zq",
+        "itm_wp9g84"
+    ],
+    "status": "DONE",
+    "startedAt": "2026-09-29T09:22:04.733559300Z",
+    "endedAt": "2026-09-29T09:23:16.434189200Z",
+    "log": [
+        {
+            "timestamp": "2026-09-29T09:22:04.733559300Z",
+            "kind": "START",
+            "text": "gestartet",
+            "itemId": null
+        },
+        {
+            "timestamp": "2026-09-29T09:22:04.773671400Z",
+            "kind": "CURRENT",
+            "text": "bei schließen des app drawers muss tastatur schließen",
+            "itemId": "itm_dit6zq"
+        },
+        {
+            "timestamp": "2026-09-29T09:22:04.773671400Z",
+            "kind": "CURRENT",
+            "text": "body-text schneidet immer bei einem `-string ab",
+            "itemId": "itm_wp9g84"
+        },
+        {
+            "timestamp": "2026-09-29T09:23:11.081584100Z",
+            "kind": "DONE",
+            "text": "bei schließen des app drawers muss tastatur schließen",
+            "itemId": "itm_dit6zq"
+        },
+        {
+            "timestamp": "2026-09-29T09:23:11.100633100Z",
+            "kind": "REOPEN",
+            "text": "body-text schneidet immer bei einem `-string ab",
+            "itemId": "itm_wp9g84"
+        },
+        {
+            "timestamp": "2026-09-29T09:23:16.434189200Z",
+            "kind": "END",
+            "text": "Drawer schließt jetzt die Tastatur; Backtick-Bug ist ein Planplace-Renderbug → als Finding auf planplace-main",
+            "itemId": null
+        }
+    ]
+}

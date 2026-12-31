@@ -11,6 +11,8 @@ export type HomescreenDiff = {
     folders: RowDiff<HsFolderRow>,
     items: RowDiff<HomescreenSnapshot["items"][number]>,
     tiles: RowDiff<HomescreenSnapshot["tiles"][number]>,
+    routines: RowDiff<HomescreenSnapshot["routines"][number]>,
+    pages: RowDiff<HomescreenSnapshot["pages"][number]>,
 }
 
 /** Rows present in `next` but not identical in `prev` are upserts; ids only in `prev` are deletes. */
@@ -39,11 +41,14 @@ export function diffSnapshots(prev: HomescreenSnapshot, next: HomescreenSnapshot
         },
         items: diffById(prev.items, next.items),
         tiles: diffById(prev.tiles, next.tiles),
+        routines: diffById(prev.routines, next.routines),
+        pages: diffById(prev.pages, next.pages),
     }
 }
 
 export function isEmptyDiff(diff: HomescreenDiff): boolean {
-    return [diff.folders, diff.items, diff.tiles].every(d => d.upserts.length === 0 && d.deletes.length === 0)
+    return [diff.folders, diff.items, diff.tiles, diff.routines, diff.pages]
+        .every(d => d.upserts.length === 0 && d.deletes.length === 0)
 }
 
 //distance of each folder from the root (root-level folders = 0). A parent that isn't in the

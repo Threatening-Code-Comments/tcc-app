@@ -198,4 +198,89 @@ describeProd('homescreen persistence on a real prod backup', () => {
             .toBe(tiles.filter(t => t.rootRoutineId === biggest.id).length)
         expect(syncRoutineFolders(reloadedFolders, reloadedTiles, routines)).toBeUndefined()
     })
+
+    it('a logged event is written and moves that tile\'s stats, nothing else', async () => {
+        const {repo} = m
+        const before = await repo.getTileEventStatsFromDb()
+        const tiles = await repo.getTilesFromDb()
+        //one tile that has events and one that has none, if the backup has both
+        const withEvents = tiles.find(t => before.has(t.id))
+        const without = tiles.find(t => !before.has(t.id))
+
+        const now = new Date()
+        await repo.insertTileEventInDb(withEvents.id, now)
+        if (without) await repo.insertTileEventInDb(without.id, now)
+
+        const after = await repo.getTileEventStatsFromDb()
+        expect(after.get(withEvents.id).count).toBe(before.get(withEvents.id).count + 1)
+        expect(after.get(withEvents.id).lastAt.getTime()).toBe(now.getTime())
+        if (without) expect(after.get(without.id)).toEqual({count: 1, lastAt: now})
+        //every other tile is untouched
+        const touched = new Set([withEvents.id, without?.id])
+        for (const [id, s] of before) if (!touched.has(id)) expect(after.get(id)).toEqual(s)
+    })
+
+    it('undo of a logged event deletes exactly that event and puts the tile\'s stats back', async () => {
+        const {repo} = m
+        const before = await repo.getTileEventStatsFromDb()
+        const tiles = await repo.getTilesFromDb()
+        const withEvents = tiles.find(t => before.has(t.id))
+        const without = tiles.find(t => !before.has(t.id))
+
+        const eventId = await repo.insertTileEventInDb(withEvents.id, new Date())
+        expect(typeof eventId).toBe('number')
+        expect((await repo.getTileEventStatFromDb(withEvents.id)).count).toBe(before.get(withEvents.id).count + 1)
+        await repo.deleteTileEventInDb(eventId)
+        expect(await repo.getTileEventStatFromDb(withEvents.id)).toEqual(before.get(withEvents.id))
+
+        //a tile whose only event is undone has no stats at all again
+        if (without) {
+            const only = await repo.insertTileEventInDb(without.id, new Date())
+            await repo.deleteTileEventInDb(only)
+            expect(await repo.getTileEventStatFromDb(without.id)).toBeUndefined()
+        }
+        expect(await repo.getTileEventStatsFromDb()).toEqual(before)
+    })
+
+    it('routines and pages: new, renamed, moved to another page and deleted ones survive a reload', async () => {
+        const {repo, writer, rows, diff} = m
+
+        const folders = await repo.getFoldersFromDb()
+        const tiles = await repo.getTilesFromDb()
+        let routines = await repo.getRoutinesFromDb()
+        let pages = await repo.getPagesFromDb()
+        expect(pages.length).toBe(counts.pages)
+        expect(routines.every(r => pages.some(p => p.id === r.rootPageId))).toBe(true)
+
+        let persisted = rows.toSnapshot(folders, tiles, routines, pages)
+        const save = () => {
+            const current = rows.toSnapshot(folders, tiles, routines, pages)
+            writer.writeHomescreenDiff(diff.diffSnapshots(persisted, current))
+            persisted = current
+        }
+        const nextId = (list: { id: number }[]) => Math.max(...list.map(x => x.id)) + 1
+
+        //a new page plus a throwaway one, a new routine on it, and two existing routines
+        //changed: one renamed, one moved over to the new page
+        const newPage = {id: nextId(pages), name: 'Neu', color: '#123456'}
+        const throwaway = {id: newPage.id + 1, name: 'Weg', color: '#654321'}
+        pages = [...pages, newPage, throwaway]
+        const fresh = {id: nextId(routines), name: 'Frisch', color: '#abcdef', rootPageId: newPage.id}
+        const [renamed, moved] = routines
+        routines = [...routines.slice(2), {...renamed, name: 'Umbenannt'}, {...moved, rootPageId: newPage.id}, fresh]
+        save()
+
+        //then: the throwaway page and an empty routine are deleted again
+        const empty = routines.find(r => !tiles.some(t => t.rootRoutineId === r.id) && r.id !== fresh.id)
+        pages = pages.filter(p => p.id !== throwaway.id)
+        routines = routines.filter(r => r.id !== empty?.id)
+        save()
+
+        const byId = <T extends { id: number }>(list: T[]) => [...list].sort((a, b) => a.id - b.id)
+        expect(byId(await repo.getPagesFromDb())).toEqual(byId(pages))
+        expect(byId(await repo.getRoutinesFromDb())).toEqual(byId(routines))
+        //the tiles are still all there, and the writer found nothing left to do
+        expect((await repo.getTilesFromDb()).length).toBe(tiles.length)
+        expect(diff.isEmptyDiff(diff.diffSnapshots(persisted, rows.toSnapshot(folders, tiles, routines, pages)))).toBe(true)
+    })
 })

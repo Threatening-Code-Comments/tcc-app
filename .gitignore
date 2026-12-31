@@ -50,3 +50,7 @@ yarn-error.*
 
 # local dev data (DB exports etc.) — never commit real user data
 /local-data/
+
+# Planplace: board state (.planplace/) is tracked; activity log + exports stay local
+/.planplace-history/
+/.planplace-export/
